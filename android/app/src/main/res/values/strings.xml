@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">pullquote</string>
+    <string name="title_activity_main">pullquote</string>
+    <string name="package_name">io.github.m4roon3d.pullquote</string>
+    <string name="custom_url_scheme">io.github.m4roon3d.pullquote</string>
+</resources>

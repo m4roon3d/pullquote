@@ -413,6 +413,20 @@ input:focus, select:focus { outline: none; border-color: var(--ink-2); box-shado
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- safe areas (phones with notches, the Android and iOS apps) ---------- */
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+body::before {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; z-index: 900; pointer-events: none;
+  height: env(safe-area-inset-top, 0px); background: var(--canvas);
+}
+.masthead .bar { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+.reader-bar { padding-top: calc(10px + env(safe-area-inset-top, 0px)); }
+.drawer .drawer-head { padding-top: calc(16px + env(safe-area-inset-top, 0px)); }
+.reader, .drawer { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.modal { max-height: calc(100dvh - 48px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+.toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+.native-app .kbd-only { display: none; }
+
 /* ---------- responsive ---------- */
 @media (max-width: 1060px) {
   .front-grid { grid-template-columns: 1fr; }
@@ -438,7 +452,7 @@ input:focus, select:focus { outline: none; border-color: var(--ink-2); box-shado
   .guide-list { grid-template-columns: 1fr; gap: 2px; }
   .guide-list dd { margin-bottom: 10px; }
   .keys { grid-template-columns: 1fr; }
-  .search { margin-top: 12px; }
+  .search { margin-top: calc(12px + env(safe-area-inset-top, 0px)); }
   .desks { gap: 8px; }
   .filter-btn span:not(.count) { display: none; }
   .filter-btn { width: 34px; padding: 0; justify-content: center; }

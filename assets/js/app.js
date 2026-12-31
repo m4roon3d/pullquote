@@ -5,6 +5,7 @@ import {
 import { fetchBundle } from './github.js';
 import { complete, PROVIDERS } from './llm.js';
 import { store } from './store.js';
+import { loadFeed, onResume } from './native.js';
 
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -48,10 +49,20 @@ function toast(msg) {
 /* ---------- boot ---------- */
 async function boot() {
   wireChrome();
+  await refreshFeed();
+  updateSavedCount();
+  route();
+  onResume(refreshFeed);
+}
+
+async function refreshFeed() {
   try {
-    const res = await fetch('feed.json', { cache: 'no-cache' });
-    if (!res.ok) throw new Error(res.status);
-    state.feed = await res.json();
+    const { feed, offline } = await loadFeed();
+    state.feed = feed;
+    if (offline) {
+      const d = feed.edition?.date ? new Date(feed.edition.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : 'an earlier day';
+      showNotice(`You’re offline, so this is the edition from ${d}. Your scans and reading list still work.`);
+    } else $('#notice').hidden = true;
   } catch {
     state.feed = { edition: {}, stories: [], radar: [] };
     showNotice('Today’s edition could not be loaded. Your scans and reading list still work.');
@@ -59,8 +70,6 @@ async function boot() {
   state.feed.stories = (state.feed.stories || []).slice().sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || momentum(b) - momentum(a));
   renderEdition();
   renderAll();
-  updateSavedCount();
-  route();
 }
 
 function showNotice(msg) {
@@ -77,6 +86,8 @@ function renderEdition() {
   const label = $('#edition-label');
   const fit = () => { label.textContent = matchMedia('(max-width: 560px)').matches ? short : `Daily Edition · ${long}`; };
   fit();
+  if (renderEdition.fit) matchMedia('(max-width: 560px)').removeEventListener('change', renderEdition.fit);
+  renderEdition.fit = fit;
   matchMedia('(max-width: 560px)').addEventListener('change', fit);
   if (e.method) $('#method-text').textContent = e.method;
   const gen = e.generatedAt ? new Date(e.generatedAt) : null;

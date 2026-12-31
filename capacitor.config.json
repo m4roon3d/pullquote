@@ -1,0 +1,17 @@
+{
+  "appId": "io.github.m4roon3d.pullquote",
+  "appName": "pullquote",
+  "webDir": "www",
+  "backgroundColor": "#FAF9F6",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover",
+      "style": "LIGHT"
+    }
+  }
+}

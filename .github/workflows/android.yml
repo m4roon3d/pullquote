@@ -1,0 +1,140 @@
+name: Build Android APK
+
+# Wraps the web app with Capacitor, checks it on an emulated phone and,
+# on main, publishes pullquote.apk as the latest GitHub release.
+# Daily edition commits (feed.json, data/) don't rebuild: the app reads the live feed itself.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - feed.json
+      - 'data/**'
+      - '**.md'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Install
+        run: npm ci
+      - name: Unit tests and feed check
+        run: |
+          node --test tests/*.test.mjs
+          node scripts/check-feed.mjs
+      - name: Copy the web app into the Android project
+        run: |
+          node scripts/build-www.mjs
+          npx cap sync android
+      - id: ver
+        run: echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Use your signing key if it is set
+        env:
+          KEYSTORE_B64: ${{ secrets.PULLQUOTE_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "PULLQUOTE_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "Signing with your key (PULLQUOTE_KEYSTORE_B64)."
+          else
+            echo "::warning::No PULLQUOTE_KEYSTORE_B64 secret, so this APK is signed with the test key."
+          fi
+      - name: Build the APK
+        working-directory: android
+        env:
+          PULLQUOTE_KEY_PASSWORD: ${{ secrets.PULLQUOTE_KEY_PASSWORD }}
+          PULLQUOTE_KEY_ALIAS: ${{ secrets.PULLQUOTE_KEY_ALIAS }}
+          VERSION_NAME: ${{ steps.ver.outputs.version }}
+          VERSION_CODE: ${{ github.run_number }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../pullquote.apk
+      - name: Show who signed it
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs pullquote.apk | grep -E "Signer #1 certificate (DN|SHA-256)"
+          ls -l pullquote.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pullquote-apk
+          path: pullquote.apk
+
+  phone-check:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pullquote-apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Get the live edition the app should show
+        run: curl -sfL https://m4roon3d.github.io/pullquote/feed.json -o live-feed.json || cp feed.json live-feed.json
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          emulator-boot-timeout: 900
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash .github/scripts/phone-check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone-shots
+          path: phone-shots
+      - name: Fail on any failed check
+        run: |
+          cat phone-shots/results.txt
+          ! grep -q '^FAIL' phone-shots/results.txt
+          grep -q '^PASS install' phone-shots/results.txt
+
+  release:
+    needs: [build, phone-check]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pullquote-apk
+      - name: Publish pullquote.apk as the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          TAG="android-v${VERSION}-${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" pullquote.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --latest \
+            --title "pullquote ${VERSION} for Android (build ${GITHUB_RUN_NUMBER})" \
+            --notes "Built from ${GITHUB_SHA::7}. On your phone, download pullquote.apk and open it to install. Each build installs over the last one when it is signed with the same key. The app reads the live daily edition, so you don't need a new APK for new stories."
