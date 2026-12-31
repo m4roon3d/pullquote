@@ -62,4 +62,8 @@ test('setup and desk detection', () => {
   assert.equal(detectSetup('clone and build from source'), 'Dev-Only');
   assert.equal(guessDesk('Run GGUF models locally with Ollama'), 'local');
   assert.equal(guessDesk('Visual workflow automation like Zapier'), 'workflows');
+  assert.equal(guessDesk('GitOps continuous deployment for Kubernetes with Helm'), 'devops');
+  assert.equal(guessDesk('Automates changelog and release notes with semantic versioning'), 'release');
+  assert.equal(guessDesk('A Flutter app for Android and iOS'), 'mobile');
+  assert.equal(guessDesk('Next.js SaaS starter with a full-stack dashboard'), 'webapps');
 });

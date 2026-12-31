@@ -1,6 +1,6 @@
 {
-  "maxStories": 10,
-  "radarSize": 7,
+  "maxStories": 14,
+  "radarSize": 9,
   "breakoutDays": 45,
   "minStarsBreakout": 150,
   "minStarsMover": 1500,
@@ -46,6 +46,42 @@
         "n8n",
         "no-code",
         "zapier-alternative"
+      ]
+    },
+    "devops": {
+      "topics": [
+        "devops",
+        "kubernetes",
+        "infrastructure-as-code",
+        "observability",
+        "gitops"
+      ]
+    },
+    "release": {
+      "topics": [
+        "release-automation",
+        "release-management",
+        "continuous-delivery",
+        "changelog",
+        "semantic-release"
+      ]
+    },
+    "mobile": {
+      "topics": [
+        "android",
+        "ios",
+        "flutter",
+        "react-native",
+        "kotlin-multiplatform"
+      ]
+    },
+    "webapps": {
+      "topics": [
+        "web-app",
+        "nextjs",
+        "sveltekit",
+        "pwa",
+        "fullstack"
       ]
     }
   },
