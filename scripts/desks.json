@@ -1,0 +1,65 @@
+{
+  "maxStories": 10,
+  "radarSize": 7,
+  "breakoutDays": 45,
+  "minStarsBreakout": 150,
+  "minStarsMover": 1500,
+  "coverCooldownDays": 7,
+  "desks": {
+    "agents": {
+      "topics": [
+        "ai-agents",
+        "browser-automation",
+        "web-scraping",
+        "mcp-server"
+      ]
+    },
+    "social": {
+      "topics": [
+        "social-media-automation",
+        "instagram-bot",
+        "twitter-bot",
+        "social-media-scheduler",
+        "linkedin-automation",
+        "tiktok"
+      ]
+    },
+    "growth": {
+      "topics": [
+        "youtube-shorts",
+        "content-generation",
+        "seo-tools",
+        "marketing-automation"
+      ]
+    },
+    "local": {
+      "topics": [
+        "local-llm",
+        "ollama",
+        "llm-inference",
+        "self-hosted-ai"
+      ]
+    },
+    "workflows": {
+      "topics": [
+        "workflow-automation",
+        "n8n",
+        "no-code",
+        "zapier-alternative"
+      ]
+    }
+  },
+  "exclude": [],
+  "excludeKeywords": [
+    "jailbreak",
+    "uncensored",
+    "abliterated",
+    "nsfw",
+    "crack",
+    "keygen",
+    "cheat",
+    "spam",
+    "account-generator",
+    "stealer"
+  ]
+}

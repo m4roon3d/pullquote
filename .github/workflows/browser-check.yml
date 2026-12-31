@@ -1,0 +1,55 @@
+name: Browser check
+
+# Runs the phone and desktop checks and saves screenshots to the qa-shots branch.
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: ['qa/**']
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests and feed check
+        run: |
+          node --test tests/*.test.mjs
+          node scripts/check-feed.mjs
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Phone and desktop checks
+        run: |
+          npx --yes serve@14 -l 4173 . > /tmp/serve.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
+          node tests/browser-check.mjs || true
+          cat qa-shots/results.txt
+      - name: Save screenshots to the qa-shots branch
+        if: github.event_name != 'pull_request'
+        run: |
+          src="${GITHUB_REF_NAME}"
+          mv qa-shots /tmp/qa-shots
+          git config user.name "pullquote-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan qa-shots
+          git rm -rfq .
+          cp -r /tmp/qa-shots/. .
+          echo "Screens from ${src} at ${GITHUB_SHA::7}" > README.md
+          git add -A
+          git commit -qm "Screens from ${src} ${GITHUB_SHA::7}"
+          git push -f origin qa-shots
+          mkdir -p qa-shots && cp /tmp/qa-shots/results.txt qa-shots/
+      - name: Fail on any failed check
+        run: |
+          f=qa-shots/results.txt; [ -f "$f" ] || f=/tmp/qa-shots/results.txt
+          ! grep -q '^FAIL' "$f"
+          grep -q 'No page errors' "$f"

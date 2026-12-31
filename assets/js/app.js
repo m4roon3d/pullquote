@@ -1,0 +1,622 @@
+import {
+  SITE, DESKS, VERDICTS, SETUPS, deskLabel, formatCount, freshnessLabel, daysBetween,
+  parseRepoInput, heuristicStory, buildPrompt, mergeAiDraft, assembleStory, techBrief, momentum,
+} from './core.js';
+import { fetchBundle } from './github.js';
+import { complete, PROVIDERS } from './llm.js';
+import { store } from './store.js';
+
+/* ---------- helpers ---------- */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = (u) => (/^https:\/\//i.test(String(u || '')) ? u : null);
+const verdictClass = (v) => ({ 'Worth Installing': 'v-worth', Watchlist: 'v-watch', 'Hype Alert': 'v-hype' }[v] || 'plain');
+const badge = (v) => `<span class="badge ${verdictClass(v)}">${esc(v)}</span>`;
+const isTyping = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+
+const ICON = {
+  bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg>',
+  gh: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>',
+  up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11M7 10l4-7a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.2 7.5a2 2 0 0 1-2 1.7H7"/><path d="M3 10h4v11H3z"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.2v.1"/></svg>',
+  x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+};
+
+/* ---------- state ---------- */
+const state = {
+  feed: null,
+  desk: 'all',
+  verdicts: new Set(),
+  setups: new Set(),
+  order: [], // ids of stories in visible order, for j/k
+  current: null,
+};
+
+const allStories = () => [...(state.feed?.stories || []), ...store.scans()];
+const byId = (id) => allStories().find((s) => s.id === id);
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------- boot ---------- */
+async function boot() {
+  wireChrome();
+  try {
+    const res = await fetch('feed.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    state.feed = await res.json();
+  } catch {
+    state.feed = { edition: {}, stories: [], radar: [] };
+    showNotice('Today’s edition could not be loaded. Your scans and reading list still work.');
+  }
+  state.feed.stories = (state.feed.stories || []).slice().sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || momentum(b) - momentum(a));
+  renderEdition();
+  renderAll();
+  updateSavedCount();
+  route();
+}
+
+function showNotice(msg) {
+  const n = $('#notice');
+  n.textContent = msg;
+  n.hidden = false;
+}
+
+function renderEdition() {
+  const e = state.feed.edition || {};
+  const d = e.date ? new Date(e.date + 'T12:00:00') : new Date();
+  const long = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  const short = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const label = $('#edition-label');
+  const fit = () => { label.textContent = matchMedia('(max-width: 560px)').matches ? `Edition · ${short}` : `Daily Edition · ${long}`; };
+  fit();
+  matchMedia('(max-width: 560px)').addEventListener('change', fit);
+  if (e.method) $('#method-text').textContent = e.method;
+  const gen = e.generatedAt ? new Date(e.generatedAt) : null;
+  $('#foot-meta').textContent = [
+    e.issueNo ? `No. ${e.issueNo}` : null,
+    gen ? `Data pulled ${gen.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}` : null,
+    e.kind === 'launch' ? 'Launch edition' : e.kind === 'scan' ? 'Automated scan' : null,
+  ].filter(Boolean).join(' · ');
+}
+
+/* ---------- desks + filters ---------- */
+function visible(stories) {
+  return stories.filter((s) =>
+    (state.desk === 'all' || s.desk === state.desk) &&
+    (!state.verdicts.size || state.verdicts.has(s.scorecard?.verdict)) &&
+    (!state.setups.size || state.setups.has(s.scorecard?.setup)));
+}
+
+function renderTabs() {
+  const counts = {};
+  for (const s of state.feed.stories) counts[s.desk] = (counts[s.desk] || 0) + 1;
+  $('#desk-tabs').innerHTML = DESKS.map((d) => {
+    const n = d.id === 'all' ? state.feed.stories.length : counts[d.id] || 0;
+    return `<button class="tab" role="tab" data-desk="${d.id}" aria-selected="${state.desk === d.id}">${esc(d.label)}<span class="n">${n}</span></button>`;
+  }).join('');
+}
+
+function renderFilters() {
+  const chip = (group, v) => `<button class="chip" data-group="${group}" data-value="${esc(v)}" aria-pressed="${state[group].has(v)}">${esc(v)}</button>`;
+  $('#f-verdict').innerHTML = VERDICTS.map((v) => chip('verdicts', v)).join('');
+  $('#f-setup').innerHTML = SETUPS.map((v) => chip('setups', v)).join('');
+  const n = state.verdicts.size + state.setups.size;
+  $('#filter-count').hidden = !n;
+  $('#filter-count').textContent = n;
+}
+
+/* ---------- front page ---------- */
+function renderAll() {
+  renderTabs();
+  renderFilters();
+  const list = visible(state.feed.stories);
+  const scans = visible(store.scans());
+  const [lead, ...rest] = list;
+
+  $('#hero').innerHTML = lead ? heroHTML(lead) : emptyHTML();
+  $('#featured').innerHTML = rest.map(cardHTML).join('');
+  $('#featured-meta').textContent = rest.length ? `${rest.length} ${rest.length === 1 ? 'story' : 'stories'}` : '';
+  $('.section-rule', $('.col-main')).hidden = !rest.length;
+
+  $('#your-scans').hidden = !scans.length;
+  $('#scans-grid').innerHTML = scans.map((s) => cardHTML(s, true)).join('');
+
+  renderRadar();
+  state.order = [...list, ...scans].map((s) => s.id);
+}
+
+function emptyHTML() {
+  return `<div class="empty"><h3>Nothing on this desk with these filters</h3><p>Try another desk, or <button class="link-btn" data-action="clear-filters">clear the filters</button>.</p></div>`;
+}
+
+function metaRow(s, { mini = false } = {}) {
+  const v = s.scorecard?.velocity;
+  return `<div class="meta-row">
+    ${badge(s.scorecard?.verdict)}
+    <span class="mono">${esc(s.repo)}</span>
+    <span class="mono">★ ${formatCount(s.stats?.stars)}</span>
+    ${!mini && v ? `<span class="mono">+${formatCount(v.perDay)}/day</span>` : ''}
+    <span class="mono">${s.readingTime || 1} min read</span>
+  </div>`;
+}
+
+function heroHTML(s) {
+  const v = s.scorecard?.velocity || {};
+  return `<article class="hero" data-open="${esc(s.id)}">
+    <div>
+      <span class="kicker">${esc(deskLabel(s.desk))}<span class="sep"></span><span class="plain">Lead story</span></span>
+      <h2><a href="#/story/${esc(s.id)}">${esc(s.headline)}</a></h2>
+      <p class="dek">${esc(s.subhead)}</p>
+      <p class="hook">${esc(s.hook)}</p>
+      ${metaRow(s)}
+    </div>
+    <div class="hero-side" aria-label="At a glance">
+      <div class="stat"><span class="k">Stars</span><span class="v">${formatCount(s.stats?.stars)}</span></div>
+      <div class="stat"><span class="k">Star velocity</span><span class="v">+${formatCount(v.perDay)}<small>/day</small></span></div>
+      <div class="stat"><span class="k">Last commit</span><span class="v">${esc(freshnessLabel(daysBetween(s.stats?.pushedAt)))}</span></div>
+      <div class="stat"><span class="k">Setup</span><span class="v">${esc(s.scorecard?.setup)}</span></div>
+    </div>
+  </article>`;
+}
+
+function cardHTML(s, isScan = false) {
+  const saved = store.isSaved(s.id);
+  return `<article class="card" data-open="${esc(s.id)}">
+    <span class="kicker">${esc(deskLabel(s.desk))}${isScan ? '<span class="sep"></span><span class="plain tag-scan">Your scan</span>' : ''}</span>
+    <h3><a href="#/story/${esc(s.id)}">${esc(s.headline)}</a></h3>
+    <p class="dek">${esc(s.subhead)}</p>
+    <div class="meta-row">
+      ${badge(s.scorecard?.verdict)}
+      <span class="mono">${esc(s.scorecard?.setup)}</span>
+      <span class="mono">${s.readingTime || 1} min</span>
+      <button class="icon-btn save-mini" data-action="save" data-id="${esc(s.id)}" aria-pressed="${saved}" aria-label="${saved ? 'Remove from' : 'Save to'} reading list">${ICON.bookmark}</button>
+    </div>
+  </article>`;
+}
+
+function renderRadar() {
+  const all = state.feed.radar || [];
+  const items = state.desk === 'all' ? all : all.filter((r) => r.desk === state.desk);
+  const list = items.length ? items : all;
+  $('#radar').innerHTML = list.map((r) => {
+    const age = daysBetween(r.createdAt);
+    const url = safeUrl(r.url) || `https://github.com/${r.repo}`;
+    return `<li>
+      <a class="repo" href="${esc(url)}" target="_blank" rel="noopener">${esc(r.repo)}</a>
+      <p>${esc(r.line)}</p>
+      <span class="rmeta"><span>★ ${formatCount(r.stars)}</span>${r.perDay ? `<span class="up">+${formatCount(r.perDay)}/day</span>` : ''}<span>${age != null ? (age <= 1 ? 'new this week' : `${age} days old`) : ''}</span><span>${esc(deskLabel(r.desk))}</span></span>
+    </li>`;
+  }).join('');
+}
+
+/* ---------- reader ---------- */
+function openStory(id, { push = true } = {}) {
+  const s = byId(id);
+  if (!s) return;
+  state.current = id;
+  if (push && location.hash !== `#/story/${id}`) history.pushState(null, '', `#/story/${id}`);
+  const v = s.scorecard?.velocity || {};
+  const saved = store.isSaved(id);
+  const fresh = daysBetween(s.stats?.pushedAt);
+  const notes = (arr, kind) => (arr && arr.length
+    ? `<ul>${arr.map((n) => `<li>${esc(n.text)}${safeUrl(n.url) ? ` <a class="cite" href="${esc(n.url)}" target="_blank" rel="noopener">#${esc(String(n.url).split('/').pop())}${n.state ? ' · ' + esc(n.state) : ''}</a>` : ''}</li>`).join('')}</ul>`
+    : `<p class="none">${kind === 'praise' ? 'No clear praise in the issues we read.' : 'No recurring complaints in the issues we read.'}</p>`);
+  const prov = provenance(s);
+
+  $('#r-kicker').textContent = `${deskLabel(s.desk)} · ${s.repo}`;
+  $('#r-body').innerHTML = `
+    <span class="kicker">${esc(deskLabel(s.desk))}<span class="sep"></span>${badge(s.scorecard?.verdict)}</span>
+    <h1 id="r-headline">${esc(s.headline)}</h1>
+    <p class="dek">${esc(s.subhead)}</p>
+    <div class="byline">
+      <span class="mono">${esc(s.repo)}</span>
+      <span class="mono">${s.readingTime || 1} min read</span>
+      <span class="spacer"></span>
+      <div class="reader-tools">
+        <button class="btn small" data-action="save" data-id="${esc(id)}" aria-pressed="${saved}">${ICON.bookmark}<span>${saved ? 'Saved' : 'Save for later'}</span></button>
+        <button class="btn small" data-action="brief" data-id="${esc(id)}">${ICON.copy}<span>Copy Tech Brief</span></button>
+      </div>
+    </div>
+    <h2 class="label-60">The 60-Second Dispatch</h2>
+    <div class="prose">${(s.dispatch || []).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+
+    <section class="field-notes" aria-labelledby="fn-title">
+      <header><h2 id="fn-title">Field Notes</h2><span class="mono muted">from GitHub issues</span></header>
+      <div class="fn-cols">
+        <div class="fn-col praise"><h3>${ICON.up} What developers praise</h3>${notes(s.fieldNotes?.praise, 'praise')}</div>
+        <div class="fn-col friction"><h3>${ICON.warn} Gotchas &amp; friction</h3>${notes(s.fieldNotes?.friction, 'friction')}</div>
+      </div>
+    </section>
+
+    <section class="scorecard" aria-labelledby="sc-title">
+      <h2 id="sc-title">Review Scorecard</h2>
+      <dl class="score-grid">
+        <div><dt>Verdict</dt><dd>${badge(s.scorecard?.verdict)}</dd></div>
+        <div><dt>Setup effort</dt><dd>${esc(s.scorecard?.setup)}</dd></div>
+        <div><dt>Star velocity</dt><dd>+${formatCount(v.perDay)} a day<small>${esc(v.basis || '')}</small></dd></div>
+        <div><dt>Last commit</dt><dd>${esc(freshnessLabel(fresh))}<small>${s.stats?.pushedAt ? esc(s.stats.pushedAt.slice(0, 10)) : ''}</small></dd></div>
+        <div><dt>License</dt><dd>${esc(s.scorecard?.license)}<small>${esc(s.scorecard?.licenseNote || '')}</small></dd></div>
+        <div><dt>Stars</dt><dd>${formatCount(s.stats?.stars)}<small>${formatCount(s.stats?.forks)} forks · ${esc(s.scorecard?.language || '')}</small></dd></div>
+      </dl>
+      <div class="score-cta">
+        <a class="btn primary" href="${esc(safeUrl(s.url) || 'https://github.com/' + s.repo)}" target="_blank" rel="noopener">${ICON.gh}<span>Open on GitHub</span></a>
+        ${safeUrl(s.homepage) ? `<a class="btn" href="${esc(s.homepage)}" target="_blank" rel="noopener"><span>Project site</span></a>` : ''}
+        ${s.source === 'scan' ? `<button class="link-btn" data-action="remove-scan" data-id="${esc(id)}">Remove this scan</button>` : ''}
+      </div>
+      ${(s.tags || []).length ? `<div class="tags">${s.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
+    </section>
+    <p class="provenance">${esc(prov)}</p>`;
+
+  const i = state.order.indexOf(id);
+  $('#r-prev').disabled = i <= 0;
+  $('#r-next').disabled = i < 0 || i >= state.order.length - 1;
+  const dlg = $('#reader');
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+  document.title = `${s.headline} · ${SITE.name}`;
+}
+
+function provenance(s) {
+  const when = s.scannedAt ? new Date(s.scannedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+  if (s.method === 'editorial') return `Written by the ${SITE.name} desk from GitHub data pulled on ${when}: repository facts, the README and the issue tracker. Field Notes paraphrase the linked issues; no quotes are invented.`;
+  if (s.method === 'ai') return `Drafted by ${s.model || 'an AI model'} on ${when} from the repository facts, README and the linked issues, then checked against them. Treat it as a first read, not a review.`;
+  return `Automatic draft from ${when}, assembled from the README and issue tracker without an AI model. Add an API key in Scan settings for a written story.`;
+}
+
+function closeReader() {
+  const dlg = $('#reader');
+  if (dlg.open) dlg.close();
+}
+$('#reader').addEventListener('close', () => {
+  state.current = null;
+  document.title = `${SITE.name} · The daily read on open-source automation`;
+  if (location.hash.startsWith('#/story/')) history.replaceState(null, '', location.pathname + location.search);
+});
+
+function step(dir) {
+  const i = state.order.indexOf(state.current);
+  const next = state.order[i + dir];
+  if (next) openStory(next);
+}
+
+function route() {
+  const m = location.hash.match(/^#\/story\/([\w-]+)/);
+  if (m) openStory(m[1], { push: false });
+  else closeReader();
+}
+window.addEventListener('popstate', route);
+
+/* ---------- saving + brief ---------- */
+function toggleSave(id) {
+  const s = byId(id);
+  if (!s) return;
+  const on = store.toggleSaved(s);
+  toast(on ? 'Saved to your reading list' : 'Removed from your reading list');
+  updateSavedCount();
+  $$(`[data-action="save"][data-id="${CSS.escape(id)}"]`).forEach((b) => {
+    b.setAttribute('aria-pressed', on);
+    const label = b.querySelector('span');
+    if (label) label.textContent = on ? 'Saved' : 'Save for later';
+    if (b.classList.contains('save-mini')) b.setAttribute('aria-label', `${on ? 'Remove from' : 'Save to'} reading list`);
+  });
+  if ($('#saved').open) renderSaved();
+}
+
+function updateSavedCount() {
+  const n = store.saved().length;
+  $('#saved-count').hidden = !n;
+  $('#saved-count').textContent = n;
+}
+
+async function copyBrief(id) {
+  const s = byId(id);
+  if (!s) return;
+  const text = techBrief(s);
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const ta = Object.assign(document.createElement('textarea'), { value: text });
+    document.body.append(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  toast('Tech brief copied');
+}
+
+function renderSaved() {
+  const list = store.saved();
+  $('#saved-body').innerHTML = list.length
+    ? list.map((s) => {
+      const live = byId(s.id);
+      return `<div class="saved-item">
+        ${live ? `<a href="#/story/${esc(s.id)}" data-close-drawer>${esc(s.headline)}</a>` : `<span class="saved-gone">${esc(s.headline)}</span>`}
+        <span class="mono">${esc(s.repo)} · ${esc(deskLabel(s.desk))}${live ? '' : ' · no longer in this edition'}</span>
+        <button class="icon-btn" data-action="unsave" data-id="${esc(s.id)}" aria-label="Remove ${esc(s.headline)}">${ICON.x}</button>
+      </div>`;
+    }).join('')
+    : `<div class="empty"><h3>Nothing saved yet</h3><p>Tap the bookmark on any story to keep it here.</p></div>`;
+}
+
+/* ---------- search ---------- */
+function openSearch() {
+  const d = $('#search');
+  if (!d.open) d.showModal();
+  $('#q').value = '';
+  renderResults('');
+  $('#q').focus();
+}
+
+function renderResults(q) {
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const pool = allStories();
+  const hits = terms.length
+    ? pool.map((s) => {
+      const hay = [s.headline, s.subhead, s.repo, s.hook, ...(s.dispatch || []), deskLabel(s.desk), ...(s.tags || [])].join(' ').toLowerCase();
+      if (!terms.every((t) => hay.includes(t))) return null;
+      const score = terms.reduce((n, t) => n + (s.headline.toLowerCase().includes(t) ? 3 : 0) + (s.repo.toLowerCase().includes(t) ? 2 : 0), 0);
+      return { s, score };
+    }).filter(Boolean).sort((a, b) => b.score - a.score).map((x) => x.s)
+    : pool.slice(0, 8);
+  const mark = (txt) => {
+    let out = esc(txt);
+    for (const t of terms) out = out.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'), '<mark>$1</mark>');
+    return out;
+  };
+  $('#results').innerHTML = hits.length
+    ? hits.slice(0, 20).map((s, i) => `<li role="option" aria-selected="${i === 0}"><a href="#/story/${esc(s.id)}"><span class="rh">${mark(s.headline)}</span><span class="rs">${mark(s.repo)} · ${esc(deskLabel(s.desk))} · ${esc(s.scorecard?.verdict)}</span></a></li>`).join('')
+    : `<li class="none">No stories match “${esc(q)}”. You can scan a repo by name instead.</li>`;
+}
+
+function moveSel(dir) {
+  const items = $$('#results li[role="option"]');
+  if (!items.length) return;
+  let i = items.findIndex((li) => li.getAttribute('aria-selected') === 'true');
+  items[i]?.setAttribute('aria-selected', 'false');
+  i = (i + dir + items.length) % items.length;
+  items[i].setAttribute('aria-selected', 'true');
+  items[i].scrollIntoView({ block: 'nearest' });
+}
+
+/* ---------- scan drawer ---------- */
+function loadSettingsForm() {
+  const s = store.settings();
+  $('#s-provider').value = s.provider || 'gemini';
+  $('#s-key').value = s.apiKey || '';
+  $('#s-model').value = s.model || '';
+  $('#s-base').value = s.baseUrl || '';
+  $('#s-gh').value = s.githubToken || '';
+  syncProvider();
+  scanModeHint();
+}
+function syncProvider() {
+  const p = $('#s-provider').value;
+  $('#s-model').placeholder = PROVIDERS[p].defaultModel;
+  $$('.openai-only').forEach((el) => { el.hidden = p !== 'openai'; });
+}
+function readSettingsForm() {
+  return {
+    provider: $('#s-provider').value,
+    apiKey: $('#s-key').value.trim(),
+    model: $('#s-model').value.trim(),
+    baseUrl: $('#s-base').value.trim(),
+    githubToken: $('#s-gh').value.trim(),
+  };
+}
+function scanModeHint() {
+  const s = store.settings();
+  $('#scan-mode').textContent = s.apiKey
+    ? `AI story with ${PROVIDERS[s.provider]?.label || 'your model'}${s.model ? ` (${s.model})` : ''}. Your key stays in this browser.`
+    : 'No AI key set, so you’ll get an automatic draft from the README and issues. Add a key in settings below for a written story.';
+}
+
+function setSteps(list) {
+  const ol = $('#scan-steps');
+  ol.hidden = false;
+  ol.innerHTML = list.map((t) => `<li>${esc(t)}</li>`).join('');
+  return $$('li', ol);
+}
+
+let scanAbort = null;
+async function runScan(input) {
+  const full = parseRepoInput(input);
+  const out = $('#scan-result');
+  out.innerHTML = '';
+  if (!full) {
+    out.innerHTML = `<p class="error">That doesn’t look like a GitHub repository. Try owner/repo or a github.com link.</p>`;
+    return;
+  }
+  scanAbort?.abort();
+  scanAbort = new AbortController();
+  const signal = scanAbort.signal;
+  const s = store.settings();
+  const go = $('#scan-go');
+  go.disabled = true;
+  go.textContent = 'Scanning…';
+  const steps = setSteps(['Reading repository facts', 'Reading README and top issues', s.apiKey ? 'Writing the story with AI' : 'Assembling the automatic draft', 'Filing it to your edition']);
+  const mark = (i, cls) => { steps.forEach((li, j) => { if (j < i) li.className = 'done'; }); steps[i].className = cls; };
+  try {
+    mark(0, 'doing');
+    const opts = { token: s.githubToken, signal };
+    const bundle = await fetchBundle(full, opts);
+    mark(1, 'doing');
+    await new Promise((r) => setTimeout(r, 120));
+    mark(2, 'doing');
+    const fallback = heuristicStory(bundle);
+    let draft = fallback;
+    let model = null;
+    let aiError = null;
+    if (s.apiKey) {
+      try {
+        model = s.model || PROVIDERS[s.provider].defaultModel;
+        const raw = await complete({ provider: s.provider, apiKey: s.apiKey, model, baseUrl: s.baseUrl, prompt: buildPrompt(bundle), signal });
+        draft = mergeAiDraft(raw, fallback, bundle.issues);
+        if (draft.aiError) aiError = draft.aiError;
+      } catch (e) {
+        if (e.name === 'AbortError') throw e;
+        aiError = `${e.message} So this is the automatic draft instead.`;
+        model = null;
+      }
+    }
+    mark(3, 'doing');
+    const story = assembleStory(bundle, draft, { source: 'scan', model: draft.method === 'ai' ? model : null });
+    store.addScan(story);
+    steps.forEach((li) => { li.className = 'done'; });
+    renderAll();
+    out.innerHTML = `<div class="scan-card">
+      <span class="kicker">${esc(deskLabel(story.desk))}<span class="sep"></span>${badge(story.scorecard.verdict)}</span>
+      <h3>${esc(story.headline)}</h3>
+      <p>${esc(story.subhead)}</p>
+      ${aiError ? `<p class="error">${esc(aiError)}</p>` : ''}
+      <div class="actions">
+        <a class="btn primary small" href="#/story/${esc(story.id)}" data-close-drawer>Read the story</a>
+        <button class="btn small" data-action="save" data-id="${esc(story.id)}" aria-pressed="${store.isSaved(story.id)}">${ICON.bookmark}<span>${store.isSaved(story.id) ? 'Saved' : 'Save for later'}</span></button>
+      </div>
+    </div>`;
+  } catch (e) {
+    if (e.name === 'AbortError') return;
+    const i = steps.findIndex((li) => li.className === 'doing');
+    if (i >= 0) steps[i].className = 'fail';
+    out.innerHTML = `<p class="error">${esc(e.message || 'The scan failed.')}</p>`;
+  } finally {
+    go.disabled = false;
+    go.textContent = 'Scan';
+  }
+}
+
+/* ---------- theme ---------- */
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  store.setTheme(next);
+  $('meta[name="theme-color"]').setAttribute('content', next === 'dark' ? '#141413' : '#FAF9F6');
+}
+
+/* ---------- wiring ---------- */
+function openDrawer(id) {
+  $$('dialog[open]').forEach((d) => { if (d.id !== id) d.close(); });
+  const d = $('#' + id);
+  if (!d.open) d.showModal();
+  return d;
+}
+
+function toggleFilters(force) {
+  const pop = $('#filters');
+  const show = force ?? pop.hidden;
+  pop.hidden = !show;
+  $('#btn-filters').setAttribute('aria-expanded', show);
+  if (show) pop.querySelector('.chip')?.focus();
+}
+
+function wireChrome() {
+  $('#btn-theme').addEventListener('click', toggleTheme);
+  $('#btn-search').addEventListener('click', openSearch);
+  $('#btn-guide').addEventListener('click', () => openDrawer('guide'));
+  $('#btn-saved').addEventListener('click', () => { renderSaved(); openDrawer('saved'); });
+  $('#btn-scan').addEventListener('click', () => { loadSettingsForm(); openDrawer('scan'); setTimeout(() => $('#scan-url').focus(), 50); });
+  $('#btn-filters').addEventListener('click', (e) => { e.stopPropagation(); toggleFilters(); });
+  $('#f-done').addEventListener('click', () => toggleFilters(false));
+  $('#f-clear').addEventListener('click', () => { state.verdicts.clear(); state.setups.clear(); renderAll(); });
+  document.addEventListener('click', (e) => {
+    const pop = $('#filters');
+    if (!pop.hidden && !pop.contains(e.target) && e.target !== $('#btn-filters')) toggleFilters(false);
+  });
+
+  $('#desk-tabs').addEventListener('click', (e) => {
+    const t = e.target.closest('[data-desk]');
+    if (!t) return;
+    state.desk = t.dataset.desk;
+    renderAll();
+    t.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  });
+  $('#desk-tabs').addEventListener('keydown', (e) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const tabs = $$('.tab');
+    const i = tabs.findIndex((t) => t.dataset.desk === state.desk);
+    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+    state.desk = next.dataset.desk;
+    renderAll();
+    $(`.tab[data-desk="${state.desk}"]`).focus();
+  });
+
+  $('#filters').addEventListener('click', (e) => {
+    const c = e.target.closest('.chip');
+    if (!c) return;
+    const set = state[c.dataset.group];
+    set.has(c.dataset.value) ? set.delete(c.dataset.value) : set.add(c.dataset.value);
+    renderAll();
+    $(`.chip[data-group="${c.dataset.group}"][data-value="${CSS.escape(c.dataset.value)}"]`)?.focus();
+  });
+
+  // Delegated actions anywhere on the page or in dialogs.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-action]');
+    if (a) {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = a.dataset.id;
+      if (a.dataset.action === 'save') toggleSave(id);
+      else if (a.dataset.action === 'brief') copyBrief(id);
+      else if (a.dataset.action === 'unsave') { store.removeSaved(id); renderSaved(); updateSavedCount(); renderAll(); }
+      else if (a.dataset.action === 'remove-scan') { store.removeScan(id); closeReader(); renderAll(); toast('Scan removed'); }
+      else if (a.dataset.action === 'clear-filters') { state.verdicts.clear(); state.setups.clear(); state.desk = 'all'; renderAll(); }
+      return;
+    }
+    if (e.target.closest('[data-close]')) { e.target.closest('dialog')?.close(); return; }
+    const link = e.target.closest('a[href^="#/story/"]');
+    if (link) {
+      e.preventDefault();
+      $$('dialog[open]').forEach((d) => { if (d.id !== 'reader') d.close(); });
+      openStory(link.getAttribute('href').slice(8));
+      return;
+    }
+    const open = e.target.closest('[data-open]');
+    if (open && !e.target.closest('a, button')) openStory(open.dataset.open);
+  });
+
+  // Click on a dialog backdrop closes it.
+  $$('dialog').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+
+  $('#r-prev').addEventListener('click', () => step(-1));
+  $('#r-next').addEventListener('click', () => step(1));
+
+  $('#q').addEventListener('input', (e) => renderResults(e.target.value));
+  $('#q').addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); moveSel(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); moveSel(-1); }
+    else if (e.key === 'Enter') {
+      const sel = $('#results li[aria-selected="true"] a');
+      if (sel) { e.preventDefault(); $('#search').close(); openStory(sel.getAttribute('href').slice(8)); }
+    }
+  });
+
+  $('#scan-form').addEventListener('submit', (e) => { e.preventDefault(); runScan($('#scan-url').value); });
+  $('#s-provider').addEventListener('change', syncProvider);
+  $('#s-save').addEventListener('click', () => { store.setSettings(readSettingsForm()); scanModeHint(); toast('Settings saved in this browser'); });
+  $('#s-clear').addEventListener('click', () => { store.clearKeys(); loadSettingsForm(); toast('Keys removed from this browser'); });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const readerOpen = $('#reader').open;
+    const otherOpen = $$('dialog[open]').some((d) => d.id !== 'reader');
+    if (e.key === 'Escape' && !$('#filters').hidden) { toggleFilters(false); return; }
+    if (isTyping(e)) return;
+    if (e.key === '/') { e.preventDefault(); openSearch(); }
+    else if (e.key === 'd') toggleTheme();
+    else if (e.key === '?') openDrawer('guide');
+    else if (e.key === 's' && !otherOpen) { e.preventDefault(); $('#btn-scan').click(); }
+    else if (readerOpen && !otherOpen && (e.key === 'j' || e.key === 'ArrowRight')) step(1);
+    else if (readerOpen && !otherOpen && (e.key === 'k' || e.key === 'ArrowLeft')) step(-1);
+    else if (readerOpen && !otherOpen && e.key === 'b' && state.current) toggleSave(state.current);
+  });
+}
+
+boot();

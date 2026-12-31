@@ -1,0 +1,61 @@
+name: Daily scan
+
+on:
+  schedule:
+    - cron: '17 1 * * *'   # 06:47 IST every day
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only print what would be picked'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Scan GitHub and write today's edition
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: node scripts/daily-scan.mjs
+      - name: Check feed.json
+        run: node scripts/check-feed.mjs
+      - name: Commit the new edition
+        id: commit
+        run: |
+          if git diff --quiet -- feed.json data; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "pullquote-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.json data
+          git commit -m "Daily edition $(date -u +%Y-%m-%d)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: scan
+    if: needs.scan.outputs.changed == 'true'
+    uses: ./.github/workflows/pages.yml

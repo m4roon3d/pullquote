@@ -1,0 +1,11 @@
+{
+  "name": "pullquote",
+  "short_name": "pullquote",
+  "description": "The daily read on the open-source automation boom",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#FAF9F6",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

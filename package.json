@@ -1,0 +1,14 @@
+{
+  "name": "pullquote",
+  "private": true,
+  "type": "module",
+  "description": "A daily tech newsroom built from trending GitHub repositories.",
+  "scripts": {
+    "start": "npx --yes serve -l 4173 .",
+    "scan": "node scripts/daily-scan.mjs",
+    "scan:dry": "DRY_RUN=1 node scripts/daily-scan.mjs",
+    "check": "node scripts/check-feed.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

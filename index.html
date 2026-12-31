@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>pullquote · The daily read on open-source automation</title>
+  <meta name="description" content="A daily tech newsroom built from trending GitHub repositories in AI agents, social automation, content bots, local AI and workflows.">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script>
+    try { const t = JSON.parse(localStorage.getItem('pullquote.theme')); if (t) document.documentElement.dataset.theme = t; } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#front">Skip to the stories</a>
+
+  <header class="masthead" id="top">
+    <div class="bar wrap">
+      <p class="edition mono"><span class="pulse" aria-hidden="true"></span><span id="edition-label">Daily Edition</span></p>
+      <div class="tools">
+        <button class="icon-btn" id="btn-search" aria-label="Search stories (/)" title="Search ( / )">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-saved" aria-label="Saved reading list" title="Reading list">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>
+          <span class="count" id="saved-count" hidden>0</span>
+        </button>
+        <button class="icon-btn" id="btn-theme" aria-label="Toggle dark mode (d)" title="Theme ( d )">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-guide" aria-label="Guide and shortcuts (?)" title="Guide ( ? )">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>
+        </button>
+        <button class="btn primary" id="btn-scan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>
+          <span>Scan Repo</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="nameplate wrap">
+      <h1 class="logo"><a href="./" aria-label="pullquote, front page">pullquote<span class="dot">.</span></a></h1>
+      <p class="tagline">The daily read on the open-source automation boom</p>
+    </div>
+
+    <nav class="desks wrap" aria-label="Topic desks">
+      <div class="tabs" role="tablist" id="desk-tabs"></div>
+      <button class="filter-btn" id="btn-filters" aria-haspopup="dialog" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        <span>Filters</span><span class="count" id="filter-count" hidden>0</span>
+      </button>
+      <div class="popover" id="filters" role="dialog" aria-label="Filter stories" hidden>
+        <fieldset>
+          <legend>Verdict</legend>
+          <div class="chips" id="f-verdict"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Setup effort</legend>
+          <div class="chips" id="f-setup"></div>
+        </fieldset>
+        <div class="popover-foot">
+          <button class="link-btn" id="f-clear">Clear filters</button>
+          <button class="btn small" id="f-done">Done</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="front" class="wrap" tabindex="-1">
+    <div id="notice" class="notice" hidden></div>
+    <div class="front-grid">
+      <div class="col-main">
+        <section id="hero" aria-label="Lead story"></section>
+        <div class="section-rule"><h2>Featured Dispatches</h2><span class="mono muted" id="featured-meta"></span></div>
+        <section id="featured" class="featured" aria-label="Featured dispatches"></section>
+        <section id="your-scans" class="your-scans" aria-label="Your scans" hidden>
+          <div class="section-rule"><h2>From Your Scans</h2><span class="mono muted">kept in this browser</span></div>
+          <div class="featured" id="scans-grid"></div>
+        </section>
+      </div>
+      <aside class="col-side" aria-label="Rising Radar">
+        <div class="radar">
+          <div class="section-rule tight"><h2>Rising Radar</h2><span class="mono muted">under 500 stars</span></div>
+          <ol id="radar"></ol>
+          <p class="radar-note">Small projects gaining stars quickly. Early, unproven, and worth a look.</p>
+        </div>
+        <div class="method-box">
+          <h3>How this edition is made</h3>
+          <p id="method-text">Stories are built from GitHub data: repository facts, the README, and the most-reacted and most-discussed issues. Field Notes cite the issue each point comes from.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="foot wrap">
+    <p><span class="logo-small">pullquote<span class="dot">.</span></span> Built from public GitHub data. Not affiliated with GitHub or any project covered.</p>
+    <p class="mono muted" id="foot-meta"></p>
+  </footer>
+
+  <!-- Story reader -->
+  <dialog class="reader" id="reader" aria-labelledby="r-headline">
+    <div class="reader-bar">
+      <button class="icon-btn" data-close aria-label="Close story (Esc)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="mono muted reader-kicker" id="r-kicker"></span>
+      <div class="reader-actions">
+        <button class="icon-btn" id="r-prev" aria-label="Previous story (k)" title="Previous ( k )"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+        <button class="icon-btn" id="r-next" aria-label="Next story (j)" title="Next ( j )"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+    </div>
+    <article class="reader-body" id="r-body"></article>
+  </dialog>
+
+  <!-- Search -->
+  <dialog class="search" id="search" aria-label="Search stories">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      <input id="q" type="search" placeholder="Search headlines, repos and summaries" autocomplete="off" spellcheck="false" aria-label="Search">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="results" id="results" role="listbox" aria-label="Results"></ul>
+  </dialog>
+
+  <!-- Saved drawer -->
+  <dialog class="drawer" id="saved" aria-labelledby="saved-title">
+    <div class="drawer-head">
+      <h2 id="saved-title">Reading list</h2>
+      <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer-body" id="saved-body"></div>
+  </dialog>
+
+  <!-- Scan drawer -->
+  <dialog class="drawer wide" id="scan" aria-labelledby="scan-title">
+    <div class="drawer-head">
+      <h2 id="scan-title">Scan any repo</h2>
+      <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <form id="scan-form" class="scan-form" autocomplete="off">
+        <label for="scan-url">GitHub repository</label>
+        <div class="input-row">
+          <input id="scan-url" name="url" type="text" inputmode="url" placeholder="github.com/owner/repo" required spellcheck="false">
+          <button class="btn primary" type="submit" id="scan-go">Scan</button>
+        </div>
+        <p class="hint" id="scan-mode"></p>
+      </form>
+      <ol class="steps" id="scan-steps" hidden></ol>
+      <div class="scan-result" id="scan-result"></div>
+
+      <details class="settings" id="settings">
+        <summary>AI and GitHub settings</summary>
+        <div class="settings-grid">
+          <label for="s-provider">AI provider</label>
+          <select id="s-provider">
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI or compatible</option>
+          </select>
+          <label for="s-key">API key <span class="muted">(optional)</span></label>
+          <input id="s-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a key to get AI-written stories">
+          <label for="s-model">Model <span class="muted">(optional)</span></label>
+          <input id="s-model" type="text" spellcheck="false">
+          <label for="s-base" class="openai-only">Base URL <span class="muted">(optional)</span></label>
+          <input id="s-base" class="openai-only" type="url" spellcheck="false" placeholder="https://api.openai.com/v1">
+          <label for="s-gh">GitHub token <span class="muted">(optional)</span></label>
+          <input id="s-gh" type="password" autocomplete="off" spellcheck="false" placeholder="Raises GitHub’s limit from 60 to 5,000 calls an hour">
+        </div>
+        <p class="hint">Keys stay in this browser’s localStorage and go only to the provider you pick and to GitHub. Without a key, scans still work and produce an automatic draft.</p>
+        <div class="settings-foot">
+          <button class="link-btn" type="button" id="s-clear">Forget keys</button>
+          <button class="btn small" type="button" id="s-save">Save settings</button>
+        </div>
+      </details>
+    </div>
+  </dialog>
+
+  <!-- Guide -->
+  <dialog class="modal" id="guide" aria-labelledby="guide-title">
+    <div class="drawer-head">
+      <h2 id="guide-title">Guide</h2>
+      <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="guide-body">
+      <p class="lede-small">pullquote turns trending GitHub repositories into short news stories, with the community’s view distilled from issues.</p>
+      <dl class="guide-list">
+        <dt>Desks</dt><dd>Switch between AI Agents, Social Automation, Content &amp; Growth Bots, Local AI and Workflows.</dd>
+        <dt>Field Notes</dt><dd>What developers praise and where they hit friction, each point linked to the issue it comes from.</dd>
+        <dt>Scorecard</dt><dd>Verdict, setup effort, star velocity, freshness and licence at a glance.</dd>
+        <dt>Scan Repo</dt><dd>Paste any repository to get a story on the spot. Add your own Gemini or OpenAI key for an AI-written version.</dd>
+        <dt>Reading list</dt><dd>Save stories for later. They stay in this browser.</dd>
+      </dl>
+      <h3>Keyboard</h3>
+      <ul class="keys">
+        <li><kbd>/</kbd> Search</li>
+        <li><kbd>d</kbd> Light or dark</li>
+        <li><kbd>s</kbd> Scan a repo</li>
+        <li><kbd>j</kbd> <kbd>k</kbd> Next or previous story</li>
+        <li><kbd>b</kbd> Save the open story</li>
+        <li><kbd>?</kbd> This guide</li>
+        <li><kbd>Esc</kbd> Close</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
