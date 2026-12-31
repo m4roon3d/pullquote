@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>pullquote · The daily read on open-source automation</title>
-  <meta name="description" content="A daily tech newsroom built from trending GitHub repositories in AI agents, social automation, content bots, local AI and workflows.">
+  <meta name="description" content="A daily tech newsroom built from trending GitHub repositories in AI agents, social automation, content bots, local AI, workflows, DevOps, release management, mobile and web apps.">
   <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,7 +14,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="assets/css/app.css">
   <script>
-    try { const t = JSON.parse(localStorage.getItem('pullquote.theme')); if (t) document.documentElement.dataset.theme = t; } catch {}
+    try {
+      const t = JSON.parse(localStorage.getItem('pullquote.theme'));
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch {}
   </script>
 </head>
 <body>
@@ -191,7 +194,7 @@
     <div class="guide-body">
       <p class="lede-small">pullquote turns trending GitHub repositories into short news stories, with the community’s view distilled from issues.</p>
       <dl class="guide-list">
-        <dt>Desks</dt><dd>Switch between AI Agents, Social Automation, Content &amp; Growth Bots, Local AI and Workflows.</dd>
+        <dt>Desks</dt><dd>Switch between AI Agents, Social Automation, Content &amp; Growth Bots, Local AI, Workflows, DevOps, Release Management, Mobile Apps and Web Apps.</dd>
         <dt>Field Notes</dt><dd>What developers praise and where they hit friction, each point linked to the issue it comes from.</dd>
         <dt>Scorecard</dt><dd>Verdict, setup effort, star velocity, freshness and licence at a glance.</dd>
         <dt>Scan Repo</dt><dd>Paste any repository to get a story on the spot. Add your own Gemini or OpenAI key for an AI-written version.</dd>
@@ -200,7 +203,7 @@
       <h3 class="kbd-only">Keyboard</h3>
       <ul class="keys kbd-only">
         <li><kbd>/</kbd> Search</li>
-        <li><kbd>d</kbd> Light or dark</li>
+        <li><kbd>d</kbd> Light or dark (otherwise it follows your device)</li>
         <li><kbd>s</kbd> Scan a repo</li>
         <li><kbd>j</kbd> <kbd>k</kbd> Next or previous story</li>
         <li><kbd>b</kbd> Save the open story</li>

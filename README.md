@@ -1,6 +1,6 @@
 # pullquote
 
-**The daily read on the open-source automation boom.** pullquote turns trending GitHub repositories into a daily tech news edition, covering AI agents, social media automation, content and growth bots, local AI and workflow automation.
+**The daily read on the open-source automation boom.** pullquote turns trending GitHub repositories into a daily tech news edition, covering AI agents, social media automation, content and growth bots, local AI, workflow automation, DevOps, release management, mobile apps and web apps.
 
 Each repository becomes a 60-second story: what it does in plain English, how it compares with paid tools, **Field Notes** distilled from the project's own issues (what developers praise, where they hit friction), and a **Review Scorecard** (verdict, setup effort, star velocity, freshness, licence).
 
@@ -9,12 +9,12 @@ It is a static site. No server, no build step, free on GitHub Pages. The same co
 ## Features
 
 - **Front page:** lead story, featured dispatches and a Rising Radar of repos under 500 stars.
-- **Desks:** All, AI Agents, Social Automation, Content & Growth Bots, Local AI, Workflows.
+- **Desks:** All, AI Agents, Social Automation, Content & Growth Bots, Local AI, Workflows, DevOps, Release Management, Mobile Apps, Web Apps.
 - **Filters and search:** filter by verdict and setup effort; instant search across headlines, repos and summaries.
 - **Story reader:** shareable links (`#/story/<id>`), Save for Later (kept in `localStorage`), Copy Tech Brief.
 - **Scan any repo:** paste a GitHub URL and get a story on the spot. Without a key you get an automatic draft built from the README and issues. Add your own **Gemini** or **OpenAI-compatible** key for an AI-written story. Keys stay in your browser's `localStorage` and are sent only to the provider you pick.
 - **Daily scanner:** a GitHub Actions workflow searches GitHub every morning, reads READMEs and issues, writes the edition and commits `feed.json`.
-- **Light and dark themes**, keyboard shortcuts, responsive from phone to desktop.
+- **Light and dark themes** that follow your device until you pick one, keyboard shortcuts, responsive from phone to desktop.
 
 ### Keyboard
 
@@ -86,7 +86,7 @@ It:
 
 1. Searches GitHub for each desk's topics (`scripts/desks.json`): new breakouts, established movers and small repos for the Rising Radar.
 2. Ranks by star velocity. Day-over-day velocity comes from `data/history.json`; until a repo has a day of history, its lifetime average is used (discounted for older repos).
-3. Picks up to 10 stories, at least one per desk, at most three per desk, skipping repos covered in the last 7 days (`data/covered.json`) and anything matching `excludeKeywords`.
+3. Picks up to 14 stories, at least one per desk, at most three per desk, skipping repos covered in the last 7 days (`data/covered.json`) and anything matching `excludeKeywords`.
 4. Reads each README and its most-reacted and most-discussed issues, writes the story, then commits `feed.json` and `data/` and republishes the site.
 
 **AI writing is optional.** Add one of these as a repository secret (Settings → Secrets and variables → Actions):

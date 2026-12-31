@@ -13,6 +13,10 @@ export const DESKS = [
   { id: 'growth', label: 'Content & Growth Bots' },
   { id: 'local', label: 'Local AI' },
   { id: 'workflows', label: 'Workflows' },
+  { id: 'devops', label: 'DevOps' },
+  { id: 'release', label: 'Release Management' },
+  { id: 'mobile', label: 'Mobile Apps' },
+  { id: 'webapps', label: 'Web Apps' },
 ];
 export const DESK_IDS = DESKS.filter((d) => d.id !== 'all').map((d) => d.id);
 export const deskLabel = (id) => (DESKS.find((d) => d.id === id) || {}).label || 'Dispatch';
@@ -77,6 +81,14 @@ const DESK_SIGNALS = {
   local: ['local llm', 'local-llm', 'ollama', 'llama.cpp', 'gguf', 'on-device', 'offline', 'self-hosted llm', 'inference engine',
     'run models locally', 'mlx', 'vllm', 'local ai', 'quantiz'],
   workflows: ['workflow', 'zapier', 'n8n', 'automation platform', 'integrations', 'no-code', 'low-code', 'pipeline', 'durable execution', 'orchestrat'],
+  devops: ['devops', 'kubernetes', 'k8s', 'terraform', 'helm', 'infrastructure as code', 'infrastructure-as-code', 'observability',
+    'monitoring', 'gitops', 'ansible', 'ci/cd', 'platform engineering', 'opentelemetry'],
+  release: ['release management', 'release automation', 'release notes', 'changelog', 'semantic-release', 'semantic version', 'semver',
+    'versioning', 'continuous delivery', 'feature flag', 'canary', 'rollout'],
+  mobile: ['android', 'ios', 'iphone', 'flutter', 'react native', 'react-native', 'kotlin multiplatform', 'swiftui', 'mobile app',
+    'expo', 'apk', 'play store', 'app store'],
+  webapps: ['web app', 'webapp', 'next.js', 'nextjs', 'sveltekit', 'svelte', 'nuxt', 'pwa', 'progressive web app', 'saas',
+    'full-stack', 'fullstack', 'frontend', 'remix'],
   agents: ['agent', 'autonomous', 'browser automation', 'browser-use', 'scrap', 'crawl', 'mcp', 'computer use', 'multi-agent', 'playwright', 'puppeteer'],
 };
 
@@ -253,7 +265,7 @@ export function buildPrompt(bundle) {
   };
   const issueLines = (issues || []).slice(0, 18).map((i) =>
     `#${i.number} [${i.state}] reactions=${i.reactions || 0} comments=${i.comments || 0} labels=${(i.labels || []).join(',') || '-'} :: ${i.title}`).join('\n');
-  return `You are the editor of ${SITE.name}, an opinionated tech newsroom in the style of The Verge, Ars Technica and Stratechery. Write a crisp 60-second news story about one GitHub repository for readers who build with AI agents, social media automation, content bots, local AI and workflow automation.
+  return `You are the editor of ${SITE.name}, an opinionated tech newsroom in the style of The Verge, Ars Technica and Stratechery. Write a crisp 60-second news story about one GitHub repository for readers who build with AI agents, social media automation, content bots, local AI, workflow automation, DevOps, release tooling, mobile apps and web apps.
 
 Rules:
 - Plain English. Explain what problem it solves, how it works, and how it compares with paid SaaS tools in the same space.

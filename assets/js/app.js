@@ -538,6 +538,11 @@ function toggleFilters(force) {
 
 function wireChrome() {
   $('#btn-theme').addEventListener('click', toggleTheme);
+  // Follow the device's light or dark setting until the reader picks one with the button.
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (store.theme()) return;
+    document.documentElement.dataset.theme = e.matches ? 'dark' : 'light';
+  });
   $('#btn-search').addEventListener('click', openSearch);
   $('#btn-guide').addEventListener('click', () => openDrawer('guide'));
   $('#btn-saved').addEventListener('click', () => { renderSaved(); openDrawer('saved'); });
