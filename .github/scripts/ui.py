@@ -28,6 +28,7 @@ def main():
                     print(n.get(k))
         return
     q = sys.argv[2]
+    screen_h = max(int(re.findall(r'\[(\d+),(\d+)\]', n.get('bounds'))[1][1]) for n in nodes(root) if n.get('bounds'))
     for n in nodes(root):
         if q.startswith('/'):
             pat = re.compile(q.strip('/'), re.I)
@@ -36,7 +37,7 @@ def main():
             hit = (n.get('resource-id') or '').split('/')[-1] == q
         if hit and n.get('bounds') != '[0,0][0,0]':
             x, y = centre(n)
-            if y > 0:
+            if 0 < y < screen_h - 40:
                 print(x, y)
                 return
     sys.exit(1)
