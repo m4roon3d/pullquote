@@ -3,7 +3,16 @@
 
 const cap = typeof window !== 'undefined' ? window.Capacitor : undefined;
 export const isNative = !!cap?.isNativePlatform?.();
-const plugin = (name) => (isNative ? cap?.Plugins?.[name] : undefined);
+// Plugin proxies come from @capacitor/core's browser build, which the app build adds as
+// assets/js/capacitor.js (scripts/build-www.mjs). The website never loads it.
+const plugins = {};
+function plugin(name) {
+  if (!isNative) return undefined;
+  const core = window.capacitorExports;
+  if (name === 'SystemBars') return core?.SystemBars;
+  if (!plugins[name] && core?.registerPlugin) plugins[name] = core.registerPlugin(name);
+  return plugins[name] || cap?.Plugins?.[name];
+}
 
 // Where the app reads today's edition. The website serves its own feed.json; the app reads the
 // live site first so the daily scan shows up without a new APK, then GitHub, then the copy it shipped with.

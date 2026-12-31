@@ -112,10 +112,25 @@ jobs:
         with:
           name: phone-shots
           path: phone-shots
+      - name: Save screenshots to the phone-shots branch
+        if: always() && github.event.pull_request.head.repo.fork != true
+        run: |
+          src="${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+          mv phone-shots /tmp/phone-shots
+          git config user.name "pullquote-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan phone-shots
+          git rm -rfq .
+          cp -r /tmp/phone-shots/. .
+          echo "Phone screens from ${src} at ${GITHUB_SHA::7}" > README.md
+          git add -A
+          git commit -qm "Phone screens from ${src} ${GITHUB_SHA::7}"
+          git push -qf origin phone-shots
+          mkdir -p phone-shots && cp /tmp/phone-shots/results.txt phone-shots/
       - name: Fail on any failed check
         run: |
           cat phone-shots/results.txt
-          ! grep -q '^FAIL' phone-shots/results.txt
+          if grep -q '^FAIL' phone-shots/results.txt; then exit 1; fi
           grep -q '^PASS install' phone-shots/results.txt
 
   release:

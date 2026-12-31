@@ -12,6 +12,8 @@ ui() { python3 .github/scripts/ui.py "$@"; }
 tap() { local xy; xy=$(ui find "$1") || return 1; adb shell input tap $xy; }
 focused() { adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2; }
 waitfor() { for i in $(seq 1 ${2:-30}); do ui find "$1" > /dev/null && return 0; sleep 1; done; return 1; }
+# Scroll the page up until the element shows, then tap it.
+scrolltap() { for i in 1 2 3 4 5 6 7 8; do tap "$1" && return 0; adb shell input swipe 540 1700 540 700 300; sleep 1; done; return 1; }
 
 HEADLINE="$(python3 -c "import json;f=json.load(open('live-feed.json'));s=sorted(f['stories'],key=lambda s:(s.get('rank',99)));print(s[0]['headline'][:40])")"
 echo "Lead story in the live edition: $HEADLINE" >> "$R"
@@ -27,11 +29,11 @@ ui text > "$OUT/front-texts.txt"
 
 # Reader
 tap "/$(printf %s "$HEADLINE" | sed 's/[][\.*^$()+?{}|/]/./g')/" && sleep 3
-waitfor "/Open on GitHub/" 10; ok "story opens" $?
+waitfor r-next 10; ok "story opens" $?
 shot 02-reader
 adb shell input keyevent 4; sleep 2
 focused | grep -q "$PKG"; ok "back closes the story and stays in the app" $? "$(focused)"
-! ui find "/Open on GitHub/" > /dev/null; ok "story closed after back" $?
+! ui find r-next > /dev/null; ok "story closed after back" $?
 shot 03-after-back
 
 # Scan drawer
@@ -52,10 +54,11 @@ tap btn-theme && sleep 1
 
 # External link opens outside the app
 tap "/$(printf %s "$HEADLINE" | sed 's/[][\.*^$()+?{}|/]/./g')/" && sleep 3
-tap "/Open on GitHub/" && sleep 6
+scrolltap "/Open on GitHub/"; ok "Open on GitHub button found" $?
+sleep 6
 F="$(focused)"; echo "After Open on GitHub, focus: $F" >> "$R"
 shot 07-open-github
-echo "$F" | grep -q "mCurrentFocus.*$PKG/.*MainActivity"; [ $? != 0 ]; ok "GitHub link opens outside the app's page" $? "$F"
+echo "$F" | grep "mCurrentFocus" | grep -vq "$PKG/.*MainActivity\|nexuslauncher"; ok "GitHub link opens in a browser tab" $? "$F"
 adb shell input keyevent 4; sleep 3
 focused | grep -q "$PKG"; ok "back returns to pullquote" $?
 adb shell input keyevent 4; sleep 2
