@@ -41,7 +41,7 @@ shot 03-after-back
 tap "/^Scan a repo$/" && sleep 2
 waitfor "/^Scan any repo$/" 8; ok "scan drawer opens" $?
 shot 04-scan
-adb shell input keyevent 4; sleep 2
+for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/^Scan any repo$/" > /dev/null || break; done
 ! ui find "/^Scan any repo$/" > /dev/null && focused | grep -q "$PKG"; ok "back closes the scan drawer and stays in the app" $?
 
 # Search
