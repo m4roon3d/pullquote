@@ -1,5 +1,6 @@
 {
   "name": "pullquote",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "A daily tech newsroom built from trending GitHub repositories.",
@@ -8,7 +9,22 @@
     "scan": "node scripts/daily-scan.mjs",
     "scan:dry": "DRY_RUN=1 node scripts/daily-scan.mjs",
     "check": "node scripts/check-feed.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "www": "node scripts/build-www.mjs",
+    "android:sync": "node scripts/build-www.mjs && npx cap sync android",
+    "android:open": "npx cap open android"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
 }
