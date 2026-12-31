@@ -4,7 +4,7 @@
 
 Each repository becomes a 60-second story: what it does in plain English, how it compares with paid tools, **Field Notes** distilled from the project's own issues (what developers praise, where they hit friction), and a **Review Scorecard** (verdict, setup effort, star velocity, freshness, licence).
 
-It is a static site. No server, no build step, free on GitHub Pages.
+It is a static site. No server, no build step, free on GitHub Pages. The same code ships as an Android app.
 
 ## Features
 
@@ -41,6 +41,42 @@ Open http://localhost:4173. Any static server works; ES modules need `http://`, 
 1. Push to a GitHub repository.
 2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
 3. Push to `main`. `.github/workflows/pages.yml` checks `feed.json` and publishes the site.
+
+## Android app (and iPhone later)
+
+The app is this same site wrapped with [Capacitor](https://capacitorjs.com), so one codebase serves the web, Android and, later, iOS.
+
+- **Install:** open the repository's **Releases** page on your phone, download `pullquote.apk` and open it. Each new build installs over the last one, as long as it is signed with the same key.
+- **Daily edition:** the app reads the live `feed.json` from GitHub Pages, so new stories show up without a new APK. It keeps the last edition for reading offline and tries again when you're back online.
+- **In the app:** the back button closes the open panel, then the story, then leaves the app. GitHub and project links open in the phone's browser. Scan keys stay on the phone.
+
+`.github/workflows/android.yml` builds the APK on every pull request and push to `main`, installs it on an emulated phone to check the main screens (screenshots go to the `phone-shots` branch), and on `main` publishes it as the latest release. Daily edition commits don't trigger it.
+
+### Your signing key
+
+Until you add a key, APKs are signed with the test key in `android/app/test-signing.jks`. That's fine for trying the app, but anyone can sign with it. Add your own once, then uninstall the test build one last time:
+
+1. On a computer with Java, make a key and choose a password:
+   ```
+   keytool -genkeypair -keystore pullquote.jks -storetype PKCS12 -alias pullquote -keyalg RSA -keysize 4096 -validity 36500 -dname "CN=pullquote"
+   ```
+2. Copy it as text (PowerShell): `[Convert]::ToBase64String([IO.File]::ReadAllBytes("pullquote.jks")) | Set-Clipboard`
+3. In **Settings → Secrets and variables → Actions**, add `PULLQUOTE_KEYSTORE_B64` (the copied text) and `PULLQUOTE_KEY_PASSWORD`. Add `PULLQUOTE_KEY_ALIAS` only if you used an alias other than `pullquote`.
+4. Run **Actions → Build Android APK → Run workflow** on `main`. Keep `pullquote.jks` safe: every future update must be signed with it.
+
+### Build it yourself
+
+Needs Node 24+, JDK 21 and the Android SDK.
+
+```sh
+npm install
+npm run android:sync      # copies the site into www/ and syncs the Android project
+npm run android:open      # opens Android Studio
+```
+
+### iPhone later
+
+On a Mac with Xcode: `npx cap add ios`, then `node scripts/build-www.mjs && npx cap sync ios` and `npx cap open ios`. `assets/js/native.js` already handles both platforms. Installing on an iPhone needs an Apple Developer account.
 
 ## The daily scanner
 
@@ -80,6 +116,9 @@ assets/js/core.js          shared story engine (browser + Node)
 assets/js/github.js        GitHub REST helpers
 assets/js/llm.js           Gemini / OpenAI-compatible calls
 assets/js/store.js         localStorage
+assets/js/native.js        app-only glue (live feed, back button, links)
+android/                   Capacitor Android project
+capacitor.config.json      app id and settings
 feed.json                  today's edition
 scripts/daily-scan.mjs     the daily scanner
 scripts/desks.json         desks, topics and scanner settings
