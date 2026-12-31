@@ -1,76 +1,59 @@
 {
   "edition": {
     "date": "2026-12-31",
-    "generatedAt": "2026-12-31T13:12:15.237Z",
-    "kind": "launch",
-    "issueNo": 1,
-    "method": "Launch edition: written by the pullquote desk from GitHub data pulled today (repository facts, READMEs and the most-reacted and most-discussed issues). Stars and dates are as GitHub reported them. Field Notes paraphrase the linked issues. From tomorrow, the daily scanner files new stories automatically."
+    "generatedAt": "2026-12-31T15:17:34.784Z",
+    "kind": "scan",
+    "issueNo": 2,
+    "method": "Filed automatically by the pullquote scanner from GitHub search, READMEs and the most-reacted and most-discussed issues. automatic drafts are assembled without AI. Star velocity is measured day over day where we have yesterday’s count."
   },
   "stories": [
     {
-      "id": "browser-use-browser-use",
-      "repo": "browser-use/browser-use",
-      "url": "https://github.com/browser-use/browser-use",
-      "homepage": "https://browser-use.com",
-      "desk": "agents",
-      "headline": "Browser Use strips its agent down to a model, a REPL and Chrome",
-      "subhead": "The most-starred browser agent on GitHub now lets the model write Python against a live browser, and repositions itself as stealth infrastructure.",
-      "hook": "Browser Use’s new pitch fits on one line: the model, a REPL and the Chrome DevTools Protocol are the whole agent. It is a bet that coding models are now better at driving a browser than any hand-built action menu.",
+      "id": "paperclipai-paperclip",
+      "repo": "paperclipai/paperclip",
+      "url": "https://github.com/paperclipai/paperclip",
+      "homepage": "https://paperclip.ing",
+      "desk": "workflows",
+      "headline": "Paperclip: The open-source app everyone uses to manage agents at work",
+      "subhead": "126k stars, TypeScript code, last commit today.",
+      "hook": "Paperclip has been around 10 months and already counts 126k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
-        "Browser Use started as the library that let a language model click through websites for you. The current README describes something leaner: give it a task, and the model writes cells of Python that run in one persistent session against a real Chrome, using a small set of helpers and raw DevTools calls. The demo books the earliest driving-test slot, captcha included.",
-        "You can run it three ways: the open-source Python library on your own machine, a command-line tool for your own browser, or the company’s hosted cloud with managed “stealth” browsers, profiles and recordings. That last tier is how the project pays its bills, and it competes with paid agent clouds that charge per task.",
-        "The issue tracker shows where it hurts. Long-running sessions hang when the DevTools connection drops, and screenshots in tool results have broken whole conversations. Treat the open-source agent as a strong base for your own automations, and budget time for babysitting it."
+        "In its own words: Paperclip is a Node.js server and React UI that orchestrates a team of AI agents to run a business. Bring your own agents, assign goals, and track work and costs from one dashboard. Choose models and harnesses per agent while keeping your team's tasks, skills, permissions, and history in one place.",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed MIT, with 6.8k open issues and pull requests.",
+        "The issue tracker’s loudest threads are about sign-in and auth breakage and cost and API-key gates. Read the Field Notes before you put it near anything that matters."
       ],
-      "tags": [
-        "browser agent",
-        "CDP",
-        "Python",
-        "stealth"
-      ],
+      "tags": [],
       "fieldNotes": {
         "praise": [
           {
-            "issue": 221,
-            "text": "Human-in-the-loop control was one of the earliest big asks (18 reactions, 24 comments), and the request is now closed.",
-            "url": "https://github.com/browser-use/browser-use/issues/221",
+            "text": "Shipped after community demand: “Feature Request: Support for Local LLMs via Ollama” drew 83 reactions before it closed.",
+            "issue": 187,
+            "url": "https://github.com/paperclipai/paperclip/issues/187",
             "state": "closed"
           },
           {
-            "issue": 2605,
-            "text": "Users pushed for local models through Ollama, including gpt-oss. That request is closed, so self-hosted runs are on the table.",
-            "url": "https://github.com/browser-use/browser-use/issues/2605",
+            "text": "Shipped after community demand: “Chat with agents much needed feature” drew 49 reactions before it closed.",
+            "issue": 49,
+            "url": "https://github.com/paperclipai/paperclip/issues/49",
             "state": "closed"
           },
           {
-            "issue": 931,
-            "text": "Developers wanted it as an MCP server so other agents could drive a browser through it. That thread is closed too.",
-            "url": "https://github.com/browser-use/browser-use/issues/931",
+            "text": "Shipped after community demand: “Openrouter support” drew 36 reactions before it closed.",
+            "issue": 1068,
+            "url": "https://github.com/paperclipai/paperclip/issues/1068",
             "state": "closed"
           }
         ],
         "friction": [
           {
-            "issue": 4579,
-            "text": "Remote browsers can hang indefinitely when the DevTools connection gets unstable. Still open.",
-            "url": "https://github.com/browser-use/browser-use/issues/4579",
+            "text": "Cost and API-key gates: “Provider-quota recovery never fires for ACPX limit failures — agents strand indefinitely with no wake path” (open, 26 comments).",
+            "issue": 15461,
+            "url": "https://github.com/paperclipai/paperclip/issues/15461",
             "state": "open"
           },
           {
-            "issue": 4742,
-            "text": "A screenshot blob inside a tool result can poison the conversation, so every later model call fails with an error.",
-            "url": "https://github.com/browser-use/browser-use/issues/4742",
-            "state": "open"
-          },
-          {
-            "issue": 839,
-            "text": "Chromium getting stuck and needing a person to step in was one of the most-discussed bugs (41 comments).",
-            "url": "https://github.com/browser-use/browser-use/issues/839",
-            "state": "closed"
-          },
-          {
-            "issue": 4824,
-            "text": "Strict version pins clash with other packages when you add it to an existing project.",
-            "url": "https://github.com/browser-use/browser-use/issues/4824",
+            "text": "Hangs and timeouts: “Accounting: 24 runs stuck in waiting_for_receipt block budget resume; retry returns accounted=false (self-h…” (open, 24 comments).",
+            "issue": 15649,
+            "url": "https://github.com/paperclipai/paperclip/issues/15649",
             "state": "open"
           }
         ]
@@ -79,276 +62,530 @@
         "verdict": "Worth Installing",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 158,
+          "perDay": 414,
           "basis": "average since launch"
         },
-        "lastCommit": "2026-12-28T19:28:53Z",
+        "lastCommit": "2026-12-31T15:16:21Z",
         "license": "MIT",
-        "language": "Python"
+        "language": "TypeScript"
       },
       "stats": {
-        "stars": 124749,
-        "forks": 14046,
-        "openIssues": 548,
-        "createdAt": "2024-10-31T16:00:56Z",
-        "pushedAt": "2026-12-28T19:28:53Z",
-        "ageDays": 791,
-        "pushedDays": 3
+        "stars": 125875,
+        "forks": 20940,
+        "openIssues": 6810,
+        "createdAt": "2026-03-02T15:01:51Z",
+        "pushedAt": "2026-12-31T15:16:21Z",
+        "ageDays": 304,
+        "pushedDays": 0
       },
-      "method": "editorial",
+      "method": "heuristic",
       "model": null,
-      "source": "launch",
-      "scannedAt": "2026-12-31T13:12:15.237Z",
-      "readingTime": 2,
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
+      "readingTime": 1,
       "rank": 1
     },
     {
-      "id": "crewaiinc-crewai",
-      "repo": "crewAIInc/crewAI",
-      "url": "https://github.com/crewAIInc/crewAI",
-      "homepage": "https://crewai.com",
-      "desk": "agents",
-      "headline": "CrewAI’s users want to know: what stops an agent from paying twice?",
-      "subhead": "The multi-agent framework’s busiest threads are no longer about features. They are about retries, permissions and side effects.",
-      "hook": "CrewAI made role-playing agent teams easy to build. Its issue tracker now shows the next problem: what happens when those agents touch real money, email or trades.",
+      "id": "ccch1mneyyy-dsh-go",
+      "repo": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "homepage": "go.chimneys.ai",
+      "desk": "mobile",
+      "headline": "dsh-Go: dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+      "subhead": "87k stars, Dart code, last commit today.",
+      "hook": "dsh-Go has been around 2 months and already counts 87k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
-        "CrewAI lets you describe a team of agents, each with a role and tools, and have them work through tasks together. “Crews” handle the open-ended collaboration and “Flows” add event-driven control for the parts you want deterministic. Projects now start from JSON config, and it installs as a command-line tool through uv.",
-        "The most-discussed open issue, with more than 200 comments, says a task retry can run a tool again with no guard against duplicates, which matters when the tool sends a payment or an email. A related bug reports MCP tool calls being re-sent after a timeout, so one action can run up to three times. Proposals for permission gates and spend limits sit beside it.",
-        "For research crews and read-only work, CrewAI remains one of the fastest ways to get agents talking. Before you let it act on the outside world, wait for the retry behaviour to be fixed, or wrap side-effecting tools in your own idempotency checks. The commercial AMP suite sells governance on top."
+        "In its own words: A community client for DeepSeek Harness and other coding agents, on Android · iOS · HarmonyOS · Windows · macOS · Linux ( user guide · architecture ).",
+        "Setup looks developer-only: expect to read the code before it runs. It is licensed AGPL-3.0, with 2.3k open issues and pull requests.",
+        "The issue tracker’s loudest threads are about errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
-      "tags": [
-        "multi-agent",
-        "Python",
-        "MCP"
-      ],
+      "tags": [],
       "fieldNotes": {
         "praise": [
           {
-            "issue": 1813,
-            "text": "Support for tools hosted on MCP servers was a top request (40 reactions) and has been closed.",
-            "url": "https://github.com/crewAIInc/crewAI/issues/1813",
-            "state": "closed"
+            "text": "Users are invested enough to ask for more: “可不可以出一个精简版的分支” (7 reactions).",
+            "issue": 1157,
+            "url": "https://github.com/ccch1mneyyy/dsh-Go/issues/1157",
+            "state": "open"
           },
           {
-            "issue": 195,
-            "text": "Async tool support, a long-standing ask, is closed.",
-            "url": "https://github.com/crewAIInc/crewAI/issues/195",
-            "state": "closed"
-          },
-          {
-            "issue": 1785,
-            "text": "Streaming responses were requested and the thread is closed.",
-            "url": "https://github.com/crewAIInc/crewAI/issues/1785",
-            "state": "closed"
+            "text": "Users are invested enough to ask for more: “大佬，能否支持最入门的域名或ip直连dsh” (5 reactions).",
+            "issue": 74,
+            "url": "https://github.com/ccch1mneyyy/dsh-Go/issues/74",
+            "state": "open"
           }
         ],
         "friction": [
           {
-            "issue": 5802,
-            "text": "A task retry can re-run a tool with no duplicate guard, which risks repeat payments, emails or trades. Open, with 221 comments.",
-            "url": "https://github.com/crewAIInc/crewAI/issues/5802",
+            "text": "Errors in everyday use: “伙伴小屋：伙伴会话自动归档” (open, 16 comments).",
+            "issue": 2108,
+            "url": "https://github.com/ccch1mneyyy/dsh-Go/issues/2108",
             "state": "open"
           },
           {
-            "issue": 8932,
-            "text": "MCP tool calls are sent again after a timeout, so one action can run up to three times.",
-            "url": "https://github.com/crewAIInc/crewAI/issues/8932",
+            "text": "Errors in everyday use: “【Bug】不打扰模式后台屏授权结束后不释放，之后所有后台操作被拒” (open, 11 comments).",
+            "issue": 2994,
+            "url": "https://github.com/ccch1mneyyy/dsh-Go/issues/2994",
             "state": "open"
           },
           {
-            "issue": 9799,
-            "text": "The outer retry can’t tell “never ran” from “unknown”, so one timeout can still write twice.",
-            "url": "https://github.com/crewAIInc/crewAI/issues/9799",
+            "text": "Errors in everyday use: “无视觉证据的坐标点按/滑动仍逐次弹确认卡，「始终免确认」对这类操作不生效” (open, 4 comments).",
+            "issue": 1043,
+            "url": "https://github.com/ccch1mneyyy/dsh-Go/issues/1043",
             "state": "open"
           },
           {
-            "issue": 6414,
-            "text": "Users want a built-in guard against endless delegation and tool loops.",
-            "url": "https://github.com/crewAIInc/crewAI/issues/6414",
+            "text": "Errors in everyday use: “2.3.1更新后打不开闪退” (open, 12 comments).",
+            "issue": 4288,
+            "url": "https://github.com/ccch1mneyyy/dsh-Go/issues/4288",
             "state": "open"
           }
         ]
       },
       "scorecard": {
         "verdict": "Watchlist",
-        "setup": "Moderate",
+        "setup": "Dev-Only",
         "velocity": {
-          "perDay": 54,
+          "perDay": 1299,
           "basis": "average since launch"
         },
-        "lastCommit": "2026-12-31T10:41:01Z",
-        "license": "MIT",
-        "language": "Python"
+        "lastCommit": "2026-12-31T13:21:41Z",
+        "license": "AGPL-3.0",
+        "language": "Dart"
       },
       "stats": {
-        "stars": 62434,
-        "forks": 9725,
-        "openIssues": 2029,
-        "createdAt": "2023-10-27T03:26:59Z",
-        "pushedAt": "2026-12-31T10:41:01Z",
-        "ageDays": 1161,
+        "stars": 87038,
+        "forks": 3586,
+        "openIssues": 2301,
+        "createdAt": "2026-10-25T08:09:52Z",
+        "pushedAt": "2026-12-31T13:21:41Z",
+        "ageDays": 67,
         "pushedDays": 0
       },
-      "method": "editorial",
+      "method": "heuristic",
       "model": null,
-      "source": "launch",
-      "scannedAt": "2026-12-31T13:12:15.237Z",
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
       "readingTime": 1,
       "rank": 2
     },
     {
-      "id": "gitroomhq-postiz-app",
-      "repo": "gitroomhq/postiz-app",
-      "url": "https://github.com/gitroomhq/postiz-app",
-      "homepage": "https://postiz.com",
-      "desk": "social",
-      "headline": "Postiz is the self-hosted Buffer rival with an AI agent built in",
-      "subhead": "Schedule, draft and analyse posts across the major networks from your own server. The catch is the platforms, not the code.",
-      "hook": "Postiz does what Buffer and Hootsuite charge monthly for, and lets your AI agent drive it. Getting each social network to approve your self-hosted app is the part that takes a weekend.",
+      "id": "deadinternetstudios-wet-pixels",
+      "repo": "DeadInternetStudios/wet-pixels",
+      "url": "https://github.com/DeadInternetStudios/wet-pixels",
+      "homepage": null,
+      "desk": "agents",
+      "headline": "Wet Pixels: Pixel art, solved. With dynamic lighting. An AI agent skill and Python toolkit for any game engine, with real-time 3D lighting and weather in Godot",
+      "subhead": "3.5k stars, Python code, last commit yesterday.",
+      "hook": "Wet Pixels is new and counts 3.5k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
-        "Postiz is a social media scheduler: write posts once, queue them for X, LinkedIn, TikTok, Instagram, Mastodon and more, then check how they did. It adds AI drafting, team approvals and comments, and an API meant to be driven from n8n, Make or Zapier, plus hooks for coding agents. You can pay for Postiz Cloud or run the AGPL edition yourself.",
-        "Self-hosting is where the README is candid: you own the infrastructure and you need each platform’s approval for your own app. The issues bear that out. Newly created Meta apps can’t connect Instagram, personal LinkedIn sign-in fails on self-hosted setups, and TikTok’s review rejected the posting screen as out of line with its rules.",
-        "If you post for a brand or a small team and want to stop paying per seat, Postiz is the most complete open option. Use the cloud version, or set aside time to get through each network’s developer review."
+        "In its own words: Real 2D pixel art on your canvas. The same pixels act as smart objects in your game engine.",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed MIT, with 3 open issues and pull requests.",
+        "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
       ],
-      "tags": [
-        "scheduler",
-        "self-hosted",
-        "AGPL",
-        "Buffer alternative"
-      ],
+      "tags": [],
       "fieldNotes": {
         "praise": [
           {
-            "issue": 1008,
-            "text": "A mobile-friendly layout was a popular request (21 reactions) and is closed.",
-            "url": "https://github.com/gitroomhq/postiz-app/issues/1008",
+            "text": "Users are invested enough to ask for more: “docs: add a French README translation?” (0 reactions).",
+            "issue": 4,
+            "url": "https://github.com/DeadInternetStudios/wet-pixels/issues/4",
+            "state": "open"
+          }
+        ],
+        "friction": []
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Moderate",
+        "velocity": {
+          "perDay": 3490,
+          "basis": "average since launch"
+        },
+        "lastCommit": "2026-12-30T17:56:17Z",
+        "license": "MIT",
+        "language": "Python"
+      },
+      "stats": {
+        "stars": 3490,
+        "forks": 219,
+        "openIssues": 3,
+        "createdAt": "2026-12-30T17:21:59Z",
+        "pushedAt": "2026-12-30T17:56:17Z",
+        "ageDays": 1,
+        "pushedDays": 1
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
+      "readingTime": 1,
+      "rank": 3
+    },
+    {
+      "id": "wrong-nebula-sculta",
+      "repo": "wrong-nebula/sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "homepage": null,
+      "desk": "agents",
+      "headline": "Sculta: A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "subhead": "43k stars, Rust code, last commit 2 days ago.",
+      "hook": "Sculta is new and already counts 43k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: In tests of an earlier version with 12 AI models, Sculta scripts passed 95.5% of tasks within three tries, against 79.1% for Blender's Python API, and took 3.5× fewer tokens to write. See all benchmarks.",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed MIT, with 292 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about installation and dependency trouble. Read the Field Notes before you put it near anything that matters."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [
+          {
+            "text": "Shipped after community demand: “Feature request: noise displacement (deform(\"noise\", ...))” drew 1 reactions before it closed.",
+            "issue": 771,
+            "url": "https://github.com/wrong-nebula/sculta/issues/771",
             "state": "closed"
           },
           {
-            "issue": 345,
-            "text": "Signing in to Mastodon servers other than mastodon.social was requested and closed.",
-            "url": "https://github.com/gitroomhq/postiz-app/issues/345",
+            "text": "Shipped after community demand: “text3d silently blanks unsupported glyphs; revolve accepts negative radii” drew 1 reactions before it closed.",
+            "issue": 26,
+            "url": "https://github.com/wrong-nebula/sculta/issues/26",
             "state": "closed"
+          }
+        ],
+        "friction": []
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Moderate",
+        "velocity": {
+          "perDay": 1481,
+          "basis": "average since launch"
+        },
+        "lastCommit": "2026-12-29T09:22:53Z",
+        "license": "MIT",
+        "language": "Rust"
+      },
+      "stats": {
+        "stars": 42963,
+        "forks": 3302,
+        "openIssues": 292,
+        "createdAt": "2026-12-02T18:09:07Z",
+        "pushedAt": "2026-12-29T09:22:53Z",
+        "ageDays": 29,
+        "pushedDays": 2
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
+      "readingTime": 1,
+      "rank": 4
+    },
+    {
+      "id": "tiann-idroid",
+      "repo": "tiann/iDroid",
+      "url": "https://github.com/tiann/iDroid",
+      "homepage": "https://idroid.run/",
+      "desk": "mobile",
+      "headline": "iDroid: Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation",
+      "subhead": "24.7k stars, C++ code, last commit today.",
+      "hook": "iDroid is new and already counts 24.7k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: Run unmodified iOS natively on Android, inside an ordinary app.",
+        "Setup looks quick: the README offers a Docker route. It is licensed GPL-3.0, with 389 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about memory and hardware limits and hangs and timeouts. Read the Field Notes before you put it near anything that matters."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [
+          {
+            "text": "Users are invested enough to ask for more: “Mali GPU support” (41 reactions).",
+            "issue": 28,
+            "url": "https://github.com/tiann/iDroid/issues/28",
+            "state": "open"
           },
           {
-            "issue": 392,
-            "text": "Self-hosters asked for a way to restrict sign-ups on their instance. Closed.",
-            "url": "https://github.com/gitroomhq/postiz-app/issues/392",
-            "state": "closed"
+            "text": "Users are invested enough to ask for more: “Please add support for 7gen4” (1 reactions).",
+            "issue": 61,
+            "url": "https://github.com/tiann/iDroid/issues/61",
+            "state": "open"
           }
         ],
         "friction": [
           {
-            "issue": 2350,
-            "text": "Instagram can’t connect through newly created Meta apps. Open, 13 reactions.",
-            "url": "https://github.com/gitroomhq/postiz-app/issues/2350",
+            "text": "“Its log is files/ikernel.log” (closed, 23 comments).",
+            "issue": 2044,
+            "url": "https://github.com/tiann/iDroid/issues/2044",
+            "state": "closed"
+          },
+          {
+            "text": "Hangs and timeouts: “Stuck on Starting” (closed, 17 comments).",
+            "issue": 8,
+            "url": "https://github.com/tiann/iDroid/issues/8",
+            "state": "closed"
+          },
+          {
+            "text": "“It doesn't start iOS On Huawei Pura 80” (open, 29 comments).",
+            "issue": 622,
+            "url": "https://github.com/tiann/iDroid/issues/622",
             "state": "open"
           },
           {
-            "issue": 918,
-            "text": "“Could not add provider” when adding Instagram or other channels is the busiest open thread (56 comments).",
-            "url": "https://github.com/gitroomhq/postiz-app/issues/918",
-            "state": "open"
-          },
-          {
-            "issue": 1582,
-            "text": "Personal LinkedIn sign-in fails on self-hosted instances.",
-            "url": "https://github.com/gitroomhq/postiz-app/issues/1582",
-            "state": "open"
-          },
-          {
-            "issue": 1563,
-            "text": "TikTok’s direct-post review rejected the posting screen for not following its sharing guidelines.",
-            "url": "https://github.com/gitroomhq/postiz-app/issues/1563",
+            "text": "“Visual artifacting and low FPS (~20 FPS) on Adreno 710 (Galaxy A36 / Snapdragon 6 Gen 3)” (open, 27 comments).",
+            "issue": 612,
+            "url": "https://github.com/tiann/iDroid/issues/612",
             "state": "open"
           }
         ]
       },
       "scorecard": {
-        "verdict": "Worth Installing",
-        "setup": "Moderate",
+        "verdict": "Watchlist",
+        "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 35,
+          "perDay": 1121,
           "basis": "average since launch"
         },
-        "lastCommit": "2026-12-30T08:12:46Z",
-        "license": "AGPL-3.0",
-        "language": "TypeScript"
+        "lastCommit": "2026-12-31T14:34:51Z",
+        "license": "GPL-3.0",
+        "language": "C++"
       },
       "stats": {
-        "stars": 44897,
-        "forks": 8744,
-        "openIssues": 232,
-        "createdAt": "2023-07-08T17:24:22Z",
-        "pushedAt": "2026-12-30T08:12:46Z",
-        "ageDays": 1272,
-        "pushedDays": 1
+        "stars": 24661,
+        "forks": 2687,
+        "openIssues": 389,
+        "createdAt": "2026-12-09T12:52:57Z",
+        "pushedAt": "2026-12-31T14:34:51Z",
+        "ageDays": 22,
+        "pushedDays": 0
       },
-      "method": "editorial",
+      "method": "heuristic",
       "model": null,
-      "source": "launch",
-      "scannedAt": "2026-12-31T13:12:15.237Z",
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
       "readingTime": 1,
-      "rank": 3
+      "rank": 5
     },
     {
-      "id": "subzeroid-instagrapi",
-      "repo": "subzeroid/instagrapi",
-      "url": "https://github.com/subzeroid/instagrapi",
-      "homepage": "https://subzeroid.github.io/instagrapi/",
-      "desk": "social",
-      "headline": "Instagrapi still unlocks Instagram’s private API. Instagram keeps changing the locks",
-      "subhead": "The go-to Python library for Instagram automation now warns you up front: accounts, proxies and challenges break on their own schedule.",
-      "hook": "Few open-source projects tell you not to use them in production. Instagrapi’s README does, and its open issues read like a log of Instagram’s countermeasures.",
+      "id": "baarai-artex",
+      "repo": "BaaRai/ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "homepage": null,
+      "desk": "webapps",
+      "headline": "ARTEX: ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0",
+      "subhead": "60.6k stars, Go code, last commit today.",
+      "hook": "ARTEX has been around 3 months and already counts 60.6k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
-        "Instagrapi is an unofficial Python wrapper around Instagram’s private mobile and public web endpoints. It covers the automation basics: users, media, stories and direct messages, with session persistence and handling for Instagram’s security challenges. It is the engine behind a lot of growth tools and research scripts.",
-        "The README is blunt about the risk. Private-API automation is fragile because account trust, proxies, device state and rate limits change independently of the library. It points business users to the official Instagram APIs and suggests a paid hosted provider, HikerAPI, for production. Even the project’s old Telegram support group was restricted by Meta.",
-        "Recent issues show the churn: logins rejected as an outdated app version, fresh sessions logged out minutes after the first message, and new sign-in flows failing. Use it for research or internal tools on accounts you can afford to lose."
+        "In its own words: Self-hosted multi-agent offensive security. A planner explores, workers run real tools,",
+        "Setup looks quick: the README offers a Docker route. It is licensed AGPL-3.0, with 299 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about memory and hardware limits and errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
-      "tags": [
-        "Instagram",
-        "private API",
-        "ban risk",
-        "Python"
-      ],
+      "tags": [],
       "fieldNotes": {
         "praise": [
           {
-            "issue": 2230,
-            "text": "Users asked for real-time event handling over MQTT, a sign of how deeply it is used. Closed.",
-            "url": "https://github.com/subzeroid/instagrapi/issues/2230",
-            "state": "closed"
-          },
-          {
-            "issue": 1802,
-            "text": "When Instagram changed a public endpoint, the breakage got 16 reactions and the issue was closed out.",
-            "url": "https://github.com/subzeroid/instagrapi/issues/1802",
+            "text": "Shipped after community demand: “UI concept: simulated operator console for autonomous pentest runs” drew 2 reactions before it closed.",
+            "issue": 242,
+            "url": "https://github.com/BaaRai/ARTEX/issues/242",
             "state": "closed"
           }
         ],
         "friction": [
           {
-            "issue": 2971,
-            "text": "Login fails with “Your version of Instagram is out of date” on a recent release.",
-            "url": "https://github.com/subzeroid/instagrapi/issues/2971",
+            "text": "“TROJAN” (closed, 6 comments).",
+            "issue": 325,
+            "url": "https://github.com/BaaRai/ARTEX/issues/325",
+            "state": "closed"
+          },
+          {
+            "text": "“Targets cannot be reach or resolve when running task” (open, 20 comments).",
+            "issue": 983,
+            "url": "https://github.com/BaaRai/ARTEX/issues/983",
             "state": "open"
           },
           {
-            "issue": 2979,
-            "text": "Fresh sessions get logged out minutes after the first direct message.",
-            "url": "https://github.com/subzeroid/instagrapi/issues/2979",
+            "text": "Installation and dependency trouble: “Docker installation fails in GitHub Codespaces” (open, 15 comments).",
+            "issue": 1491,
+            "url": "https://github.com/BaaRai/ARTEX/issues/1491",
             "state": "open"
           },
           {
-            "issue": 2881,
-            "text": "The new login flow returns no session and the fallback errors out. Open, 23 comments.",
-            "url": "https://github.com/subzeroid/instagrapi/issues/2881",
+            "text": "Container and deployment issues: “Docker Desktop workspace mount inconsistency and worker proxy CA provisioning issues” (open, 10 comments).",
+            "issue": 893,
+            "url": "https://github.com/BaaRai/ARTEX/issues/893",
+            "state": "open"
+          }
+        ]
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "5-Min Docker",
+        "velocity": {
+          "perDay": 722,
+          "basis": "average since launch"
+        },
+        "lastCommit": "2026-12-31T11:18:57Z",
+        "license": "AGPL-3.0",
+        "language": "Go"
+      },
+      "stats": {
+        "stars": 60636,
+        "forks": 21877,
+        "openIssues": 299,
+        "createdAt": "2026-10-08T21:14:39Z",
+        "pushedAt": "2026-12-31T11:18:57Z",
+        "ageDays": 84,
+        "pushedDays": 0
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
+      "readingTime": 1,
+      "rank": 6
+    },
+    {
+      "id": "zhinea-tinydroid",
+      "repo": "zhinea/tinydroid",
+      "url": "https://github.com/zhinea/tinydroid",
+      "homepage": "https://tinydroid.biome.id",
+      "desk": "mobile",
+      "headline": "Tinydroid: An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser",
+      "subhead": "4.2k stars, Rust code, last commit today.",
+      "hook": "Tinydroid is new and counts 4.2k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: Tinydroid runs Android apps without running a phone. There is no emulated computer, no kernel to boot and nothing to switch on in the BIOS. Start it, drag an APK into the window, and use the app.",
+        "Setup looks developer-only: expect to read the code before it runs. It is under a custom or unstated licence, with 95 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about sign-in and auth breakage and errors in everyday use. Read the Field Notes before you put it near anything that matters."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [
+          {
+            "text": "Users are invested enough to ask for more: “Feature Request: Add macOS Support” (0 reactions).",
+            "issue": 27,
+            "url": "https://github.com/zhinea/tinydroid/issues/27",
             "state": "open"
           },
           {
-            "issue": 1907,
-            "text": "“How to not get blocked” is a recurring question, and there is no easy answer.",
-            "url": "https://github.com/subzeroid/instagrapi/issues/1907",
+            "text": "Users are invested enough to ask for more: “TV support” (0 reactions).",
+            "issue": 112,
+            "url": "https://github.com/zhinea/tinydroid/issues/112",
+            "state": "open"
+          }
+        ],
+        "friction": [
+          {
+            "text": "Errors in everyday use: “Heap corruption crash (0xc0000374) with GPU rendering, Mindustry v160.9, Intel HD 620” (open, 5 comments).",
+            "issue": 215,
+            "url": "https://github.com/zhinea/tinydroid/issues/215",
+            "state": "open"
+          },
+          {
+            "text": "Sign-in and auth breakage: “Cloudflare Turnstile verification fails during login (\"Verification failed\")” (open, 0 comments).",
+            "issue": 224,
+            "url": "https://github.com/zhinea/tinydroid/issues/224",
+            "state": "open"
+          },
+          {
+            "text": "Errors in everyday use: “Music apps stop immediately / do not keep running in the background when leaving the app” (open, 0 comments).",
+            "issue": 232,
+            "url": "https://github.com/zhinea/tinydroid/issues/232",
+            "state": "open"
+          },
+          {
+            "text": "Errors in everyday use: “Inter-app communication fails between two installed APKs (ContentProvider / <queries> not supported)” (open, 0 comments).",
+            "issue": 233,
+            "url": "https://github.com/zhinea/tinydroid/issues/233",
+            "state": "open"
+          }
+        ]
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Dev-Only",
+        "velocity": {
+          "perDay": 1400,
+          "basis": "average since launch"
+        },
+        "lastCommit": "2026-12-31T10:02:45Z",
+        "license": "Custom",
+        "language": "Rust"
+      },
+      "stats": {
+        "stars": 4199,
+        "forks": 468,
+        "openIssues": 95,
+        "createdAt": "2026-12-28T04:20:34Z",
+        "pushedAt": "2026-12-31T10:02:45Z",
+        "ageDays": 3,
+        "pushedDays": 0
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
+      "readingTime": 1,
+      "rank": 7
+    },
+    {
+      "id": "saadkamal-opensky",
+      "repo": "saadkamal/opensky",
+      "url": "https://github.com/saadkamal/opensky",
+      "homepage": "https://saadkamal.github.io/opensky/",
+      "desk": "local",
+      "headline": "Opensky: The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper",
+      "subhead": "10.1k stars, JavaScript code, last commit yesterday.",
+      "hook": "Opensky is new and already counts 10.1k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: Community discussions · Roadmap and where to help · Product guide · Every screen · Contributing · Security and privacy · How decisions are made",
+        "Setup looks developer-only: expect to read the code before it runs. It is licensed MIT, with 138 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about errors in everyday use and cost and API-key gates. Read the Field Notes before you put it near anything that matters."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [
+          {
+            "text": "Shipped after community demand: “Proposal: KDE Plasma on Wayland through the desktop portal” drew 2 reactions before it closed.",
+            "issue": 183,
+            "url": "https://github.com/saadkamal/opensky/issues/183",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “Add a Claude Code connection for Claude Pro/Max subscribers” drew 2 reactions before it closed.",
+            "issue": 169,
+            "url": "https://github.com/saadkamal/opensky/issues/169",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “Support custom model endpoints via custom base URL and API key” drew 1 reactions before it closed.",
+            "issue": 163,
+            "url": "https://github.com/saadkamal/opensky/issues/163",
+            "state": "closed"
+          }
+        ],
+        "friction": [
+          {
+            "text": "Errors in everyday use: “Constant \"Paused -You Took Control\" Or \"Unsupported App\"” (closed, 18 comments).",
+            "issue": 79,
+            "url": "https://github.com/saadkamal/opensky/issues/79",
+            "state": "closed"
+          },
+          {
+            "text": "Errors in everyday use: “\"The target changed. Ask again.\"” (closed, 5 comments).",
+            "issue": 312,
+            "url": "https://github.com/saadkamal/opensky/issues/312",
+            "state": "closed"
+          },
+          {
+            "text": "Errors in everyday use: “appimage not start” (closed, 6 comments).",
+            "issue": 223,
+            "url": "https://github.com/saadkamal/opensky/issues/223",
+            "state": "closed"
+          },
+          {
+            "text": "“Can't Enable Microphone” (closed, 7 comments).",
+            "issue": 2,
+            "url": "https://github.com/saadkamal/opensky/issues/2",
             "state": "closed"
           }
         ]
@@ -357,656 +594,512 @@
         "verdict": "Watchlist",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 3,
+          "perDay": 594,
           "basis": "average since launch"
         },
-        "lastCommit": "2026-12-26T07:26:37Z",
-        "license": "Custom",
-        "language": "Python",
-        "licenseNote": "see repository"
-      },
-      "stats": {
-        "stars": 7332,
-        "forks": 1051,
-        "openIssues": 14,
-        "createdAt": "2020-07-30T20:14:10Z",
-        "pushedAt": "2026-12-26T07:26:37Z",
-        "ageDays": 2345,
-        "pushedDays": 5
-      },
-      "method": "editorial",
-      "model": null,
-      "source": "launch",
-      "scannedAt": "2026-12-31T13:12:15.237Z",
-      "readingTime": 1,
-      "rank": 4
-    },
-    {
-      "id": "harry0703-moneyprinterturbo",
-      "repo": "harry0703/MoneyPrinterTurbo",
-      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
-      "homepage": null,
-      "desk": "growth",
-      "headline": "MoneyPrinterTurbo makes short videos, not money",
-      "subhead": "One of GitHub’s most-starred AI tools turns a keyword into a captioned stock-footage short. The name promises far more.",
-      "hook": "Type a topic and MoneyPrinterTurbo writes a script, finds footage, adds a voice, subtitles and music, and renders an HD short. It works. Whether anyone wants to watch it is a different question.",
-      "dispatch": [
-        "MoneyPrinterTurbo is a pipeline for “faceless” short videos. You give it a topic; a language model writes the script, stock clips come from Pexels or Pixabay, text-to-speech adds the voice, and Whisper or the TTS timing drives the subtitles. Newer versions can call video-generation models for original footage. It runs as a web UI or an API, and Docker is the easy install.",
-        "Paid tools such as Pictory and InVideo sell much the same workflow, so a free, self-hosted version understandably drew more than 150,000 stars. The README, though, is now dominated by sponsor offers for model and video APIs, and the free Pexels key some users can’t get is a recurring blocker.",
-        "Recent issues ask the project to publish security advisories for publicly disclosed CVEs. It is a capable content tool, but the name sells a side hustle, and platforms are steadily getting better at spotting templated stock-footage shorts."
-      ],
-      "tags": [
-        "faceless video",
-        "shorts",
-        "TTS",
-        "Docker"
-      ],
-      "fieldNotes": {
-        "praise": [
-          {
-            "issue": 224,
-            "text": "Users asked for custom background footage, including AI-generated images. Closed.",
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/224",
-            "state": "closed"
-          },
-          {
-            "issue": 179,
-            "text": "Requests to plug in Stable Diffusion or ComfyUI for original visuals are closed.",
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/179",
-            "state": "closed"
-          }
-        ],
-        "friction": [
-          {
-            "issue": 1907,
-            "text": "Users ask the project to publish GitHub security advisories for CVEs that are already public.",
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/1907",
-            "state": "open"
-          },
-          {
-            "issue": 1865,
-            "text": "A free Pexels key isn’t available to everyone, and users ask for an alternative footage source.",
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/1865",
-            "state": "open"
-          },
-          {
-            "issue": 535,
-            "text": "A MoviePy upgrade broke imports (“No module named moviepy.editor”). Closed after 15 comments.",
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/535",
-            "state": "closed"
-          },
-          {
-            "issue": 1183,
-            "text": "Users ask the README to explain how videos are actually generated.",
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/1183",
-            "state": "open"
-          }
-        ]
-      },
-      "scorecard": {
-        "verdict": "Hype Alert",
-        "setup": "5-Min Docker",
-        "velocity": {
-          "perDay": 148,
-          "basis": "average since launch"
-        },
-        "lastCommit": "2026-12-30T03:45:48Z",
+        "lastCommit": "2026-12-31T00:48:45Z",
         "license": "MIT",
-        "language": "Python"
+        "language": "JavaScript"
       },
       "stats": {
-        "stars": 151591,
-        "forks": 24535,
-        "openIssues": 140,
-        "createdAt": "2024-03-11T02:57:34Z",
-        "pushedAt": "2026-12-30T03:45:48Z",
-        "ageDays": 1025,
+        "stars": 10095,
+        "forks": 1526,
+        "openIssues": 138,
+        "createdAt": "2026-12-14T22:23:08Z",
+        "pushedAt": "2026-12-31T00:48:45Z",
+        "ageDays": 17,
         "pushedDays": 1
       },
-      "method": "editorial",
+      "method": "heuristic",
       "model": null,
-      "source": "launch",
-      "scannedAt": "2026-12-31T13:12:15.237Z",
-      "readingTime": 1,
-      "rank": 5
-    },
-    {
-      "id": "d4vinci-scrapling",
-      "repo": "D4Vinci/Scrapling",
-      "url": "https://github.com/D4Vinci/Scrapling",
-      "homepage": "https://scrapling.readthedocs.io/en/latest/",
-      "desk": "agents",
-      "headline": "Scrapling wants to be the one scraping library you and your agent need",
-      "subhead": "Fast requests, stealth browsers, adaptive parsing and full-site crawls in one Python package, with an MCP server for AI agents.",
-      "hook": "Scrapling bundles what usually takes three tools: an HTTP client, a stealth browser and a crawler. It also ships an MCP server, so your agent can scrape without you writing selectors.",
-      "dispatch": [
-        "Scrapling is a Python web-scraping framework. A simple fetcher handles static pages; stealth browsers render JavaScript and get past Cloudflare’s interstitial checks; spiders crawl whole sites with proxy rotation, retries and pause-and-resume. Its parser can track elements adaptively when a site’s markup changes, and it can export pages as clean Markdown for language models.",
-        "The agent angle is what lifted it to six-figure stars. An MCP server and a ready-made Agent Skill let coding agents browse and extract data directly. A Docker image with the browsers bundled ships with each release. Paid scraping APIs sell proxy rotation and anti-bot handling by the request; Scrapling gives you the code and leaves the proxies to you.",
-        "It is unusually tidy: just 23 open issues and pull requests at last count, and the ones open now are small bugs in pause-and-resume and data export. Keep scraping within each site’s terms."
-      ],
-      "tags": [
-        "scraping",
-        "MCP",
-        "Python",
-        "stealth browser"
-      ],
-      "fieldNotes": {
-        "praise": [
-          {
-            "issue": 94,
-            "text": "One user opened an issue titled simply “I love you”.",
-            "url": "https://github.com/D4Vinci/Scrapling/issues/94",
-            "state": "closed"
-          },
-          {
-            "issue": 142,
-            "text": "Support for the OpenClaw agent was requested and closed.",
-            "url": "https://github.com/D4Vinci/Scrapling/issues/142",
-            "state": "closed"
-          },
-          {
-            "issue": 347,
-            "text": "Choosing a custom Chromium build was requested and delivered.",
-            "url": "https://github.com/D4Vinci/Scrapling/issues/347",
-            "state": "closed"
-          }
-        ],
-        "friction": [
-          {
-            "issue": 396,
-            "text": "One release failed to import on Linux because of a dependency error at load time. Closed.",
-            "url": "https://github.com/D4Vinci/Scrapling/issues/396",
-            "state": "closed"
-          },
-          {
-            "issue": 100,
-            "text": "The stealth fetcher could wait forever on an embedded Turnstile check. Closed.",
-            "url": "https://github.com/D4Vinci/Scrapling/issues/100",
-            "state": "closed"
-          },
-          {
-            "issue": 656,
-            "text": "Pausing and resuming a crawl overwrites pages and resets the page limit. Open.",
-            "url": "https://github.com/D4Vinci/Scrapling/issues/656",
-            "state": "open"
-          }
-        ]
-      },
-      "scorecard": {
-        "verdict": "Worth Installing",
-        "setup": "Moderate",
-        "velocity": {
-          "perDay": 137,
-          "basis": "average since launch"
-        },
-        "lastCommit": "2026-12-26T16:04:24Z",
-        "license": "BSD-3-Clause",
-        "language": "Python"
-      },
-      "stats": {
-        "stars": 111189,
-        "forks": 11743,
-        "openIssues": 23,
-        "createdAt": "2024-10-13T20:29:53Z",
-        "pushedAt": "2026-12-26T16:04:24Z",
-        "ageDays": 809,
-        "pushedDays": 5
-      },
-      "method": "editorial",
-      "model": null,
-      "source": "launch",
-      "scannedAt": "2026-12-31T13:12:15.237Z",
-      "readingTime": 1,
-      "rank": 6
-    },
-    {
-      "id": "ollama-ollama",
-      "repo": "ollama/ollama",
-      "url": "https://github.com/ollama/ollama",
-      "homepage": "https://ollama.com",
-      "desk": "local",
-      "headline": "Ollama is still the front door to local AI, and the queue keeps growing",
-      "subhead": "One command pulls and runs open models on your own machine. Users now want rerankers, more GPUs and a way to throttle huge downloads.",
-      "hook": "Ollama turned “run a model locally” from a weekend project into one command. Its most-requested features show where local AI is heading next.",
-      "dispatch": [
-        "Ollama downloads open models and serves them on your own machine through a simple command line and a local API that many other apps already speak. There is a one-line installer for macOS, Linux and Windows, an official Docker image, and Python and JavaScript libraries. Your prompts never leave your computer unless you choose its cloud option.",
-        "Compared with paying per token for a hosted API, the trade is hardware: speed depends on your GPU or Apple chip. The open issues read like a hardware wishlist: AMD GPUs on Intel Macs, Intel Arc cards, Ryzen NPUs, and speculative decoding for faster answers. Reranking models, key for search and RAG, are the single most-reacted request.",
-        "Downloads are the everyday friction. “Digest mismatch” errors and requests to rate-limit huge model pulls are long-running threads. Still, for anyone starting with local AI, Ollama is the default for good reason."
-      ],
-      "tags": [
-        "local LLM",
-        "Go",
-        "GPU",
-        "Docker"
-      ],
-      "fieldNotes": {
-        "praise": [
-          {
-            "issue": 1730,
-            "text": "An MLX backend for Apple Silicon was one of the most-wanted features (381 reactions). Closed.",
-            "url": "https://github.com/ollama/ollama/issues/1730",
-            "state": "closed"
-          },
-          {
-            "issue": 6564,
-            "text": "Qwen2-VL and Qwen2.5-VL vision support drew 345 reactions and was closed.",
-            "url": "https://github.com/ollama/ollama/issues/6564",
-            "state": "closed"
-          },
-          {
-            "issue": 10143,
-            "text": "Llama 4 support was requested and delivered.",
-            "url": "https://github.com/ollama/ollama/issues/10143",
-            "state": "closed"
-          }
-        ],
-        "friction": [
-          {
-            "issue": 941,
-            "text": "“Digest mismatch” errors on download are a long-running open thread (162 comments).",
-            "url": "https://github.com/ollama/ollama/issues/941",
-            "state": "open"
-          },
-          {
-            "issue": 2006,
-            "text": "Users want to rate-limit download speed for very large models.",
-            "url": "https://github.com/ollama/ollama/issues/2006",
-            "state": "open"
-          },
-          {
-            "issue": 1016,
-            "text": "AMD GPUs on Intel Macs are still unsupported. The most-commented open issue.",
-            "url": "https://github.com/ollama/ollama/issues/1016",
-            "state": "open"
-          },
-          {
-            "issue": 9187,
-            "text": "Windows 11 Smart App Control has blocked Ollama as unsafe for some users.",
-            "url": "https://github.com/ollama/ollama/issues/9187",
-            "state": "open"
-          }
-        ]
-      },
-      "scorecard": {
-        "verdict": "Worth Installing",
-        "setup": "5-Min Docker",
-        "velocity": {
-          "perDay": 150,
-          "basis": "average since launch"
-        },
-        "lastCommit": "2026-12-31T04:38:00Z",
-        "license": "MIT",
-        "language": "Go"
-      },
-      "stats": {
-        "stars": 192026,
-        "forks": 20032,
-        "openIssues": 5303,
-        "createdAt": "2023-06-26T19:39:32Z",
-        "pushedAt": "2026-12-31T04:38:00Z",
-        "ageDays": 1284,
-        "pushedDays": 0
-      },
-      "method": "editorial",
-      "model": null,
-      "source": "launch",
-      "scannedAt": "2026-12-31T13:12:15.237Z",
-      "readingTime": 1,
-      "rank": 7
-    },
-    {
-      "id": "open-webui-open-webui",
-      "repo": "open-webui/open-webui",
-      "url": "https://github.com/open-webui/open-webui",
-      "homepage": "https://openwebui.com",
-      "desk": "local",
-      "headline": "Open WebUI gives local models a ChatGPT-class front end, with a licence catch for big teams",
-      "subhead": "Point it at Ollama or any OpenAI-style API and get chat, document search and voice in a browser. Rebranding it needs permission above 50 users.",
-      "hook": "Open WebUI is the interface most people put on top of Ollama. Read the licence before you roll it out to a whole company under your own name.",
-      "dispatch": [
-        "Open WebUI is a self-hosted chat interface for language models. It talks to Ollama on your machine or to any OpenAI-compatible API, and adds the things people expect from paid chat apps: conversation history, document search (RAG), web search, voice, image generation and user management. One Docker command gets it running.",
-        "It is the obvious free alternative to buying everyone a chat subscription, and its feature requests show users treating it like one: usage analytics, notes, a native mobile app, and sending audio and video straight to multimodal models.",
-        "The licence is no longer plain BSD. Open WebUI’s own licence forbids removing or changing its branding unless you have 50 or fewer users in a 30-day period, written permission, or an enterprise licence. For a household or a small team that changes nothing. For an internal rollout under your own brand, it matters."
-      ],
-      "tags": [
-        "chat UI",
-        "RAG",
-        "Ollama",
-        "self-hosted"
-      ],
-      "fieldNotes": {
-        "praise": [
-          {
-            "issue": 8706,
-            "text": "Better rendering of reasoning “think” blocks for DeepSeek-R1 and similar models drew 93 reactions and shipped.",
-            "url": "https://github.com/open-webui/open-webui/issues/8706",
-            "state": "closed"
-          },
-          {
-            "issue": 483,
-            "text": "OAuth and OIDC sign-in, a must for teams, was requested and closed.",
-            "url": "https://github.com/open-webui/open-webui/issues/483",
-            "state": "closed"
-          },
-          {
-            "issue": 1225,
-            "text": "Two-factor sign-in with TOTP was requested and closed.",
-            "url": "https://github.com/open-webui/open-webui/issues/1225",
-            "state": "closed"
-          }
-        ],
-        "friction": [
-          {
-            "issue": 10887,
-            "text": "A generic “500: Internal Error” thread drew 82 comments before it closed.",
-            "url": "https://github.com/open-webui/open-webui/issues/10887",
-            "state": "closed"
-          },
-          {
-            "issue": 9488,
-            "text": "Reasoning output didn’t show for DeepSeek R1 through an external API. Closed.",
-            "url": "https://github.com/open-webui/open-webui/issues/9488",
-            "state": "closed"
-          },
-          {
-            "issue": 2790,
-            "text": "Accessibility improvements are still an open request.",
-            "url": "https://github.com/open-webui/open-webui/issues/2790",
-            "state": "open"
-          }
-        ]
-      },
-      "scorecard": {
-        "verdict": "Worth Installing",
-        "setup": "5-Min Docker",
-        "velocity": {
-          "perDay": 138,
-          "basis": "average since launch"
-        },
-        "lastCommit": "2026-12-30T23:05:43Z",
-        "license": "Open WebUI License",
-        "language": "Svelte",
-        "licenseNote": "BSD-style, branding clause"
-      },
-      "stats": {
-        "stars": 162589,
-        "forks": 23543,
-        "openIssues": 326,
-        "createdAt": "2023-10-06T22:08:27Z",
-        "pushedAt": "2026-12-30T23:05:43Z",
-        "ageDays": 1182,
-        "pushedDays": 1
-      },
-      "method": "editorial",
-      "model": null,
-      "source": "launch",
-      "scannedAt": "2026-12-31T13:12:15.237Z",
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
       "readingTime": 1,
       "rank": 8
     },
     {
-      "id": "n8n-io-n8n",
-      "repo": "n8n-io/n8n",
-      "url": "https://github.com/n8n-io/n8n",
-      "homepage": "https://n8n.io",
-      "desk": "workflows",
-      "headline": "n8n’s AI agents are the draw. Their memory is the open question",
-      "subhead": "The fair-code Zapier rival now pitches itself as a platform for AI agents, and its users are stress-testing exactly that.",
-      "hook": "n8n has more than 1,500 integrations and a visual canvas that also takes code. Its busiest bug reports are about what its AI Agent node remembers, and what it forgets.",
+      "id": "andrew-babo-gflow4ai",
+      "repo": "andrew-babo/gflow4ai",
+      "url": "https://github.com/andrew-babo/gflow4ai",
+      "homepage": "https://gflow4ai.andrewbabo.com",
+      "desk": "agents",
+      "headline": "Gflow4ai: GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts",
+      "subhead": "2.1k stars, TypeScript code, last commit 2 days ago.",
+      "hook": "Gflow4ai is new and counts 2.1k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
-        "n8n is a workflow automation platform: drag nodes onto a canvas to connect apps, add JavaScript or Python where you need it, and run it yourself with one Docker command or in n8n’s cloud. Its README now leads with AI. It offers multi-step agents with tools, human approvals and your choice of model provider, plus more than 9,000 templates.",
-        "Against Zapier or Make, the case is control and cost at volume. The licence is “fair-code”, not open source: the Sustainable Use License lets you self-host for your own business but limits reselling it as a service. That distinction drew one of GitHub’s most heated threads years ago.",
-        "The open issues show the agent features still settling. The AI Agent node doesn’t store tool use in memory, tool responses sometimes come back empty even though the tool ran, and errors in a tool can fail the whole workflow instead of going back to the agent."
+        "In its own words: GFlow4AI is a free, open-source Windows app that turns your own Google Flow accounts into a creative studio — a prompt box, a durable queue and a local library — and lets Claude, ChatGPT, Cursor or any MCP or REST agent make images and videos with it.",
+        "Setup looks developer-only: expect to read the code before it runs. It is licensed MIT, with 2 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
-      "tags": [
-        "workflow automation",
-        "AI agents",
-        "fair-code",
-        "Docker"
-      ],
+      "tags": [],
       "fieldNotes": {
-        "praise": [
-          {
-            "issue": 11597,
-            "text": "Streaming responses from AI nodes were a top request (31 reactions) and the thread is closed.",
-            "url": "https://github.com/n8n-io/n8n/issues/11597",
-            "state": "closed"
-          },
-          {
-            "issue": 11886,
-            "text": "AI nodes timing out after five minutes was fixed and closed after 52 comments.",
-            "url": "https://github.com/n8n-io/n8n/issues/11886",
-            "state": "closed"
-          }
-        ],
+        "praise": [],
         "friction": [
           {
-            "issue": 14361,
-            "text": "The AI Agent doesn’t store tool use in memory. Open, 33 reactions.",
-            "url": "https://github.com/n8n-io/n8n/issues/14361",
-            "state": "open"
-          },
-          {
-            "issue": 38870,
-            "text": "Agent tool responses sometimes come back empty even though the tool ran.",
-            "url": "https://github.com/n8n-io/n8n/issues/38870",
-            "state": "open"
-          },
-          {
-            "issue": 24042,
-            "text": "A failing tool node fails the whole workflow instead of returning the error to the agent.",
-            "url": "https://github.com/n8n-io/n8n/issues/24042",
-            "state": "open"
-          },
-          {
-            "issue": 40,
-            "text": "The licence still divides users: an old thread disputing n8n’s “open source” label has 268 reactions.",
-            "url": "https://github.com/n8n-io/n8n/issues/40",
+            "text": "Errors in everyday use: “Scheduled audit failed” (closed, 1 comments).",
+            "issue": 24,
+            "url": "https://github.com/andrew-babo/gflow4ai/issues/24",
             "state": "closed"
+          },
+          {
+            "text": "Errors in everyday use: “Scheduled audit failed” (open, 0 comments).",
+            "issue": 29,
+            "url": "https://github.com/andrew-babo/gflow4ai/issues/29",
+            "state": "open"
           }
         ]
       },
       "scorecard": {
-        "verdict": "Worth Installing",
-        "setup": "5-Min Docker",
+        "verdict": "Watchlist",
+        "setup": "Dev-Only",
         "velocity": {
-          "perDay": 79,
+          "perDay": 1075,
           "basis": "average since launch"
         },
-        "lastCommit": "2026-12-31T12:24:02Z",
-        "license": "Sustainable Use",
-        "language": "TypeScript",
-        "licenseNote": "fair-code, not OSI"
+        "lastCommit": "2026-12-29T10:59:01Z",
+        "license": "MIT",
+        "language": "TypeScript"
       },
       "stats": {
-        "stars": 216120,
-        "forks": 62060,
-        "openIssues": 1191,
-        "createdAt": "2019-06-22T09:24:21Z",
-        "pushedAt": "2026-12-31T12:24:02Z",
-        "ageDays": 2749,
-        "pushedDays": 0
+        "stars": 2150,
+        "forks": 65,
+        "openIssues": 2,
+        "createdAt": "2026-12-29T09:47:29Z",
+        "pushedAt": "2026-12-29T10:59:01Z",
+        "ageDays": 2,
+        "pushedDays": 2
       },
-      "method": "editorial",
+      "method": "heuristic",
       "model": null,
-      "source": "launch",
-      "scannedAt": "2026-12-31T13:12:15.237Z",
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
       "readingTime": 1,
       "rank": 9
     },
     {
-      "id": "activepieces-activepieces",
-      "repo": "activepieces/activepieces",
-      "url": "https://github.com/activepieces/activepieces",
-      "homepage": "https://www.activepieces.com",
-      "desk": "workflows",
-      "headline": "Activepieces bets that MCP servers are the new Zapier integrations",
-      "subhead": "An MIT-licensed Zapier alternative that now ships about 400 MCP servers your AI agents can use directly.",
-      "hook": "Activepieces started as an open-source Zapier. It now pitches its integrations, called pieces, as MCP servers, so the same connectors serve both your workflows and your AI agents.",
+      "id": "popostai-popost",
+      "repo": "PopostAI/popost",
+      "url": "https://github.com/PopostAI/popost",
+      "homepage": "https://popost.ai",
+      "desk": "social",
+      "headline": "Popost: Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Code. Free to run locally",
+      "subhead": "14k stars, TypeScript code, last commit today.",
+      "hook": "Popost is new and already counts 14k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
-        "Activepieces is a no-code automation builder in the Zapier mould: pick a trigger, chain actions, and run it in its cloud or on your own server. Its community edition is MIT-licensed, more permissive than n8n’s fair-code licence, while enterprise features sit under a commercial licence. Integrations are TypeScript packages anyone can contribute.",
-        "The new angle is agents. The project describes roughly 400 MCP servers, so an AI agent in another tool can call the same connectors your flows use. That is a bet on one integration layer serving both scripted automation and agents.",
-        "Self-hosting still has rough edges. Users report being unable to log in after an update, and the Helm chart depends on Bitnami images that have gone commercial. Running your own local model through Ollama is a request that has stayed open since 2023."
+        "In its own words: The world’s first project that remakes both videos and image posts, built to recreate viral social content.",
+        "Setup looks moderate: a package-manager install, then configuration. It is under a custom or unstated licence, with 4 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about hangs and timeouts. Read the Field Notes before you put it near anything that matters."
       ],
-      "tags": [
-        "Zapier alternative",
-        "MCP",
-        "MIT",
-        "TypeScript"
-      ],
+      "tags": [],
       "fieldNotes": {
-        "praise": [
-          {
-            "issue": 943,
-            "text": "Private pieces, your own integrations kept in-house, were requested and closed.",
-            "url": "https://github.com/activepieces/activepieces/issues/943",
-            "state": "closed"
-          },
-          {
-            "issue": 1466,
-            "text": "Single sign-on was requested and closed.",
-            "url": "https://github.com/activepieces/activepieces/issues/1466",
-            "state": "closed"
-          },
-          {
-            "issue": 727,
-            "text": "A Mattermost integration came from community demand.",
-            "url": "https://github.com/activepieces/activepieces/issues/727",
-            "state": "closed"
-          }
-        ],
+        "praise": [],
         "friction": [
           {
-            "issue": 6542,
-            "text": "Users can’t log in after an update (HTTP 500). Open, 20 comments.",
-            "url": "https://github.com/activepieces/activepieces/issues/6542",
-            "state": "open"
-          },
-          {
-            "issue": 10795,
-            "text": "The Helm chart’s PostgreSQL and Redis dependencies point at commercial Bitnami images.",
-            "url": "https://github.com/activepieces/activepieces/issues/10795",
-            "state": "open"
-          },
-          {
-            "issue": 3307,
-            "text": "Self-hosted Ollama as an AI provider has been requested since 2023 (19 reactions).",
-            "url": "https://github.com/activepieces/activepieces/issues/3307",
-            "state": "open"
-          },
-          {
-            "issue": 8618,
-            "text": "There is no undo or redo in the flow builder yet. Open, 27 comments.",
-            "url": "https://github.com/activepieces/activepieces/issues/8618",
+            "text": "Hangs and timeouts: “Decimal price parsing materializes an unbounded exponent, so a malformed quote price can hang or OOM the CL…” (open, 1 comments).",
+            "issue": 56,
+            "url": "https://github.com/PopostAI/popost/issues/56",
             "state": "open"
           }
         ]
       },
       "scorecard": {
-        "verdict": "Worth Installing",
-        "setup": "5-Min Docker",
+        "verdict": "Watchlist",
+        "setup": "Moderate",
         "velocity": {
-          "perDay": 18,
+          "perDay": 333,
           "basis": "average since launch"
         },
-        "lastCommit": "2026-12-31T12:16:01Z",
-        "license": "MIT + EE",
-        "language": "TypeScript",
-        "licenseNote": "MIT community edition"
+        "lastCommit": "2026-12-31T05:14:07Z",
+        "license": "Custom",
+        "language": "TypeScript"
       },
       "stats": {
-        "stars": 26406,
-        "forks": 4774,
-        "openIssues": 1032,
-        "createdAt": "2022-12-03T02:52:46Z",
-        "pushedAt": "2026-12-31T12:16:01Z",
-        "ageDays": 1489,
+        "stars": 13965,
+        "forks": 932,
+        "openIssues": 4,
+        "createdAt": "2026-11-19T07:20:33Z",
+        "pushedAt": "2026-12-31T05:14:07Z",
+        "ageDays": 42,
         "pushedDays": 0
       },
-      "method": "editorial",
+      "method": "heuristic",
       "model": null,
-      "source": "launch",
-      "scannedAt": "2026-12-31T13:12:15.237Z",
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
       "readingTime": 1,
       "rank": 10
+    },
+    {
+      "id": "lymvista-deskdive",
+      "repo": "lymvista/DeskDive",
+      "url": "https://github.com/lymvista/DeskDive",
+      "homepage": "https://deskdive.dev/",
+      "desk": "local",
+      "headline": "DeskDive: Native Rust alternative to OpenAI Skydive (<= 25 MiB) for Linux, macOS & Windows. <6 ms capture, MCP for coding agents, instant takeover, any model",
+      "subhead": "7.4k stars, Rust code, last commit 2 days ago.",
+      "hook": "DeskDive is new and counts 7.4k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: description: Native Rust open-source alternative to OpenAI Skydive for Linux, macOS, and Windows. One stripped binary under 25 MiB with",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed Apache-2.0, with 44 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about cost and API-key gates and errors in everyday use. Read the Field Notes before you put it near anything that matters."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [
+          {
+            "text": "Shipped after community demand: “[Feature]: Voice input transparency and robustness — visible transcripts, spoken end words, and ASR-aware b…” drew 1 reactions before it closed.",
+            "issue": 246,
+            "url": "https://github.com/lymvista/DeskDive/issues/246",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “Use existing authenticated CLI tools (e.g. codex, agy, claude) from the HUD pill without an API key” drew 1 reactions before it closed.",
+            "issue": 307,
+            "url": "https://github.com/lymvista/DeskDive/issues/307",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “Add Turkish (tr) UI language and README/docs locale support” drew 1 reactions before it closed.",
+            "issue": 217,
+            "url": "https://github.com/lymvista/DeskDive/issues/217",
+            "state": "closed"
+          }
+        ],
+        "friction": [
+          {
+            "text": "Errors in everyday use: “Windows ignores input injected by other programs, so remote-control and On-Screen Keyboard users can't paus…” (open, 7 comments).",
+            "issue": 182,
+            "url": "https://github.com/lymvista/DeskDive/issues/182",
+            "state": "open"
+          },
+          {
+            "text": "“macOS: HUD pill overlaps the MacBook notch; no way to change its position” (closed, 4 comments).",
+            "issue": 18,
+            "url": "https://github.com/lymvista/DeskDive/issues/18",
+            "state": "closed"
+          },
+          {
+            "text": "Errors in everyday use: “MCP desktop_observe with monitor_id omitted still captures full virtual desktop and downscales to illegible…” (open, 5 comments).",
+            "issue": 372,
+            "url": "https://github.com/lymvista/DeskDive/issues/372",
+            "state": "open"
+          },
+          {
+            "text": "Errors in everyday use: “Click actions refused on macOS with Gemini Live” (open, 4 comments).",
+            "issue": 346,
+            "url": "https://github.com/lymvista/DeskDive/issues/346",
+            "state": "open"
+          }
+        ]
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Moderate",
+        "velocity": {
+          "perDay": 465,
+          "basis": "average since launch"
+        },
+        "lastCommit": "2026-12-29T13:16:48Z",
+        "license": "Apache-2.0",
+        "language": "Rust"
+      },
+      "stats": {
+        "stars": 7433,
+        "forks": 837,
+        "openIssues": 44,
+        "createdAt": "2026-12-15T09:45:49Z",
+        "pushedAt": "2026-12-29T13:16:48Z",
+        "ageDays": 16,
+        "pushedDays": 2
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
+      "readingTime": 1,
+      "rank": 11
+    },
+    {
+      "id": "jub0t-concat",
+      "repo": "jub0t/Concat",
+      "url": "https://github.com/jub0t/Concat",
+      "homepage": "https://concatapp.com",
+      "desk": "growth",
+      "headline": "Concat: The open-source CapCut alternative (with MCP)",
+      "subhead": "31.1k stars, Rust code, last commit yesterday.",
+      "hook": "Concat has been around 4 months and already counts 31.1k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: The free, open-source video editor for Windows, Mac, Linux and Android.",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed AGPL-3.0, with 465 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about memory and hardware limits. Read the Field Notes before you put it near anything that matters."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [
+          {
+            "text": "Shipped after community demand: “Flatpak / Flathub support” drew 6 reactions before it closed.",
+            "issue": 78,
+            "url": "https://github.com/jub0t/Concat/issues/78",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “Lack of animation effects for elements” drew 5 reactions before it closed.",
+            "issue": 369,
+            "url": "https://github.com/jub0t/Concat/issues/369",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “Delete Left/Right Clip (Like CapCut)” drew 3 reactions before it closed.",
+            "issue": 400,
+            "url": "https://github.com/jub0t/Concat/issues/400",
+            "state": "closed"
+          }
+        ],
+        "friction": [
+          {
+            "text": "“File drag-and-drop does not work on native Wayland” (closed, 3 comments).",
+            "issue": 158,
+            "url": "https://github.com/jub0t/Concat/issues/158",
+            "state": "closed"
+          },
+          {
+            "text": "“Ennoying Timeline clip insertion sometimes snaps to the track above instead of the current track” (closed, 2 comments).",
+            "issue": 943,
+            "url": "https://github.com/jub0t/Concat/issues/943",
+            "state": "closed"
+          },
+          {
+            "text": "“Concat Not Responding on Win 10” (open, 7 comments).",
+            "issue": 395,
+            "url": "https://github.com/jub0t/Concat/issues/395",
+            "state": "open"
+          },
+          {
+            "text": "“Keyboard shortcuts do not work at all on Windows 10 (Concat 0.2.14)” (open, 7 comments).",
+            "issue": 1035,
+            "url": "https://github.com/jub0t/Concat/issues/1035",
+            "state": "open"
+          }
+        ]
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Moderate",
+        "velocity": {
+          "perDay": 243,
+          "basis": "average since launch"
+        },
+        "lastCommit": "2026-12-31T01:39:58Z",
+        "license": "AGPL-3.0",
+        "language": "Rust"
+      },
+      "stats": {
+        "stars": 31061,
+        "forks": 3786,
+        "openIssues": 465,
+        "createdAt": "2026-08-25T18:34:47Z",
+        "pushedAt": "2026-12-31T01:39:58Z",
+        "ageDays": 128,
+        "pushedDays": 1
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
+      "readingTime": 1,
+      "rank": 12
+    },
+    {
+      "id": "rawilliams486-langfuse-evals",
+      "repo": "rawilliams486/langfuse-evals",
+      "url": "https://github.com/rawilliams486/langfuse-evals",
+      "homepage": "https://rawilliams486.github.io/langfuse-evals/",
+      "desk": "devops",
+      "headline": "Langfuse Evals: Runs LLM evaluations, scores and experiment comparisons across prompts and datasets with Langfuse Evals",
+      "subhead": "580 stars, Rust code, last commit today.",
+      "hook": "Langfuse Evals is new and counts 580 stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: Langfuse Evals - LLM Evaluation and Score Tracking on Windows 10/11",
+        "Setup looks developer-only: expect to read the code before it runs. It is under a custom or unstated licence, with 0 open issues and pull requests.",
+        "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [],
+        "friction": []
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Dev-Only",
+        "velocity": {
+          "perDay": 64,
+          "basis": "average since launch"
+        },
+        "lastCommit": "2026-12-31T12:57:27Z",
+        "license": "Custom",
+        "language": "Rust"
+      },
+      "stats": {
+        "stars": 580,
+        "forks": 0,
+        "openIssues": 0,
+        "createdAt": "2026-12-22T23:47:35Z",
+        "pushedAt": "2026-12-31T12:57:27Z",
+        "ageDays": 9,
+        "pushedDays": 0
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
+      "readingTime": 1,
+      "rank": 13
+    },
+    {
+      "id": "rreed89-redgate-sql-change-automation-5",
+      "repo": "rreed89/redgate-sql-change-automation-5",
+      "url": "https://github.com/rreed89/redgate-sql-change-automation-5",
+      "homepage": "https://rreed89.github.io/redgate-sql-change-automation-5/",
+      "desk": "release",
+      "headline": "Redgate Sql Change Automation 5: Redgate Sql Change Automation 5; database deployment and migration tool for Windows; version-controlled schema changes, automated build and release pipelines, drift detection. SQL Server development and DevOps teams",
+      "subhead": "765 stars, Rust code, last commit today.",
+      "hook": "Redgate Sql Change Automation 5 is new and counts 765 stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: Redgate SQL Change Automation 5 - Database Deployment Tool for Windows 10/11",
+        "Setup looks developer-only: expect to read the code before it runs. It is under a custom or unstated licence, with 0 open issues and pull requests.",
+        "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [],
+        "friction": []
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Dev-Only",
+        "velocity": {
+          "perDay": 43,
+          "basis": "average since launch"
+        },
+        "lastCommit": "2026-12-31T12:57:26Z",
+        "license": "Custom",
+        "language": "Rust"
+      },
+      "stats": {
+        "stars": 765,
+        "forks": 0,
+        "openIssues": 0,
+        "createdAt": "2026-12-14T00:23:41Z",
+        "pushedAt": "2026-12-31T12:57:26Z",
+        "ageDays": 18,
+        "pushedDays": 0
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2026-12-31T15:17:34.784Z",
+      "readingTime": 1,
+      "rank": 14
     }
   ],
   "radar": [
     {
-      "repo": "replit/amuse",
-      "url": "https://github.com/replit/amuse",
-      "desk": "agents",
-      "line": "A self-hosted personal agent with a live browser, reminders and small apps, and approvals before it acts.",
-      "stars": 215,
-      "perDay": 5,
-      "createdAt": "2026-11-19T04:34:09Z",
-      "pushedAt": "2026-12-17T15:54:03Z",
-      "license": "Apache-2.0"
-    },
-    {
-      "repo": "ombralabs/ombra",
-      "url": "https://github.com/ombralabs/ombra",
-      "desk": "agents",
-      "line": "Stealth browser automation SDKs in eight languages, from Python and Node to Rust.",
-      "stars": 307,
-      "perDay": 7,
-      "createdAt": "2026-11-15T22:46:28Z",
-      "pushedAt": "2026-12-31T08:45:25Z",
-      "license": "Apache-2.0"
-    },
-    {
-      "repo": "postory-io/postory",
-      "url": "https://github.com/postory-io/postory",
-      "desk": "social",
-      "line": "An open-source AI scheduler that drafts posts, Shorts, images and carousels across networks.",
-      "stars": 116,
-      "perDay": 10,
-      "createdAt": "2026-12-19T20:21:04Z",
-      "pushedAt": "2026-12-30T14:39:33Z",
-      "license": "AGPL-3.0"
-    },
-    {
-      "repo": "yanstd888/threads-auto-poster",
-      "url": "https://github.com/yanstd888/threads-auto-poster",
-      "desk": "social",
-      "line": "A self-hosted Threads scheduler with AI drafts and a human approval step before anything posts.",
-      "stars": 61,
-      "perDay": 1,
-      "createdAt": "2026-10-18T19:18:50Z",
-      "pushedAt": "2026-11-05T11:28:52Z",
-      "license": "Apache-2.0"
-    },
-    {
-      "repo": "takeworks/takeworks",
-      "url": "https://github.com/takeworks/takeworks",
-      "desk": "growth",
-      "line": "A free desktop agent that turns a sentence, or your own clips, into a finished video.",
-      "stars": 253,
-      "perDay": 4,
-      "createdAt": "2026-11-04T19:41:42Z",
-      "pushedAt": "2026-12-31T09:48:38Z",
-      "license": "AGPL-3.0"
-    },
-    {
-      "repo": "enwove/flyx",
-      "url": "https://github.com/enwove/flyx",
+      "repo": "elsyegvirre/ClipBrain",
+      "url": "https://github.com/elsyegvirre/ClipBrain",
       "desk": "local",
-      "line": "A zero-dependency local LLM engine in an 80 MB binary, tuned per GPU, with long context.",
-      "stars": 482,
-      "perDay": 13,
-      "createdAt": "2026-11-23T08:48:17Z",
-      "pushedAt": "2026-12-31T12:50:23Z",
+      "line": "AI-powered clipboard manager that runs 100% locally. Fix grammar, extract data, translate, and format text with one hotkey.",
+      "stars": 281,
+      "perDay": 141,
+      "createdAt": "2026-12-29T12:10:09Z",
+      "pushedAt": "2026-12-29T12:17:26Z",
+      "license": "MIT"
+    },
+    {
+      "repo": "BillMcneil7/PulseCheck-CLI",
+      "url": "https://github.com/BillMcneil7/PulseCheck-CLI",
+      "desk": "devops",
+      "line": "Fast CLI tool to monitor website uptime, response latency, and SSL certificate expiration.",
+      "stars": 117,
+      "perDay": 117,
+      "createdAt": "2026-12-30T08:59:49Z",
+      "pushedAt": "2026-12-30T10:24:16Z",
+      "license": "MIT"
+    },
+    {
+      "repo": "BillMcneil7/PortSentry",
+      "url": "https://github.com/BillMcneil7/PortSentry",
+      "desk": "devops",
+      "line": "Fast local port scanner and process inspector. Identify who owns any port and free blocked sockets in one command.",
+      "stars": 109,
+      "perDay": 109,
+      "createdAt": "2026-12-30T09:19:57Z",
+      "pushedAt": "2026-12-30T10:21:24Z",
+      "license": "MIT"
+    },
+    {
+      "repo": "bikinmotion/bloodmotion",
+      "url": "https://github.com/bikinmotion/bloodmotion",
+      "desk": "agents",
+      "line": "Hyperframes alternative, written in blood language, HTML to video engine, without a browser",
+      "stars": 434,
+      "perDay": 87,
+      "createdAt": "2026-12-26T07:11:59Z",
+      "pushedAt": "2026-12-31T14:00:54Z",
       "license": "Apache-2.0"
     },
     {
-      "repo": "zapier/durable",
-      "url": "https://github.com/zapier/durable",
-      "desk": "workflows",
-      "line": "Durable execution for Node.js from Zapier: workflows as plain async code with replayable steps.",
-      "stars": 71,
-      "perDay": 1,
-      "createdAt": "2026-11-06T22:09:40Z",
-      "pushedAt": "2026-12-23T22:25:31Z",
+      "repo": "xskysharma/1-wave",
+      "url": "https://github.com/xskysharma/1-wave",
+      "desk": "mobile",
+      "line": "1-wave 2.0.25 Premium: all your music in one app, without ads and without an account, by Aakash Sharma. Android, Android TV, Windows and Lin",
+      "stars": 413,
+      "perDay": 83,
+      "createdAt": "2026-12-26T19:04:09Z",
+      "pushedAt": "2026-12-31T09:47:05Z",
+      "license": "GPL-3.0"
+    },
+    {
+      "repo": "lusor-ai/phone-cli",
+      "url": "https://github.com/lusor-ai/phone-cli",
+      "desk": "agents",
+      "line": "Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP.",
+      "stars": 457,
+      "perDay": 76,
+      "createdAt": "2026-12-25T19:42:26Z",
+      "pushedAt": "2026-12-31T14:31:34Z",
+      "license": "MIT"
+    },
+    {
+      "repo": "lusor-ai/blood-phone",
+      "url": "https://github.com/lusor-ai/blood-phone",
+      "desk": "agents",
+      "line": "Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/ph",
+      "stars": 339,
+      "perDay": 68,
+      "createdAt": "2026-12-26T14:32:09Z",
+      "pushedAt": "2026-12-31T14:31:38Z",
+      "license": "MIT"
+    },
+    {
+      "repo": "ShintoKosei/apple-cross-action",
+      "url": "https://github.com/ShintoKosei/apple-cross-action",
+      "desk": "mobile",
+      "line": "Zero-Mac, zero-Xcode 5-OS Apple toolchain (macOS, iOS/iPadOS, watchOS, tvOS, visionOS) across Linux, native Windows, WSL2, Android Termux, H",
+      "stars": 332,
+      "perDay": 66,
+      "createdAt": "2026-12-26T19:36:23Z",
+      "pushedAt": "2026-12-31T04:05:20Z",
+      "license": "Apache-2.0"
+    },
+    {
+      "repo": "danielwh2/dormer",
+      "url": "https://github.com/danielwh2/dormer",
+      "desk": "agents",
+      "line": "A deterministic rendering engine in Rust, with WebKit views and hardware media for macOS.",
+      "stars": 493,
+      "perDay": 62,
+      "createdAt": "2026-12-23T23:44:10Z",
+      "pushedAt": "2026-12-31T09:04:55Z",
       "license": "MIT"
     }
   ]
