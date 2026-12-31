@@ -122,7 +122,7 @@ function renderAll() {
   const [lead, ...rest] = list;
 
   $('#hero').innerHTML = lead ? heroHTML(lead) : emptyHTML();
-  $('#featured').innerHTML = rest.map(cardHTML).join('');
+  $('#featured').innerHTML = rest.map((s) => cardHTML(s)).join('');
   $('#featured-meta').textContent = rest.length ? `${rest.length} ${rest.length === 1 ? 'story' : 'stories'}` : '';
   $('.section-rule', $('.col-main')).hidden = !rest.length;
 
@@ -551,6 +551,7 @@ function wireChrome() {
     const c = e.target.closest('.chip');
     if (!c) return;
     const set = state[c.dataset.group];
+    e.stopPropagation(); // the chip is re-rendered, so outside-click detection must not see it
     set.has(c.dataset.value) ? set.delete(c.dataset.value) : set.add(c.dataset.value);
     renderAll();
     $(`.chip[data-group="${c.dataset.group}"][data-value="${CSS.escape(c.dataset.value)}"]`)?.focus();

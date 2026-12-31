@@ -128,7 +128,8 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .dot, .logo-small .dot { color: var(--accent); }
 .tagline { margin: 10px 0 0; font: italic 400 clamp(15px, 1.6vw, 18px)/1.3 var(--serif); color: var(--ink-2); }
 
-.desks { position: relative; display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--rule-strong); padding-top: 0; padding-bottom: 0; }
+.desks { position: relative; display: flex; align-items: center; gap: 12px; padding-top: 0; padding-bottom: 0; }
+.desks::before { content: ''; position: absolute; top: 0; left: clamp(16px, 4vw, 40px); right: clamp(16px, 4vw, 40px); height: 1px; background: var(--rule-strong); }
 .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; mask-image: linear-gradient(90deg, #000 92%, transparent); }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
@@ -173,7 +174,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .popover-foot { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--rule); padding-top: 12px; }
 
 /* ---------- front page ---------- */
-main { padding-top: clamp(20px, 3vw, 36px); padding-bottom: 56px; outline: none; }
+main.wrap { padding-top: clamp(22px, 3vw, 40px); padding-bottom: 56px; outline: none; }
 .front-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(28px, 4vw, 56px); }
 .col-side { border-left: 1px solid var(--rule); padding-left: clamp(20px, 3vw, 40px); }
 

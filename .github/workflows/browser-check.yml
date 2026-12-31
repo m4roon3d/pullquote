@@ -31,7 +31,7 @@ jobs:
         run: |
           npx --yes serve@14 -l 4173 . > /tmp/serve.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
-          node tests/browser-check.mjs || true
+          node tests/browser-check.mjs || echo 'FAIL browser check stopped early (see log)' >> qa-shots/results.txt
           cat qa-shots/results.txt
       - name: Save screenshots to the qa-shots branch
         if: github.event_name != 'pull_request'
