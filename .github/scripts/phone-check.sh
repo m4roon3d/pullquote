@@ -23,34 +23,35 @@ adb install -r pullquote.apk > /dev/null; ok "install" $?
 adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity > /dev/null
 waitfor "/$(printf %s "$HEADLINE" | sed 's/[][\.*^$()+?{}|/]/./g')/" 45; ok "live edition loads (lead story shown)" $?
+for i in $(seq 1 30); do ui find "/offline/" > /dev/null || break; sleep 2; done
 sleep 2; shot 01-front
 ui text > "$OUT/front-texts.txt"
-! grep -qi "offline" "$OUT/front-texts.txt"; ok "no offline notice when online" $?
+! grep -qi "offline" "$OUT/front-texts.txt"; ok "live edition, no offline notice" $?
 
 # Reader
 tap "/$(printf %s "$HEADLINE" | sed 's/[][\.*^$()+?{}|/]/./g')/" && sleep 3
-waitfor r-next 10; ok "story opens" $?
+waitfor "/^Next story/" 10; ok "story opens" $?
 shot 02-reader
 adb shell input keyevent 4; sleep 2
 focused | grep -q "$PKG"; ok "back closes the story and stays in the app" $? "$(focused)"
-! ui find r-next > /dev/null; ok "story closed after back" $?
+! ui find "/^Next story/" > /dev/null; ok "story closed after back" $?
 shot 03-after-back
 
 # Scan drawer
-tap btn-scan && sleep 2
-waitfor "/Scan any|Scan a repo|github.com/" 8; ok "scan drawer opens" $?
+tap "/^Scan a repo$/" && sleep 2
+waitfor "/^Scan any repo$/" 8; ok "scan drawer opens" $?
 shot 04-scan
 adb shell input keyevent 4; sleep 2
-focused | grep -q "$PKG"; ok "back closes the scan drawer" $?
+! ui find "/^Scan any repo$/" > /dev/null && focused | grep -q "$PKG"; ok "back closes the scan drawer and stays in the app" $?
 
 # Search
-tap btn-search && sleep 2; shot 05-search
-for i in 1 2; do ui find q > /dev/null || break; adb shell input keyevent 4; sleep 2; done
-! ui find q > /dev/null && focused | grep -q "$PKG"; ok "back closes search and stays in the app" $?
+tap "/^Search stories/" && sleep 2; shot 05-search
+for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/^Lead story$/" > /dev/null && break; done
+ui find "/^Lead story$/" > /dev/null && focused | grep -q "$PKG"; ok "back closes search and stays in the app" $?
 
 # Dark theme
-tap btn-theme && sleep 2; shot 06-dark
-tap btn-theme && sleep 1
+tap "/^Toggle dark mode/" && sleep 2; shot 06-dark
+tap "/^Toggle dark mode/" && sleep 1
 
 # External link opens outside the app
 tap "/$(printf %s "$HEADLINE" | sed 's/[][\.*^$()+?{}|/]/./g')/" && sleep 3

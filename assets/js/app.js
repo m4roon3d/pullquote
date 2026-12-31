@@ -53,17 +53,26 @@ async function boot() {
   updateSavedCount();
   route();
   onResume(refreshFeed);
+  window.addEventListener('online', () => refreshFeed());
 }
+
+const stamp = (f) => String(f?.edition?.generatedAt || f?.edition?.date || '');
 
 async function refreshFeed() {
   try {
     const { feed, offline } = await loadFeed();
-    state.feed = feed;
+    const same = state.feed?.stories?.length && stamp(state.feed) === stamp(feed);
+    if (!same) state.feed = feed;
+    clearTimeout(refreshFeed.retry);
     if (offline) {
+      // Try the live edition again shortly, and as soon as the phone is back online.
+      refreshFeed.retry = setTimeout(refreshFeed, 20000);
       const d = feed.edition?.date ? new Date(feed.edition.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : 'an earlier day';
       showNotice(`You’re offline, so this is the edition from ${d}. Your scans and reading list still work.`);
     } else $('#notice').hidden = true;
+    if (same) return;
   } catch {
+    if (state.feed?.stories?.length) return;
     state.feed = { edition: {}, stories: [], radar: [] };
     showNotice('Today’s edition could not be loaded. Your scans and reading list still work.');
   }
