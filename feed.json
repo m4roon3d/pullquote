@@ -1,7 +1,7 @@
 {
   "edition": {
     "date": "2026-12-31",
-    "generatedAt": "2026-12-31T12:35:47.526Z",
+    "generatedAt": "2026-12-31T13:12:15.237Z",
     "kind": "launch",
     "issueNo": 1,
     "method": "Launch edition: written by the pullquote desk from GitHub data pulled today (repository facts, READMEs and the most-reacted and most-discussed issues). Stars and dates are as GitHub reported them. Field Notes paraphrase the linked issues. From tomorrow, the daily scanner files new stories automatically."
@@ -31,7 +31,7 @@
         "praise": [
           {
             "issue": 221,
-            "text": "Human-in-the-loop control was one of the earliest big asks (18 reactions, 24 comments), and the request was closed out as the project matured.",
+            "text": "Human-in-the-loop control was one of the earliest big asks (18 reactions, 24 comments), and the request is now closed.",
             "url": "https://github.com/browser-use/browser-use/issues/221",
             "state": "closed"
           },
@@ -98,7 +98,7 @@
       "method": "editorial",
       "model": null,
       "source": "launch",
-      "scannedAt": "2026-12-31T12:35:47.526Z",
+      "scannedAt": "2026-12-31T13:12:15.237Z",
       "readingTime": 2,
       "rank": 1
     },
@@ -192,7 +192,7 @@
       "method": "editorial",
       "model": null,
       "source": "launch",
-      "scannedAt": "2026-12-31T12:35:47.526Z",
+      "scannedAt": "2026-12-31T13:12:15.237Z",
       "readingTime": 1,
       "rank": 2
     },
@@ -287,7 +287,7 @@
       "method": "editorial",
       "model": null,
       "source": "launch",
-      "scannedAt": "2026-12-31T12:35:47.526Z",
+      "scannedAt": "2026-12-31T13:12:15.237Z",
       "readingTime": 1,
       "rank": 3
     },
@@ -377,7 +377,7 @@
       "method": "editorial",
       "model": null,
       "source": "launch",
-      "scannedAt": "2026-12-31T12:35:47.526Z",
+      "scannedAt": "2026-12-31T13:12:15.237Z",
       "readingTime": 1,
       "rank": 4
     },
@@ -466,7 +466,7 @@
       "method": "editorial",
       "model": null,
       "source": "launch",
-      "scannedAt": "2026-12-31T12:35:47.526Z",
+      "scannedAt": "2026-12-31T13:12:15.237Z",
       "readingTime": 1,
       "rank": 5
     },
@@ -555,7 +555,7 @@
       "method": "editorial",
       "model": null,
       "source": "launch",
-      "scannedAt": "2026-12-31T12:35:47.526Z",
+      "scannedAt": "2026-12-31T13:12:15.237Z",
       "readingTime": 1,
       "rank": 6
     },
@@ -650,7 +650,7 @@
       "method": "editorial",
       "model": null,
       "source": "launch",
-      "scannedAt": "2026-12-31T12:35:47.526Z",
+      "scannedAt": "2026-12-31T13:12:15.237Z",
       "readingTime": 1,
       "rank": 7
     },
@@ -740,7 +740,7 @@
       "method": "editorial",
       "model": null,
       "source": "launch",
-      "scannedAt": "2026-12-31T12:35:47.526Z",
+      "scannedAt": "2026-12-31T13:12:15.237Z",
       "readingTime": 1,
       "rank": 8
     },
@@ -830,7 +830,7 @@
       "method": "editorial",
       "model": null,
       "source": "launch",
-      "scannedAt": "2026-12-31T12:35:47.526Z",
+      "scannedAt": "2026-12-31T13:12:15.237Z",
       "readingTime": 1,
       "rank": 9
     },
@@ -926,7 +926,7 @@
       "method": "editorial",
       "model": null,
       "source": "launch",
-      "scannedAt": "2026-12-31T12:35:47.526Z",
+      "scannedAt": "2026-12-31T13:12:15.237Z",
       "readingTime": 1,
       "rank": 10
     }
@@ -995,7 +995,7 @@
       "stars": 482,
       "perDay": 13,
       "createdAt": "2026-11-23T08:48:17Z",
-      "pushedAt": "2026-12-31T12:24:16Z",
+      "pushedAt": "2026-12-31T12:50:23Z",
       "license": "Apache-2.0"
     },
     {

@@ -212,7 +212,7 @@ export function heuristicStory(bundle) {
 
   return {
     desk,
-    headline: desc ? `${name}: ${sentenceCase(stripEmoji(desc)).replace(/\.$/, '')}` : `${name} is climbing GitHub. Here is what it does`,
+    headline: desc ? `${name}: ${stripEmoji(desc).replace(/\.$/, '')}` : `${name} is climbing GitHub. Here is what it does`,
     subhead: `${formatCount(repo.stargazers_count)} stars, ${repo.language || 'mixed-language'} code, last commit ${freshnessLabel(pushedDays).toLowerCase()}.`,
     hook: `${name} ${ageDays < 60 ? 'is new' : 'has been around ' + freshnessLabel(ageDays).replace(' ago', '')} and ${repo.stargazers_count > 10000 ? 'already counts' : 'counts'} ${formatCount(repo.stargazers_count)} stars. This draft was assembled from its README and issue tracker without an AI model.`,
     dispatch: [
@@ -233,7 +233,6 @@ export function prettyName(n) {
   return s.split(/[-_]/).map((p) => (p ? p[0].toUpperCase() + p.slice(1) : p)).join(' ');
 }
 const stripEmoji = (s) => String(s).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s+/g, ' ').trim();
-const sentenceCase = (s) => (s ? s[0].toLowerCase() + s.slice(1) : s);
 
 /* ---------- AI prompt ---------- */
 

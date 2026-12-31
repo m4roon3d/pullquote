@@ -75,7 +75,7 @@ function renderEdition() {
   const long = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   const short = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   const label = $('#edition-label');
-  const fit = () => { label.textContent = matchMedia('(max-width: 560px)').matches ? `Edition · ${short}` : `Daily Edition · ${long}`; };
+  const fit = () => { label.textContent = matchMedia('(max-width: 560px)').matches ? short : `Daily Edition · ${long}`; };
   fit();
   matchMedia('(max-width: 560px)').addEventListener('change', fit);
   if (e.method) $('#method-text').textContent = e.method;
