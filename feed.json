@@ -1,7 +1,7 @@
 {
   "edition": {
     "date": "2027-01-01",
-    "generatedAt": "2027-01-01T14:17:32.208Z",
+    "generatedAt": "2027-01-01T15:17:16.125Z",
     "kind": "scan",
     "issueNo": 3,
     "method": "Filed automatically by the pullquote scanner from GitHub search, READMEs and the most-reacted and most-discussed issues. automatic drafts are assembled without AI. Star velocity is measured day over day where we have yesterday’s count."
@@ -13,7 +13,7 @@
       "url": "https://github.com/morluto/rea",
       "homepage": "https://rea.tools",
       "desk": "mobile",
-      "headline": "Rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
+      "headline": "Rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries",
       "subhead": "519k stars, TypeScript code, last commit 2 days ago.",
       "hook": "Rea has been around 9 months and already counts 519k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
@@ -62,7 +62,7 @@
         "verdict": "Worth Installing",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 914,
+          "perDay": 970,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-30T17:27:47Z",
@@ -70,9 +70,9 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 518958,
-        "forks": 122484,
-        "openIssues": 1115,
+        "stars": 519014,
+        "forks": 122491,
+        "openIssues": 1117,
         "createdAt": "2026-04-14T00:51:32Z",
         "pushedAt": "2026-12-30T17:27:47Z",
         "ageDays": 263,
@@ -81,7 +81,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [
           {
@@ -153,26 +153,26 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 1436,
+          "perDay": 1532,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T14:23:49Z",
+        "lastCommit": "2027-01-01T15:23:22Z",
         "license": "MIT",
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 229274,
-        "forks": 15018,
-        "openIssues": 15298,
+        "stars": 229370,
+        "forks": 15023,
+        "openIssues": 15300,
         "createdAt": "2026-03-17T03:28:57Z",
-        "pushedAt": "2027-01-01T14:23:49Z",
+        "pushedAt": "2027-01-01T15:23:22Z",
         "ageDays": 290,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [
           {
@@ -270,26 +270,26 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 849,
+          "perDay": 898,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T13:06:35Z",
+        "lastCommit": "2027-01-01T15:23:19Z",
         "license": "AGPL-3.0",
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 227885,
-        "forks": 11896,
-        "openIssues": 1317,
+        "stars": 227934,
+        "forks": 11897,
+        "openIssues": 1318,
         "createdAt": "2024-04-15T21:02:29Z",
-        "pushedAt": "2027-01-01T13:06:35Z",
+        "pushedAt": "2027-01-01T15:23:19Z",
         "ageDays": 991,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [
           {
@@ -410,26 +410,26 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 473,
+          "perDay": 507,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T14:10:57Z",
+        "lastCommit": "2027-01-01T14:58:13Z",
         "license": "Apache-2.0",
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 117963,
-        "forks": 11569,
+        "stars": 117997,
+        "forks": 11573,
         "openIssues": 263,
         "createdAt": "2026-03-10T01:51:06Z",
-        "pushedAt": "2027-01-01T14:10:57Z",
+        "pushedAt": "2027-01-01T14:58:13Z",
         "ageDays": 298,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [
           {
@@ -496,7 +496,7 @@
         "verdict": "Worth Installing",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 207,
+          "perDay": 225,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-31T04:02:18Z",
@@ -504,8 +504,8 @@
         "language": "Python"
       },
       "stats": {
-        "stars": 15988,
-        "forks": 2617,
+        "stars": 16006,
+        "forks": 2621,
         "openIssues": 0,
         "createdAt": "2026-08-03T07:44:33Z",
         "pushedAt": "2026-12-31T04:02:18Z",
@@ -515,7 +515,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [],
         "needs": [],
@@ -543,11 +543,11 @@
       "homepage": "https://pocketnt.com",
       "desk": "mobile",
       "headline": "PocketNT: Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel",
-      "subhead": "4.9k stars, C++ code, last commit today.",
-      "hook": "PocketNT is new and counts 4.9k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "subhead": "5k stars, C++ code, last commit today.",
+      "hook": "PocketNT is new and counts 5k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: PocketNT is a user-mode NT kernel. It loads unmodified Windows programs and Microsoft's own DLLs",
-        "Setup looks developer-only: expect to read the code before it runs. It is licensed GPL-3.0, with 295 open issues and pull requests.",
+        "Setup looks developer-only: expect to read the code before it runs. It is licensed GPL-3.0, with 300 open issues and pull requests.",
         "The issue tracker’s loudest threads are about errors in everyday use and sign-in and auth breakage. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -580,15 +580,15 @@
             "state": "open"
           },
           {
-            "text": "“Freeze and phone reboot after Shut down and starting PocketNT again (Huawei Changxiang 70X, 0.2.9)” (open, 18 comments).",
-            "issue": 409,
-            "url": "https://github.com/everettjf/PocketNT/issues/409",
-            "state": "open"
-          },
-          {
             "text": "Hangs and timeouts: “vivo V2011A / Snapdragon 865 (Adreno 650): desktop runs, but 0xc000007b DLL load errors and focus-timeout exit” (open, 18 comments).",
             "issue": 769,
             "url": "https://github.com/everettjf/PocketNT/issues/769",
+            "state": "open"
+          },
+          {
+            "text": "“Freeze and phone reboot after Shut down and starting PocketNT again (Huawei Changxiang 70X, 0.2.9)” (open, 18 comments).",
+            "issue": 409,
+            "url": "https://github.com/everettjf/PocketNT/issues/409",
             "state": "open"
           },
           {
@@ -603,7 +603,7 @@
         "verdict": "Watchlist",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 885,
+          "perDay": 931,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T14:20:05Z",
@@ -611,9 +611,9 @@
         "language": "C++"
       },
       "stats": {
-        "stars": 4910,
-        "forks": 355,
-        "openIssues": 295,
+        "stars": 4956,
+        "forks": 359,
+        "openIssues": 300,
         "createdAt": "2026-12-26T01:02:34Z",
         "pushedAt": "2027-01-01T14:20:05Z",
         "ageDays": 7,
@@ -622,7 +622,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [],
         "needs": [],
@@ -700,7 +700,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 285,
+          "perDay": 293,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T12:17:24Z",
@@ -708,7 +708,7 @@
         "language": "Go"
       },
       "stats": {
-        "stars": 40659,
+        "stars": 40667,
         "forks": 5875,
         "openIssues": 1669,
         "createdAt": "2025-07-22T08:01:23Z",
@@ -719,7 +719,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [
           {
@@ -811,7 +811,7 @@
         "verdict": "Worth Installing",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 104,
+          "perDay": 110,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T02:00:10Z",
@@ -819,8 +819,8 @@
         "language": "JavaScript"
       },
       "stats": {
-        "stars": 28427,
-        "forks": 3943,
+        "stars": 28433,
+        "forks": 3944,
         "openIssues": 680,
         "createdAt": "2026-07-18T20:41:24Z",
         "pushedAt": "2027-01-01T02:00:10Z",
@@ -830,7 +830,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [
           {
@@ -874,7 +874,7 @@
       "hook": "Komi Store has been around 14 months and already counts 29k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Komi Store is a cross-platform app store for releases on GitHub, Codeberg and other Forgejo or Gitea forges, designed to simplify discovering and installing open-source software.",
-        "Setup looks moderate: a package-manager install, then configuration. It is licensed Apache-2.0, with 71 open issues and pull requests.",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed Apache-2.0, with 72 open issues and pull requests.",
         "The issue tracker’s loudest threads are about sign-in and auth breakage and errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -930,26 +930,26 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 291,
+          "perDay": 318,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T13:49:27Z",
+        "lastCommit": "2027-01-01T15:11:34Z",
         "license": "Apache-2.0",
         "language": "Kotlin"
       },
       "stats": {
-        "stars": 29007,
+        "stars": 29034,
         "forks": 1062,
-        "openIssues": 71,
+        "openIssues": 72,
         "createdAt": "2025-11-21T13:03:23Z",
-        "pushedAt": "2027-01-01T13:49:27Z",
+        "pushedAt": "2027-01-01T15:11:34Z",
         "ageDays": 406,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [
           {
@@ -980,126 +980,6 @@
       "rank": 9
     },
     {
-      "id": "harry0703-moneyprinterturbo",
-      "repo": "harry0703/MoneyPrinterTurbo",
-      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
-      "homepage": null,
-      "desk": "growth",
-      "headline": "MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow",
-      "subhead": "152k stars, Python code, last commit today.",
-      "hook": "MoneyPrinterTurbo has been around 3 years and already counts 152k stars. This draft was assembled from its README and issue tracker without an AI model.",
-      "dispatch": [
-        "In its own words: 感谢 Kimi 赞助本项目！Kimi K3.1 Pro 是 Moonshot AI 迄今能力最强的 3T 级开放权重模型，拥有原生视觉能力与 100 万 Token 上下文，在知识工作、推理和长周期任务中展现前沿性能。在 MoneyPrinterTurbo 中，K3.1 Pro 能直接驱动视频创作，不仅撰写视频文案，还会提炼素材搜索关键词、决定成片画面；对内容理解越准确，匹配到的素材就越贴题。",
-        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 122 open issues and pull requests.",
-        "The issue tracker’s loudest threads are about errors in everyday use and installation and dependency trouble. Read the Field Notes before you put it near anything that matters."
-      ],
-      "tags": [],
-      "fieldNotes": {
-        "praise": [
-          {
-            "text": "Shipped after community demand: “解释一下为什么速度很慢，并且告诉各位这个项目已经没人维护” drew 8 reactions before it closed.",
-            "issue": 839,
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/839",
-            "state": "closed"
-          },
-          {
-            "text": "Shipped after community demand: “支持Stable Diffusion API或者ComfyUI、FooocusAPI等可以生成图片，嵌入故事” drew 5 reactions before it closed.",
-            "issue": 179,
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/179",
-            "state": "closed"
-          },
-          {
-            "text": "Shipped after community demand: “遇到的问题和个人建议，望大佬斟酌！” drew 5 reactions before it closed.",
-            "issue": 303,
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/303",
-            "state": "closed"
-          }
-        ],
-        "friction": [
-          {
-            "text": "“combine_videos doesn't work at all” (closed, 18 comments).",
-            "issue": 578,
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/578",
-            "state": "closed"
-          },
-          {
-            "text": "“ModuleNotFoundError: No module named 'moviepy.editor'” (closed, 15 comments).",
-            "issue": 535,
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/535",
-            "state": "closed"
-          },
-          {
-            "text": "Errors in everyday use: “failed, error: module 'datetime' has no attribute 'UTC'” (closed, 4 comments).",
-            "issue": 518,
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/518",
-            "state": "closed"
-          },
-          {
-            "text": "“AttributeError: 'VideoFileClip' object has no attribute 'subclip' in MoviePy 2.0.0” (closed, 7 comments).",
-            "issue": 532,
-            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/532",
-            "state": "closed"
-          }
-        ]
-      },
-      "scorecard": {
-        "verdict": "Watchlist",
-        "setup": "5-Min Docker",
-        "velocity": {
-          "perDay": 83,
-          "basis": "since last scan"
-        },
-        "lastCommit": "2027-01-01T02:27:56Z",
-        "license": "MIT",
-        "language": "Python"
-      },
-      "stats": {
-        "stars": 151697,
-        "forks": 24557,
-        "openIssues": 122,
-        "createdAt": "2024-03-11T02:57:34Z",
-        "pushedAt": "2027-01-01T02:27:56Z",
-        "ageDays": 1026,
-        "pushedDays": 0
-      },
-      "method": "heuristic",
-      "model": null,
-      "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
-      "howTo": {
-        "steps": [
-          {
-            "label": "首次启动前，请先在 MoneyPrinterTurbo 目录中将 config.example.toml 复制为 config.toml，供容器挂载使用；已有配置时请保留原文件。",
-            "code": "cd MoneyPrinterTurbo\ndocker compose -f docker-compose.release.yml up",
-            "lang": "shell"
-          }
-        ],
-        "needs": [],
-        "deploy": [],
-        "guides": [
-          {
-            "text": "下载并安装 Docker Desktop",
-            "url": "https://www.docker.com/products/docker-desktop/"
-          },
-          {
-            "text": "Docker 官方文档",
-            "url": "https://docs.docker.com/compose/install/linux/"
-          },
-          {
-            "text": "在 WSL 中使用 Docker 容器",
-            "url": "https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/wsl-containers"
-          }
-        ],
-        "runsWith": [
-          "Docker",
-          "Python"
-        ],
-        "docs": "https://github.com/harry0703/MoneyPrinterTurbo#readme"
-      },
-      "readingTime": 1,
-      "rank": 10
-    },
-    {
       "id": "jesdga95-basalt",
       "repo": "jesdga95/basalt",
       "url": "https://github.com/jesdga95/basalt",
@@ -1110,7 +990,7 @@
       "hook": "Basalt has been around 3 months and already counts 11.6k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Basalt is a local inference engine for large language models: Qwen3.8-Flash-Next, DeepSeek-V4.1-Flash, Qwen3.8-27B, Qwen4-35B-A3B, Qwen3.6-35B-A3B (opt-in), Hy4.1-flash, Hy4-flash, Inkling 2 Mini, ERNIE-5.5-Flash, Gemma 4, GLM-5.3-Flash, Mistral 5 Nano and Muse Glimmer 1.5. It runs",
-        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 544 open issues and pull requests.",
+        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 548 open issues and pull requests.",
         "The issue tracker’s loudest threads are about memory and hardware limits and sign-in and auth breakage. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -1166,26 +1046,26 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 188,
+          "perDay": 201,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T14:23:30Z",
+        "lastCommit": "2027-01-01T15:17:25Z",
         "license": "MIT",
         "language": "C++"
       },
       "stats": {
-        "stars": 11564,
-        "forks": 2043,
-        "openIssues": 544,
+        "stars": 11577,
+        "forks": 2048,
+        "openIssues": 548,
         "createdAt": "2026-10-06T22:17:02Z",
-        "pushedAt": "2027-01-01T14:23:30Z",
+        "pushedAt": "2027-01-01T15:17:25Z",
         "ageDays": 87,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [
           {
@@ -1228,7 +1108,7 @@
         "docs": "https://basaltllm.com"
       },
       "readingTime": 1,
-      "rank": 11
+      "rank": 10
     },
     {
       "id": "langbot-app-langbot",
@@ -1241,7 +1121,7 @@
       "hook": "LangBot has been around 4 years and already counts 28.4k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Bring AI assistants into Slack, Discord, Telegram, WeChat, QQ, Lark and other chat apps to look after your community, take routine work off your team and answer customer questions. Open source: host it yourself or use it online.",
-        "Setup looks quick: the README offers a Docker route. It is licensed Apache-2.0, with 193 open issues and pull requests.",
+        "Setup looks quick: the README offers a Docker route. It is licensed Apache-2.0, with 195 open issues and pull requests.",
         "The issue tracker’s loudest threads are about errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -1297,26 +1177,26 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 131,
+          "perDay": 144,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T14:10:31Z",
+        "lastCommit": "2027-01-01T15:21:18Z",
         "license": "Apache-2.0",
         "language": "Python"
       },
       "stats": {
-        "stars": 28382,
+        "stars": 28395,
         "forks": 2658,
-        "openIssues": 193,
+        "openIssues": 195,
         "createdAt": "2022-12-07T08:48:02Z",
-        "pushedAt": "2027-01-01T14:10:31Z",
+        "pushedAt": "2027-01-01T15:21:18Z",
         "ageDays": 1486,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [
           {
@@ -1366,6 +1246,126 @@
         "docs": "https://space.langbot.app/cloud"
       },
       "readingTime": 1,
+      "rank": 11
+    },
+    {
+      "id": "harry0703-moneyprinterturbo",
+      "repo": "harry0703/MoneyPrinterTurbo",
+      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "homepage": null,
+      "desk": "growth",
+      "headline": "MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow",
+      "subhead": "152k stars, Python code, last commit yesterday.",
+      "hook": "MoneyPrinterTurbo has been around 3 years and already counts 152k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: 感谢 Kimi 赞助本项目！Kimi K3.1 Pro 是 Moonshot AI 迄今能力最强的 3T 级开放权重模型，拥有原生视觉能力与 100 万 Token 上下文，在知识工作、推理和长周期任务中展现前沿性能。在 MoneyPrinterTurbo 中，K3.1 Pro 能直接驱动视频创作，不仅撰写视频文案，还会提炼素材搜索关键词、决定成片画面；对内容理解越准确，匹配到的素材就越贴题。",
+        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 123 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about errors in everyday use and installation and dependency trouble. Read the Field Notes before you put it near anything that matters."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [
+          {
+            "text": "Shipped after community demand: “解释一下为什么速度很慢，并且告诉各位这个项目已经没人维护” drew 8 reactions before it closed.",
+            "issue": 839,
+            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/839",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “支持Stable Diffusion API或者ComfyUI、FooocusAPI等可以生成图片，嵌入故事” drew 5 reactions before it closed.",
+            "issue": 179,
+            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/179",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “遇到的问题和个人建议，望大佬斟酌！” drew 5 reactions before it closed.",
+            "issue": 303,
+            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/303",
+            "state": "closed"
+          }
+        ],
+        "friction": [
+          {
+            "text": "“combine_videos doesn't work at all” (closed, 18 comments).",
+            "issue": 578,
+            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/578",
+            "state": "closed"
+          },
+          {
+            "text": "“ModuleNotFoundError: No module named 'moviepy.editor'” (closed, 15 comments).",
+            "issue": 535,
+            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/535",
+            "state": "closed"
+          },
+          {
+            "text": "Errors in everyday use: “failed, error: module 'datetime' has no attribute 'UTC'” (closed, 4 comments).",
+            "issue": 518,
+            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/518",
+            "state": "closed"
+          },
+          {
+            "text": "“AttributeError: 'VideoFileClip' object has no attribute 'subclip' in MoviePy 2.0.0” (closed, 7 comments).",
+            "issue": 532,
+            "url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/532",
+            "state": "closed"
+          }
+        ]
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "5-Min Docker",
+        "velocity": {
+          "perDay": 89,
+          "basis": "since last scan"
+        },
+        "lastCommit": "2027-01-01T02:27:56Z",
+        "license": "MIT",
+        "language": "Python"
+      },
+      "stats": {
+        "stars": 151703,
+        "forks": 24557,
+        "openIssues": 123,
+        "createdAt": "2024-03-11T02:57:34Z",
+        "pushedAt": "2027-01-01T02:27:56Z",
+        "ageDays": 1027,
+        "pushedDays": 1
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
+      "howTo": {
+        "steps": [
+          {
+            "label": "首次启动前，请先在 MoneyPrinterTurbo 目录中将 config.example.toml 复制为 config.toml，供容器挂载使用；已有配置时请保留原文件。",
+            "code": "cd MoneyPrinterTurbo\ndocker compose -f docker-compose.release.yml up",
+            "lang": "shell"
+          }
+        ],
+        "needs": [],
+        "deploy": [],
+        "guides": [
+          {
+            "text": "下载并安装 Docker Desktop",
+            "url": "https://www.docker.com/products/docker-desktop/"
+          },
+          {
+            "text": "Docker 官方文档",
+            "url": "https://docs.docker.com/compose/install/linux/"
+          },
+          {
+            "text": "在 WSL 中使用 Docker 容器",
+            "url": "https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/wsl-containers"
+          }
+        ],
+        "runsWith": [
+          "Docker",
+          "Python"
+        ],
+        "docs": "https://github.com/harry0703/MoneyPrinterTurbo#readme"
+      },
+      "readingTime": 1,
       "rank": 12
     },
     {
@@ -1375,8 +1375,8 @@
       "homepage": "https://caliper-apm.github.io/caliper/",
       "desk": "devops",
       "headline": "Caliper: Self-hosted mobile APM (Android, iOS, Flutter & RN) in a single ~100 MiB Go binary — 6-format symbolication, Zero-Lie DDSketch CI release gates & 24-tool RBAC MCP server",
-      "subhead": "269 stars, Go code, last commit 4 days ago.",
-      "hook": "Caliper is new and counts 269 stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "subhead": "273 stars, Go code, last commit 4 days ago.",
+      "hook": "Caliper is new and counts 273 stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Track stability, responsiveness, resource usage and success rates for key user actions.",
         "Setup looks quick: the README offers a Docker route. It is under a custom or unstated licence, with 0 open issues and pull requests.",
@@ -1391,7 +1391,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 83,
+          "perDay": 87,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-28T15:43:45Z",
@@ -1399,7 +1399,7 @@
         "language": "Go"
       },
       "stats": {
-        "stars": 269,
+        "stars": 273,
         "forks": 47,
         "openIssues": 0,
         "createdAt": "2026-11-25T13:25:09Z",
@@ -1410,7 +1410,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": {
         "steps": [
           {
@@ -1509,7 +1509,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T14:17:32.208Z",
+      "scannedAt": "2027-01-01T15:17:16.125Z",
       "howTo": null,
       "readingTime": 1,
       "rank": 14
@@ -1521,10 +1521,10 @@
       "url": "https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis",
       "desk": "agents",
       "line": "3,992+ live truth-audited free AI, Photo/Video Gen, Parsing/SERP, AI Coworkers, Sandboxes, Dev Tools & Grants across 9 departments with dail",
-      "stars": 357,
-      "perDay": 357,
+      "stars": 359,
+      "perDay": 359,
       "createdAt": "2027-01-01T09:25:23Z",
-      "pushedAt": "2027-01-01T14:17:39Z",
+      "pushedAt": "2027-01-01T15:16:09Z",
       "license": "MIT"
     },
     {
@@ -1532,19 +1532,30 @@
       "url": "https://github.com/sunmodza/picgrep",
       "desk": "agents",
       "line": "Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents.",
-      "stars": 356,
-      "perDay": 119,
+      "stars": 362,
+      "perDay": 121,
       "createdAt": "2026-12-29T18:36:56Z",
       "pushedAt": "2027-01-01T09:05:34Z",
       "license": "MIT"
+    },
+    {
+      "repo": "deaconblue5/GunRun",
+      "url": "https://github.com/deaconblue5/GunRun",
+      "desk": "mobile",
+      "line": "Fan project that recompiles the Metal Slug games into native PC programs, with widescreen, 60fps, HDR and training tools in one launcher. No",
+      "stars": 411,
+      "perDay": 103,
+      "createdAt": "2026-12-28T12:21:36Z",
+      "pushedAt": "2027-01-01T15:20:35Z",
+      "license": "GPL-3.0"
     },
     {
       "repo": "elsyegvirre/ClipBrain",
       "url": "https://github.com/elsyegvirre/ClipBrain",
       "desk": "local",
       "line": "AI-powered clipboard manager that runs 100% locally. Fix grammar, extract data, translate, and format text with one hotkey.",
-      "stars": 281,
-      "perDay": 94,
+      "stars": 280,
+      "perDay": 93,
       "createdAt": "2026-12-29T12:10:09Z",
       "pushedAt": "2026-12-29T12:17:26Z",
       "license": "MIT"
@@ -1554,8 +1565,8 @@
       "url": "https://github.com/lusor-ai/blood-phone",
       "desk": "agents",
       "line": "Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/ph",
-      "stars": 479,
-      "perDay": 80,
+      "stars": 486,
+      "perDay": 81,
       "createdAt": "2026-12-26T14:32:09Z",
       "pushedAt": "2026-12-31T14:31:38Z",
       "license": "MIT"
@@ -1565,7 +1576,7 @@
       "url": "https://github.com/xskysharma/1-wave",
       "desk": "mobile",
       "line": "1-wave 2.0.25 Premium: all your music in one app, without ads and without an account, by Aakash Sharma. Android, Android TV, Windows and Lin",
-      "stars": 437,
+      "stars": 438,
       "perDay": 73,
       "createdAt": "2026-12-26T19:04:09Z",
       "pushedAt": "2027-01-01T05:04:48Z",
@@ -1590,7 +1601,7 @@
       "stars": 354,
       "perDay": 59,
       "createdAt": "2026-12-26T19:36:23Z",
-      "pushedAt": "2027-01-01T14:20:11Z",
+      "pushedAt": "2027-01-01T15:13:29Z",
       "license": "Apache-2.0"
     },
     {
@@ -1603,17 +1614,205 @@
       "createdAt": "2026-12-23T23:44:10Z",
       "pushedAt": "2026-12-31T18:01:18Z",
       "license": "MIT"
-    },
-    {
-      "repo": "BillMcneil7/PortSentry",
-      "url": "https://github.com/BillMcneil7/PortSentry",
-      "desk": "devops",
-      "line": "Fast local port scanner and process inspector. Identify who owns any port and free blocked sockets in one command.",
-      "stars": 109,
-      "perDay": 55,
-      "createdAt": "2026-12-30T09:19:57Z",
-      "pushedAt": "2026-12-30T10:21:24Z",
-      "license": "MIT"
     }
-  ]
+  ],
+  "beyond": {
+    "huggingface": [
+      {
+        "kind": "model",
+        "id": "TelegramMessenger/TinyASR",
+        "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+        "likes": 4010,
+        "downloads": 284439,
+        "task": "automatic-speech-recognition"
+      },
+      {
+        "kind": "model",
+        "id": "openbmb/MiniCPM-o-5_5",
+        "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+        "likes": 1015,
+        "downloads": 6204,
+        "task": "any-to-any"
+      },
+      {
+        "kind": "model",
+        "id": "Qwen/Qwen4-35B-A3B",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "likes": 12761,
+        "downloads": 657885,
+        "task": "image-text-to-text"
+      },
+      {
+        "kind": "model",
+        "id": "sand-ai/MAGI-2",
+        "url": "https://huggingface.co/sand-ai/MAGI-2",
+        "likes": 711,
+        "downloads": 3198,
+        "task": "text-to-video"
+      },
+      {
+        "kind": "model",
+        "id": "FermionResearch/Neutrino-2",
+        "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+        "likes": 1263,
+        "downloads": 22745,
+        "task": "text-generation"
+      },
+      {
+        "kind": "model",
+        "id": "neuphonic/neutts-mini-1",
+        "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+        "likes": 1046,
+        "downloads": 24637,
+        "task": "text-to-speech"
+      },
+      {
+        "kind": "model",
+        "id": "meta-models/Muse-Glimmer-1.5-30B",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+        "likes": 2627,
+        "downloads": 120281,
+        "task": "image-text-to-text"
+      },
+      {
+        "kind": "model",
+        "id": "unsloth/Qwen4-35B-A3B-GGUF",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+        "likes": 5498,
+        "downloads": 53237403,
+        "task": "image-text-to-text"
+      },
+      {
+        "kind": "space",
+        "id": "OpenEvals/local-llm-leaderboard",
+        "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
+        "likes": 1759,
+        "downloads": null,
+        "task": "static"
+      },
+      {
+        "kind": "space",
+        "id": "Poij3012/Myspace",
+        "url": "https://huggingface.co/spaces/Poij3012/Myspace",
+        "likes": 534,
+        "downloads": null,
+        "task": "gradio"
+      },
+      {
+        "kind": "space",
+        "id": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+        "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
+        "likes": 497,
+        "downloads": null,
+        "task": "gradio"
+      },
+      {
+        "kind": "space",
+        "id": "hugging-apps/bfs-best-face-swap",
+        "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
+        "likes": 1677,
+        "downloads": null,
+        "task": "gradio"
+      },
+      {
+        "kind": "space",
+        "id": "mrfakename/tinyasr",
+        "url": "https://huggingface.co/spaces/mrfakename/tinyasr",
+        "likes": 109,
+        "downloads": null,
+        "task": "static"
+      },
+      {
+        "kind": "space",
+        "id": "harness-hub/harness-leaderboard",
+        "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
+        "likes": 1209,
+        "downloads": null,
+        "task": "docker"
+      }
+    ],
+    "showhn": [
+      {
+        "id": "51129845",
+        "title": "Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
+        "url": "https://github.com/sunmodza/picgrep",
+        "hnUrl": "https://news.ycombinator.com/item?id=51129845",
+        "points": 217,
+        "comments": 42,
+        "createdAt": "2026-12-31T07:55:34Z",
+        "github": true
+      },
+      {
+        "id": "51122864",
+        "title": "Strict – Peer-to-peer Mac screen sharing over Tailscale",
+        "url": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
+        "hnUrl": "https://news.ycombinator.com/item?id=51122864",
+        "points": 77,
+        "comments": 34,
+        "createdAt": "2026-12-30T19:16:35Z",
+        "github": false
+      },
+      {
+        "id": "51119028",
+        "title": "Raxis – I rebuilt PyTorch's core to understand how it works",
+        "url": "https://github.com/pgmesa/raxis",
+        "hnUrl": "https://news.ycombinator.com/item?id=51119028",
+        "points": 52,
+        "comments": 2,
+        "createdAt": "2026-12-30T14:05:21Z",
+        "github": true
+      },
+      {
+        "id": "51145206",
+        "title": "Plan all 12 months on one screen like a wall calendar, no scrolling",
+        "url": "https://github.com/ianchitdas/Cadence",
+        "hnUrl": "https://news.ycombinator.com/item?id=51145206",
+        "points": 46,
+        "comments": 15,
+        "createdAt": "2027-01-01T10:46:35Z",
+        "github": true
+      },
+      {
+        "id": "51143447",
+        "title": "PhotoBomb3D – Print any image and fold it into a 3D cube",
+        "url": "https://henrygetz.github.io/PhotoBomb3D/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51143447",
+        "points": 45,
+        "comments": 5,
+        "createdAt": "2027-01-01T06:00:27Z",
+        "github": false
+      },
+      {
+        "id": "51115721",
+        "title": "Immortal Rex Chess",
+        "url": "https://trexgamestudio.com/games/immortal-rex-chess",
+        "hnUrl": "https://news.ycombinator.com/item?id=51115721",
+        "points": 38,
+        "comments": 8,
+        "createdAt": "2026-12-30T07:42:03Z",
+        "github": false
+      },
+      {
+        "id": "51145721",
+        "title": "I built a local-first typesetting studio, Manicule",
+        "url": "https://vnymay.github.io/Manicule/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51145721",
+        "points": 33,
+        "comments": 10,
+        "createdAt": "2027-01-01T11:50:41Z",
+        "github": false
+      },
+      {
+        "id": "51121230",
+        "title": "Much Faster Rust Compiles",
+        "url": "https://github.com/eisbaw/rustc-brr",
+        "hnUrl": "https://news.ycombinator.com/item?id=51121230",
+        "points": 25,
+        "comments": 13,
+        "createdAt": "2026-12-30T17:09:31Z",
+        "github": true
+      }
+    ],
+    "fetchedAt": "2027-01-01T15:17:16.125Z"
+  }
 }
