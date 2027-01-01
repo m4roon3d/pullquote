@@ -26,5 +26,15 @@
   "harness/harness": "2027-01-01",
   "DediDigital2/u-he-ace": "2027-01-01",
   "hui-labs/gpt-pilot": "2027-01-01",
-  "dongsheikh27/google-adk": "2027-01-01"
+  "dongsheikh27/google-adk": "2027-01-01",
+  "stablyai/orca": "2027-01-01",
+  "firecrawl/firecrawl": "2027-01-01",
+  "heygen-com/hyperframes": "2027-01-01",
+  "doorlessai/stickman-video-director": "2027-01-01",
+  "DuarteSantos8/openGym": "2027-01-01",
+  "Tencent/WeKnora": "2027-01-01",
+  "komi-store/komi-store": "2027-01-01",
+  "langbot-app/LangBot": "2027-01-01",
+  "caliper-apm/caliper": "2027-01-01",
+  "goreleaser/goreleaser": "2027-01-01"
 }
