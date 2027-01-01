@@ -1,0 +1,27 @@
+PASS hero renders 
+PASS featured count 
+PASS radar count 
+PASS local desk filters Ollama is still the front door to local AI, and the queue keeps growing
+PASS verdict filter 
+PASS reader hash 
+PASS field note links 
+PASS j next story 
+PASS b saves 
+PASS esc closes reader 
+PASS search finds 3 results
+PASS search enter opens 
+PASS dark mode 
+PASS scan heuristic MoneyPrinter: Automate Creation of YouTube Shorts using MoviePy
+PASS scan story opens 
+PASS how to use steps 
+PASS your scans section 
+PASS scan hint shows AI 
+PASS AI headline used 
+PASS AI provenance 
+PASS invented issue not linked 
+PASS copy command toast 
+PASS 390 no sideways scroll overflow 0
+PASS 390 reader no sideways scroll with code overflow 0
+PASS 360 no sideways scroll overflow 0
+PASS 360 reader no sideways scroll with code overflow 0
+No page errors
