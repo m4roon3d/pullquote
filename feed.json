@@ -1,7 +1,7 @@
 {
   "edition": {
     "date": "2027-01-02",
-    "generatedAt": "2027-01-01T20:17:11.822Z",
+    "generatedAt": "2027-01-01T21:17:08.431Z",
     "kind": "scan",
     "issueNo": 4,
     "method": "Filed automatically by the pullquote scanner from GitHub search, READMEs and the most-reacted and most-discussed issues. automatic drafts are assembled without AI. Star velocity is measured day over day where we have yesterday’s count."
@@ -50,7 +50,7 @@
         "verdict": "Worth Installing",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 548,
+          "perDay": 567,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T14:54:31Z",
@@ -58,8 +58,8 @@
         "language": "Python"
       },
       "stats": {
-        "stars": 167995,
-        "forks": 16205,
+        "stars": 168014,
+        "forks": 16206,
         "openIssues": 2156,
         "createdAt": "2026-04-03T15:49:07Z",
         "pushedAt": "2027-01-01T14:54:31Z",
@@ -69,7 +69,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": {
         "steps": [
           {
@@ -168,7 +168,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 539,
+          "perDay": 573,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T14:37:42Z",
@@ -176,8 +176,8 @@
         "language": "JavaScript"
       },
       "stats": {
-        "stars": 333073,
-        "forks": 48444,
+        "stars": 333107,
+        "forks": 48448,
         "openIssues": 347,
         "createdAt": "2026-01-18T00:51:51Z",
         "pushedAt": "2027-01-01T14:37:42Z",
@@ -187,7 +187,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": {
         "steps": [
           {
@@ -308,26 +308,26 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 540,
+          "perDay": 555,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T13:43:56Z",
+        "lastCommit": "2027-01-01T20:50:53Z",
         "license": "Apache-2.0",
         "language": "JavaScript"
       },
       "stats": {
-        "stars": 116734,
+        "stars": 116749,
         "forks": 8011,
         "openIssues": 361,
         "createdAt": "2026-04-15T05:27:37Z",
-        "pushedAt": "2027-01-01T13:43:56Z",
+        "pushedAt": "2027-01-01T20:50:53Z",
         "ageDays": 262,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": {
         "steps": [
           {
@@ -441,7 +441,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 326,
+          "perDay": 328,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-31T15:02:19Z",
@@ -449,7 +449,7 @@
         "language": "Dart"
       },
       "stats": {
-        "stars": 75239,
+        "stars": 75241,
         "forks": 5025,
         "openIssues": 164,
         "createdAt": "2023-08-15T07:47:22Z",
@@ -460,7 +460,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": {
         "steps": [
           {
@@ -553,7 +553,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 208,
+          "perDay": 210,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T16:15:34Z",
@@ -561,7 +561,7 @@
         "language": "Rust"
       },
       "stats": {
-        "stars": 139090,
+        "stars": 139092,
         "forks": 22967,
         "openIssues": 325,
         "createdAt": "2020-09-28T15:36:08Z",
@@ -572,7 +572,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": {
         "steps": [
           {
@@ -658,7 +658,7 @@
         "verdict": "Worth Installing",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 80,
+          "perDay": 85,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T07:00:17Z",
@@ -666,8 +666,8 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 31925,
-        "forks": 4694,
+        "stars": 31930,
+        "forks": 4695,
         "openIssues": 125,
         "createdAt": "2026-02-27T18:57:41Z",
         "pushedAt": "2027-01-01T07:00:17Z",
@@ -677,7 +677,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": {
         "steps": [
           {
@@ -750,7 +750,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 110,
+          "perDay": 111,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T17:05:06Z",
@@ -758,18 +758,18 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 216236,
+        "stars": 216237,
         "forks": 62087,
         "openIssues": 1211,
         "createdAt": "2019-06-22T09:24:21Z",
         "pushedAt": "2027-01-01T17:05:06Z",
-        "ageDays": 2750,
+        "ageDays": 2751,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": {
         "steps": [
           {
@@ -878,7 +878,7 @@
         "verdict": "Watchlist",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 101,
+          "perDay": 108,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T19:46:46Z",
@@ -886,7 +886,7 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 132245,
+        "stars": 132252,
         "forks": 11278,
         "openIssues": 1858,
         "createdAt": "2023-01-04T12:43:27Z",
@@ -897,7 +897,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": null,
       "readingTime": 1,
       "rank": 8
@@ -957,7 +957,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 188,
+          "perDay": 192,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-30T21:44:32Z",
@@ -965,7 +965,7 @@
         "language": "Rust"
       },
       "stats": {
-        "stars": 1677,
+        "stars": 1681,
         "forks": 209,
         "openIssues": 114,
         "createdAt": "2026-12-15T10:48:42Z",
@@ -976,7 +976,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": null,
       "readingTime": 1,
       "rank": 9
@@ -1055,7 +1055,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": {
         "steps": [
           {
@@ -1156,7 +1156,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 110,
+          "perDay": 116,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-31T01:34:55Z",
@@ -1164,7 +1164,7 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 5343,
+        "stars": 5349,
         "forks": 488,
         "openIssues": 167,
         "createdAt": "2026-03-31T08:03:09Z",
@@ -1175,7 +1175,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": {
         "steps": [
           {
@@ -1235,8 +1235,8 @@
       "homepage": null,
       "desk": "mobile",
       "headline": "OpenScanner: A free, open source alternative to paid scanner apps. Scan, clean up, edit and share documents on Android and iOS, fully offline. No account, no ads",
-      "subhead": "161 stars, Kotlin code, last commit today.",
-      "hook": "OpenScanner is new and counts 161 stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "subhead": "200 stars, Kotlin code, last commit today.",
+      "hook": "OpenScanner is new and counts 200 stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: A free, open source alternative to paid scanner apps, for Android and iOS.",
         "Setup looks developer-only: expect to read the code before it runs. It is licensed GPL-3.0, with 4 open issues and pull requests.",
@@ -1251,7 +1251,7 @@
         "verdict": "Watchlist",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 161,
+          "perDay": 200,
           "basis": "average since launch"
         },
         "lastCommit": "2027-01-01T19:13:05Z",
@@ -1259,8 +1259,8 @@
         "language": "Kotlin"
       },
       "stats": {
-        "stars": 161,
-        "forks": 27,
+        "stars": 200,
+        "forks": 31,
         "openIssues": 4,
         "createdAt": "2026-12-31T10:15:46Z",
         "pushedAt": "2027-01-01T19:13:05Z",
@@ -1270,7 +1270,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": {
         "steps": [
           {
@@ -1300,8 +1300,8 @@
       "homepage": "https://julia-cox.github.io/openllmetry/",
       "desk": "devops",
       "headline": "Openllmetry: Captures OpenTelemetry traces, metrics and logs from LLM applications and exports them to observability backends with Openllmetry",
-      "subhead": "669 stars, Rust code, last commit yesterday.",
-      "hook": "Openllmetry is new and counts 669 stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "subhead": "672 stars, Rust code, last commit yesterday.",
+      "hook": "Openllmetry is new and counts 672 stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Openllmetry, OpenTelemetry for LLMs, trace export, Windows observability",
         "Setup looks developer-only: expect to read the code before it runs. It is under a custom or unstated licence, with 0 open issues and pull requests.",
@@ -1316,7 +1316,7 @@
         "verdict": "Watchlist",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 92,
+          "perDay": 95,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-31T19:25:10Z",
@@ -1324,7 +1324,7 @@
         "language": "Rust"
       },
       "stats": {
-        "stars": 669,
+        "stars": 672,
         "forks": 0,
         "openIssues": 0,
         "createdAt": "2026-12-22T23:24:08Z",
@@ -1335,7 +1335,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": null,
       "readingTime": 1,
       "rank": 13
@@ -1420,7 +1420,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T20:17:11.822Z",
+      "scannedAt": "2027-01-01T21:17:08.431Z",
       "howTo": {
         "steps": [],
         "needs": [],
@@ -1448,10 +1448,21 @@
       "url": "https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis",
       "desk": "agents",
       "line": "3,992+ live truth-audited free AI, Photo/Video Gen, Parsing/SERP, AI Coworkers, Sandboxes, Dev Tools & Grants across 9 departments with dail",
-      "stars": 373,
-      "perDay": 373,
+      "stars": 375,
+      "perDay": 375,
       "createdAt": "2027-01-01T09:25:23Z",
       "pushedAt": "2027-01-01T18:52:59Z",
+      "license": "MIT"
+    },
+    {
+      "repo": "harshabuddala/bloodytube",
+      "url": "https://github.com/harshabuddala/bloodytube",
+      "desk": "mobile",
+      "line": "YouTube and YouTube Music in one small, fast app for Mac, Android and Linux. Written in Blood.",
+      "stars": 301,
+      "perDay": 151,
+      "createdAt": "2026-12-31T06:25:34Z",
+      "pushedAt": "2027-01-01T18:22:24Z",
       "license": "MIT"
     },
     {
@@ -1459,8 +1470,8 @@
       "url": "https://github.com/sunmodza/picgrep",
       "desk": "agents",
       "line": "Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents.",
-      "stars": 408,
-      "perDay": 136,
+      "stars": 413,
+      "perDay": 138,
       "createdAt": "2026-12-29T18:36:56Z",
       "pushedAt": "2027-01-01T18:28:41Z",
       "license": "MIT"
@@ -1470,8 +1481,8 @@
       "url": "https://github.com/deaconblue5/GunRun",
       "desk": "mobile",
       "line": "Fan project that recompiles the Metal Slug games into native PC programs, with widescreen, 60fps, HDR and training tools in one launcher. No",
-      "stars": 416,
-      "perDay": 104,
+      "stars": 418,
+      "perDay": 105,
       "createdAt": "2026-12-28T12:21:36Z",
       "pushedAt": "2027-01-01T15:20:35Z",
       "license": "GPL-3.0"
@@ -1492,7 +1503,7 @@
       "url": "https://github.com/xskysharma/1-wave",
       "desk": "mobile",
       "line": "1-wave 2.0.25 Premium: all your music in one app, without ads and without an account, by Aakash Sharma. Android, Android TV, Windows and Lin",
-      "stars": 445,
+      "stars": 446,
       "perDay": 74,
       "createdAt": "2026-12-26T19:04:09Z",
       "pushedAt": "2027-01-01T05:04:48Z",
@@ -1510,17 +1521,6 @@
       "license": "Apache-2.0"
     },
     {
-      "repo": "BillMcneil7/PulseCheck-CLI",
-      "url": "https://github.com/BillMcneil7/PulseCheck-CLI",
-      "desk": "devops",
-      "line": "Fast CLI tool to monitor website uptime, response latency, and SSL certificate expiration.",
-      "stars": 117,
-      "perDay": 59,
-      "createdAt": "2026-12-30T08:59:49Z",
-      "pushedAt": "2026-12-30T10:24:16Z",
-      "license": "MIT"
-    },
-    {
       "repo": "danielwh2/dormer",
       "url": "https://github.com/danielwh2/dormer",
       "desk": "agents",
@@ -1532,14 +1532,14 @@
       "license": "MIT"
     },
     {
-      "repo": "BillMcneil7/PortSentry",
-      "url": "https://github.com/BillMcneil7/PortSentry",
+      "repo": "grotadmorv/bloodana",
+      "url": "https://github.com/grotadmorv/bloodana",
       "desk": "devops",
-      "line": "Fast local port scanner and process inspector. Identify who owns any port and free blocked sockets in one command.",
-      "stars": 109,
-      "perDay": 55,
-      "createdAt": "2026-12-30T09:19:57Z",
-      "pushedAt": "2026-12-30T10:21:24Z",
+      "line": "Grafana, rebuilt in Blood. Dashboards, PromQL and alerts in one 11 MB program: 500 people on a 1 GB server, where Grafana runs out of memory",
+      "stars": 99,
+      "perDay": 50,
+      "createdAt": "2026-12-30T10:48:29Z",
+      "pushedAt": "2026-12-31T14:55:28Z",
       "license": "MIT"
     }
   ],
@@ -1549,7 +1549,7 @@
         "kind": "model",
         "id": "TelegramMessenger/TinyASR",
         "url": "https://huggingface.co/TelegramMessenger/TinyASR",
-        "likes": 4129,
+        "likes": 4155,
         "downloads": 284439,
         "task": "automatic-speech-recognition"
       },
@@ -1557,7 +1557,7 @@
         "kind": "model",
         "id": "openbmb/MiniCPM-o-5_5",
         "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-        "likes": 1043,
+        "likes": 1056,
         "downloads": 6204,
         "task": "any-to-any"
       },
@@ -1565,7 +1565,7 @@
         "kind": "model",
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-        "likes": 12798,
+        "likes": 12809,
         "downloads": 657885,
         "task": "image-text-to-text"
       },
@@ -1573,7 +1573,7 @@
         "kind": "model",
         "id": "sand-ai/MAGI-2",
         "url": "https://huggingface.co/sand-ai/MAGI-2",
-        "likes": 728,
+        "likes": 734,
         "downloads": 3198,
         "task": "text-to-video"
       },
@@ -1581,7 +1581,7 @@
         "kind": "model",
         "id": "neuphonic/neutts-mini-1",
         "url": "https://huggingface.co/neuphonic/neutts-mini-1",
-        "likes": 1066,
+        "likes": 1072,
         "downloads": 24637,
         "task": "text-to-speech"
       },
@@ -1589,31 +1589,31 @@
         "kind": "model",
         "id": "FermionResearch/Neutrino-2",
         "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-        "likes": 1271,
+        "likes": 1275,
         "downloads": 22745,
         "task": "text-generation"
       },
       {
         "kind": "model",
-        "id": "meta-models/Muse-Glimmer-1.5-30B",
-        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-        "likes": 2645,
-        "downloads": 120281,
+        "id": "unsloth/Qwen4-35B-A3B-GGUF",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+        "likes": 5524,
+        "downloads": 53237403,
         "task": "image-text-to-text"
       },
       {
         "kind": "model",
-        "id": "unsloth/Qwen4-35B-A3B-GGUF",
-        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-        "likes": 5519,
-        "downloads": 53237403,
+        "id": "meta-models/Muse-Glimmer-1.5-30B",
+        "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+        "likes": 2653,
+        "downloads": 120281,
         "task": "image-text-to-text"
       },
       {
         "kind": "space",
         "id": "OpenEvals/local-llm-leaderboard",
         "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
-        "likes": 1781,
+        "likes": 1783,
         "downloads": null,
         "task": "static"
       },
@@ -1621,7 +1621,7 @@
         "kind": "space",
         "id": "Poij3012/Myspace",
         "url": "https://huggingface.co/spaces/Poij3012/Myspace",
-        "likes": 544,
+        "likes": 546,
         "downloads": null,
         "task": "gradio"
       },
@@ -1629,7 +1629,7 @@
         "kind": "space",
         "id": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
         "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
-        "likes": 506,
+        "likes": 507,
         "downloads": null,
         "task": "gradio"
       },
@@ -1645,7 +1645,7 @@
         "kind": "space",
         "id": "mrfakename/tinyasr",
         "url": "https://huggingface.co/spaces/mrfakename/tinyasr",
-        "likes": 110,
+        "likes": 111,
         "downloads": null,
         "task": "static"
       },
@@ -1653,7 +1653,7 @@
         "kind": "space",
         "id": "harness-hub/harness-leaderboard",
         "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
-        "likes": 1210,
+        "likes": 1211,
         "downloads": null,
         "task": "docker"
       }
@@ -1664,7 +1664,7 @@
         "title": "Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
         "url": "https://github.com/sunmodza/picgrep",
         "hnUrl": "https://news.ycombinator.com/item?id=51129845",
-        "points": 222,
+        "points": 223,
         "comments": 43,
         "createdAt": "2026-12-31T07:55:34Z",
         "github": true
@@ -1674,10 +1674,20 @@
         "title": "Plan all 12 months on one screen like a wall calendar, no scrolling",
         "url": "https://github.com/ianchitdas/Cadence",
         "hnUrl": "https://news.ycombinator.com/item?id=51145206",
-        "points": 99,
+        "points": 103,
         "comments": 30,
         "createdAt": "2027-01-01T10:46:35Z",
         "github": true
+      },
+      {
+        "id": "51135410",
+        "title": "Big Wide – A social network built on RSS",
+        "url": "https://bigwide.net/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51135410",
+        "points": 88,
+        "comments": 17,
+        "createdAt": "2026-12-31T16:57:51Z",
+        "github": false
       },
       {
         "id": "51122864",
@@ -1690,21 +1700,11 @@
         "github": false
       },
       {
-        "id": "51135410",
-        "title": "Big Wide – A social network built on RSS",
-        "url": "https://bigwide.net/",
-        "hnUrl": "https://news.ycombinator.com/item?id=51135410",
-        "points": 65,
-        "comments": 14,
-        "createdAt": "2026-12-31T16:57:51Z",
-        "github": false
-      },
-      {
         "id": "51143447",
         "title": "PhotoBomb3D – Print any image and fold it into a 3D cube",
         "url": "https://henrygetz.github.io/PhotoBomb3D/",
         "hnUrl": "https://news.ycombinator.com/item?id=51143447",
-        "points": 53,
+        "points": 54,
         "comments": 5,
         "createdAt": "2027-01-01T06:00:27Z",
         "github": false
@@ -1730,16 +1730,16 @@
         "github": false
       },
       {
-        "id": "51145721",
-        "title": "I built a local-first typesetting studio, Manicule",
-        "url": "https://vnymay.github.io/Manicule/",
-        "hnUrl": "https://news.ycombinator.com/item?id=51145721",
-        "points": 33,
-        "comments": 13,
-        "createdAt": "2027-01-01T11:50:41Z",
+        "id": "51146566",
+        "title": "OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+        "url": "https://ooopsie.dev/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51146566",
+        "points": 37,
+        "comments": 73,
+        "createdAt": "2027-01-01T13:29:19Z",
         "github": false
       }
     ],
-    "fetchedAt": "2027-01-01T20:17:11.822Z"
+    "fetchedAt": "2027-01-01T21:17:08.431Z"
   }
 }

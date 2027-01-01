@@ -8845,6 +8845,10 @@
   {
    "at": "2027-01-01T15:17:16.125Z",
    "stars": 20209
+  },
+  {
+   "at": "2027-01-01T21:17:08.431Z",
+   "stars": 20210
   }
  ],
  "ionic-team/capacitor": [
@@ -13047,12 +13051,20 @@
   {
    "at": "2027-01-01T15:17:16.125Z",
    "stars": 136163
+  },
+  {
+   "at": "2027-01-01T21:17:08.431Z",
+   "stars": 136253
   }
  ],
  "deaconblue5/GunRun": [
   {
    "at": "2027-01-01T15:17:16.125Z",
    "stars": 411
+  },
+  {
+   "at": "2027-01-01T21:17:08.431Z",
+   "stars": 418
   }
  ],
  "Moralesdylan2001/baby-audio-magic-dice": [
@@ -13125,6 +13137,30 @@
   {
    "at": "2027-01-01T20:17:11.822Z",
    "stars": 66086
+  }
+ ],
+ "AgriciDaniel/claude-ads": [
+  {
+   "at": "2027-01-01T21:17:08.431Z",
+   "stars": 12235
+  }
+ ],
+ "axodotdev/cargo-dist": [
+  {
+   "at": "2027-01-01T21:17:08.431Z",
+   "stars": 2169
+  }
+ ],
+ "rivera841/native-instruments-rc-48": [
+  {
+   "at": "2027-01-01T21:17:08.431Z",
+   "stars": 861
+  }
+ ],
+ "harshabuddala/bloodytube": [
+  {
+   "at": "2027-01-01T21:17:08.431Z",
+   "stars": 301
   }
  ]
 }
