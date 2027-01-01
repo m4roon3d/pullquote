@@ -163,6 +163,7 @@ const shot = (page, name, full = false) => page.screenshot({ path: `${OUT}/${nam
   await page.evaluate(() => document.querySelector('#reader .howto').scrollIntoView());
   await shot(page, 'desk-howto');
   await page.click('#reader .code .copy');
+  await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Command copied'), null, { timeout: 4000 }).catch(() => {});
   ok('copy command toast', (await page.textContent('#toast')).includes('Command copied'));
   await ctx.close();
 }
@@ -200,6 +201,7 @@ for (const [w, h] of [[390, 844], [360, 740]]) {
   await page.evaluate(() => document.querySelector('#reader .howto').scrollIntoView());
   const rOverflow = await page.evaluate(() => { const r = document.querySelector('#reader'); return r.scrollWidth - r.clientWidth; });
   ok(`${w} reader no sideways scroll with code`, rOverflow <= 0, `overflow ${rOverflow}`);
+  await page.waitForTimeout(500);
   await shot(page, `phone${w}-howto`);
   await ctx.close();
 }

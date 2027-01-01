@@ -375,6 +375,7 @@ kbd { display: inline-grid; place-items: center; min-width: 22px; height: 22px; 
 .code .copy:hover { color: var(--accent); border-color: var(--accent); }
 .code .copy svg { width: 14px; height: 14px; }
 .ht-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.ht-links .btn { text-decoration: none; }
 .ht-links .btn svg { width: 15px; height: 15px; }
 .ht-caution { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--sunk); font-size: 13px; line-height: 1.5; color: var(--muted); }
 .ht-caution svg { flex: none; width: 16px; height: 16px; margin-top: 1px; color: var(--bad); }

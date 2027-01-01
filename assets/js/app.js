@@ -377,10 +377,14 @@ async function copyBrief(id) {
 
 async function copyText(text) {
   try {
-    await navigator.clipboard.writeText(text);
+    // Some webviews never settle the clipboard promise, so fall back after a moment.
+    await Promise.race([
+      navigator.clipboard.writeText(text),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('clipboard timeout')), 1200)),
+    ]);
   } catch {
     const ta = Object.assign(document.createElement('textarea'), { value: text });
-    document.body.append(ta);
+    (document.querySelector('dialog[open]') || document.body).append(ta);
     ta.select();
     document.execCommand('copy');
     ta.remove();
