@@ -38,5 +38,19 @@
   "caliper-apm/caliper": "2027-01-01",
   "goreleaser/goreleaser": "2027-01-01",
   "future-agi/trajectdb": "2027-01-01",
-  "growthbook/growthbook": "2027-01-01"
+  "growthbook/growthbook": "2027-01-01",
+  "Graphify-Labs/graphify": "2027-01-02",
+  "affaan-m/ECC": "2027-01-02",
+  "tt-a1i/archify": "2027-01-02",
+  "Genymobile/scrcpy": "2027-01-02",
+  "concord-net/FlClash": "2027-01-02",
+  "rustdesk/rustdesk": "2027-01-02",
+  "every-app/open-seo": "2027-01-02",
+  "n8n-io/n8n": "2027-01-02",
+  "shadcn-ui/ui": "2027-01-02",
+  "LocalMaxxer/LocalMaxxer": "2027-01-02",
+  "zhouxiaoka/autoclip": "2027-01-02",
+  "AtomicBot-ai/Atomic-Chat": "2027-01-02",
+  "julia-cox/openllmetry": "2027-01-02",
+  "argoproj/argo-cd": "2027-01-02"
 }
