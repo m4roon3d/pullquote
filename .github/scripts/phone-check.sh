@@ -9,20 +9,50 @@ R="$OUT/results.txt"; : > "$R"
 ok() { if [ "$2" = 0 ]; then echo "PASS $1" >> "$R"; else echo "FAIL $1 ${3:-}" >> "$R"; fi; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 ui() { python3 .github/scripts/ui.py "$@"; }
-tap() { local xy; xy=$(ui find "$1") || return 1; adb shell input tap $xy; }
+# Close a system dialog (the emulator's launcher sometimes shows "isn't responding") before acting.
+calm() {
+  if adb shell dumpsys window | grep -q 'mCurrentFocus.*Application Not Responding'; then
+    local xy; xy=$(ui find "/^Wait$/") && adb shell input tap $xy || adb shell input keyevent 4
+    sleep 2
+  fi
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
+}
+tap() { calm; local xy; xy=$(ui find "$1") || return 1; adb shell input tap $xy; }
 focused() { adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2; }
 waitfor() { for i in $(seq 1 ${2:-30}); do ui find "$1" > /dev/null && return 0; sleep 1; done; return 1; }
 # Scroll the page up until the element shows, then tap it.
 scrolltap() { for i in 1 2 3 4 5 6 7 8; do tap "$1" && return 0; adb shell input swipe 540 1700 540 700 300; sleep 1; done; return 1; }
 
-HEADLINE="$(python3 -c "import json;f=json.load(open('live-feed.json'));s=sorted(f['stories'],key=lambda s:(s.get('rank',99)));print(s[0]['headline'][:40])")"
-echo "Lead story in the live edition: $HEADLINE" >> "$R"
+# The hourly scan can publish a new edition while this runs, so accept any story from
+# the live edition fetched before the run or the one in the repo, and use the first one shown.
+onscreen_headline() {
+  ui text > /tmp/texts.txt
+  python3 - <<'PY'
+import json
+heads = []
+for f in ('live-feed.json', 'feed.json'):
+    try:
+        heads += [s['headline'][:40] for s in json.load(open(f))['stories']]
+    except Exception:
+        pass
+texts = open('/tmp/texts.txt', encoding='utf-8', errors='ignore').read().splitlines()
+for t in texts:
+    for h in heads:
+        if t.startswith(h):
+            print(h)
+            raise SystemExit
+PY
+}
 
 adb shell settings put global window_animation_scale 0
+sleep 10; calm
 adb install -r pullquote.apk > /dev/null; ok "install" $?
 adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity > /dev/null
-waitfor "/$(printf %s "$HEADLINE" | sed 's/[][\.*^$()+?{}|/]/./g')/" 45; ok "live edition loads (lead story shown)" $?
+HEADLINE=""
+for i in $(seq 1 20); do calm; HEADLINE="$(onscreen_headline)"; [ -n "$HEADLINE" ] && break; sleep 2; done
+echo "Lead story on screen: $HEADLINE" >> "$R"
+[ -n "$HEADLINE" ]; ok "live edition loads (a story from the edition is shown)" $?
 for i in $(seq 1 30); do ui find "/You.re offline/" > /dev/null || break; sleep 2; done
 sleep 2; shot 01-front
 ui text > "$OUT/front-texts.txt"
@@ -46,8 +76,8 @@ for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/^Scan any repo$/
 
 # Search
 tap "/^Search stories/" && sleep 2; shot 05-search
-for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/^Lead story$/" > /dev/null && break; done
-ui find "/^Lead story$/" > /dev/null && focused | grep -q "$PKG"; ok "back closes search and stays in the app" $?
+for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/^Search headlines/" > /dev/null || break; done
+! ui find "/^Search headlines/" > /dev/null && focused | grep -q "$PKG"; ok "back closes search and stays in the app" $?
 
 # Dark theme
 tap "/^Toggle dark mode/" && sleep 2; shot 06-dark
@@ -56,7 +86,9 @@ tap "/^Toggle dark mode/" && sleep 1
 # External link opens outside the app
 tap "/$(printf %s "$HEADLINE" | sed 's/[][\.*^$()+?{}|/]/./g')/" && sleep 3
 scrolltap "/Open on GitHub/"; ok "Open on GitHub button found" $?
-sleep 6
+# The browser can take a while to start the first time.
+for i in $(seq 1 10); do sleep 2; focused | grep "mCurrentFocus" | grep -q "$PKG/.*MainActivity" || break; done
+sleep 2
 F="$(focused)"; echo "After Open on GitHub, focus: $F" >> "$R"
 shot 07-open-github
 echo "$F" | grep "mCurrentFocus" | grep -vq "$PKG/.*MainActivity\|nexuslauncher"; ok "GitHub link opens in a browser tab" $? "$F"

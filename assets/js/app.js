@@ -23,6 +23,9 @@ const ICON = {
   up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11M7 10l4-7a2 2 0 0 1 2 2v4h5.5a2 2 0 0 1 2 2.3l-1.2 7.5a2 2 0 0 1-2 1.7H7"/><path d="M3 10h4v11H3z"/></svg>',
   warn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17.2v.1"/></svg>',
   x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  terminal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></svg>',
+  rocket: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 11a13 13 0 0 1 11-8 13 13 0 0 1-8 11l-3 1-1-1z"/><circle cx="15" cy="9" r="1.5"/></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>',
 };
 
 /* ---------- state ---------- */
@@ -238,6 +241,25 @@ function openStory(id, { push = true } = {}) {
     ? `<ul>${arr.map((n) => `<li>${esc(n.text)}${safeUrl(n.url) ? ` <a class="cite" href="${esc(n.url)}" target="_blank" rel="noopener">#${esc(String(n.url).split('/').pop())}${n.state ? ' · ' + esc(n.state) : ''}</a>` : ''}</li>`).join('')}</ul>`
     : `<p class="none">${kind === 'praise' ? 'No clear praise in the issues we read.' : 'No recurring complaints in the issues we read.'}</p>`);
   const prov = provenance(s);
+  const readmeUrl = `${safeUrl(s.url) || 'https://github.com/' + s.repo}#readme`;
+  const ht = s.howTo;
+  const howTo = `
+    <section class="howto" aria-labelledby="ht-title">
+      <header><h2 id="ht-title">How to use it</h2><span class="mono muted">from the project’s README</span></header>
+      <div class="ht-body">
+      ${!('howTo' in s) ? `<p class="ht-links"><a class="btn small" href="${esc(readmeUrl)}" target="_blank" rel="noopener">${ICON.book}<span>Setup steps in the README</span></a></p>` : !ht ? `<p class="none">The README has no setup commands we could pick out. <a href="${esc(readmeUrl)}" target="_blank" rel="noopener">Read it on GitHub</a>.</p>` : `
+        ${(ht.runsWith || []).length || (ht.needs || []).length ? `<div class="ht-facts">
+          ${(ht.runsWith || []).length ? `<div><h3>Runs with</h3><p class="ht-chips">${ht.runsWith.map((r) => `<span>${esc(r)}</span>`).join('')}</p></div>` : ''}
+          ${(ht.needs || []).length ? `<div><h3>You’ll need</h3><ul>${ht.needs.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
+        </div>` : ''}
+        ${(ht.steps || []).length ? `<h3>${ICON.terminal} Get it running</h3><ol class="ht-steps">${ht.steps.map((st, i) => `
+          <li>${st.label ? `<p>${esc(st.label)}</p>` : ''}<div class="code"><pre><code>${esc(st.code)}</code></pre><button class="copy" data-action="copy-code" data-id="${esc(id)}" data-step="${i}" aria-label="Copy step ${i + 1}">${ICON.copy}<span>Copy</span></button></div></li>`).join('')}
+        </ol>` : ''}
+        ${(ht.deploy || []).length ? `<h3>${ICON.rocket} One-click deploy</h3><p class="ht-links">${ht.deploy.map((d) => safeUrl(d.url) ? `<a class="btn small" href="${esc(d.url)}" target="_blank" rel="noopener">Deploy on ${esc(d.name)}</a>` : '').join('')}</p>` : ''}
+        ${(ht.guides || []).length ? `<h3>${ICON.book} Setup guides</h3><p class="ht-links">${ht.guides.map((g) => safeUrl(g.url) ? `<a class="btn small" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.text)}</a>` : '').join('')}<a class="btn small" href="${esc(readmeUrl)}" target="_blank" rel="noopener">Full README</a></p>` : `<p class="ht-links"><a class="btn small" href="${esc(readmeUrl)}" target="_blank" rel="noopener">${ICON.book}<span>Full README</span></a></p>`}
+        <p class="ht-caution">${ICON.warn}<span>These commands come straight from the project’s README. Read them before you run anything, and check that the repository is the real project, not a copy with a similar name.</span></p>`}
+      </div>
+    </section>`;
 
   $('#r-kicker').textContent = `${deskLabel(s.desk)} · ${s.repo}`;
   $('#r-body').innerHTML = `
@@ -263,6 +285,8 @@ function openStory(id, { push = true } = {}) {
         <div class="fn-col friction"><h3>${ICON.warn} Gotchas &amp; friction</h3>${notes(s.fieldNotes?.friction, 'friction')}</div>
       </div>
     </section>
+
+    ${howTo}
 
     <section class="scorecard" aria-labelledby="sc-title">
       <h2 id="sc-title">Review Scorecard</h2>
@@ -347,17 +371,24 @@ function updateSavedCount() {
 async function copyBrief(id) {
   const s = byId(id);
   if (!s) return;
-  const text = techBrief(s);
+  await copyText(techBrief(s));
+  toast('Tech brief copied');
+}
+
+async function copyText(text) {
   try {
-    await navigator.clipboard.writeText(text);
+    // Some webviews never settle the clipboard promise, so fall back after a moment.
+    await Promise.race([
+      navigator.clipboard.writeText(text),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('clipboard timeout')), 1200)),
+    ]);
   } catch {
     const ta = Object.assign(document.createElement('textarea'), { value: text });
-    document.body.append(ta);
+    (document.querySelector('dialog[open]') || document.body).append(ta);
     ta.select();
     document.execCommand('copy');
     ta.remove();
   }
-  toast('Tech brief copied');
 }
 
 function renderSaved() {
@@ -599,6 +630,10 @@ function wireChrome() {
       const id = a.dataset.id;
       if (a.dataset.action === 'save') toggleSave(id);
       else if (a.dataset.action === 'brief') copyBrief(id);
+      else if (a.dataset.action === 'copy-code') {
+        const code = byId(id)?.howTo?.steps?.[Number(a.dataset.step)]?.code;
+        if (code) copyText(code).then(() => toast('Command copied'));
+      }
       else if (a.dataset.action === 'unsave') { store.removeSaved(id); renderSaved(); updateSavedCount(); renderAll(); }
       else if (a.dataset.action === 'remove-scan') { store.removeScan(id); closeReader(); renderAll(); toast('Scan removed'); }
       else if (a.dataset.action === 'clear-filters') { state.verdicts.clear(); state.setups.clear(); state.desk = 'all'; renderAll(); }

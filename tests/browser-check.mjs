@@ -18,6 +18,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME || un
 
 async function setup(ctxOpts, { gemini = false } = {}) {
   const ctx = await browser.newContext(ctxOpts);
+  // Pin the edition to the launch fixture so the checks don't depend on the hourly scan.
+  await ctx.route(/\/feed\.json(\?.*)?$/, (route) => route.fulfill({ status: 200, body: mock('feed.json'), contentType: 'application/json' }));
   await ctx.route('https://api.github.com/**', (route) => {
     const u = route.request().url();
     if (u.includes('/readme')) return route.fulfill({ status: 200, body: mock('readme.md'), contentType: 'text/plain' });
@@ -133,6 +135,9 @@ const shot = (page, name, full = false) => page.screenshot({ path: `${OUT}/${nam
   await page.waitForSelector('#reader[open]');
   ok('scan story opens', (await page.textContent('.provenance')).includes('Automatic draft'));
   await shot(page, 'desk-scan-story-dark');
+  ok('how to use steps', (await page.$$('#reader .ht-steps li')).length >= 1);
+  await page.evaluate(() => document.querySelector('#reader .howto').scrollIntoView());
+  await shot(page, 'desk-howto-dark');
   await page.keyboard.press('Escape');
   ok('your scans section', !(await page.isHidden('#your-scans')));
   await ctx.close();
@@ -155,6 +160,11 @@ const shot = (page, name, full = false) => page.screenshot({ path: `${OUT}/${nam
   ok('AI provenance', (await page.textContent('.provenance')).includes('gemini'));
   ok('invented issue not linked', (await page.$$('#reader .fn-col.friction a.cite')).length === 0);
   await shot(page, 'desk-scan-ai-story');
+  await page.evaluate(() => document.querySelector('#reader .howto').scrollIntoView());
+  await shot(page, 'desk-howto');
+  await page.click('#reader .code .copy');
+  await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('Command copied'), null, { timeout: 4000 }).catch(() => {});
+  ok('copy command toast', (await page.textContent('#toast')).includes('Command copied'));
   await ctx.close();
 }
 
@@ -183,6 +193,16 @@ for (const [w, h] of [[390, 844], [360, 740]]) {
   await page.waitForSelector('#scan[open]');
   await page.tap('#settings summary');
   await shot(page, `phone${w}-scan`);
+  await page.fill('#scan-url', 'FujiwaraChoki/MoneyPrinter');
+  await page.tap('#scan-go');
+  await page.waitForSelector('.scan-card', { timeout: 10000 });
+  await page.tap('.scan-card a.btn');
+  await page.waitForSelector('#reader[open] .howto');
+  await page.evaluate(() => document.querySelector('#reader .howto').scrollIntoView());
+  const rOverflow = await page.evaluate(() => { const r = document.querySelector('#reader'); return r.scrollWidth - r.clientWidth; });
+  ok(`${w} reader no sideways scroll with code`, rOverflow <= 0, `overflow ${rOverflow}`);
+  await page.waitForTimeout(500);
+  await shot(page, `phone${w}-howto`);
   await ctx.close();
 }
 
