@@ -11,4 +11,11 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
     }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Keep the home screen widget in step with what the reader just saw.
+        HeadlinesWidget.requestUpdate(this);
+    }
 }

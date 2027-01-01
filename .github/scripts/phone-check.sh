@@ -96,6 +96,32 @@ adb shell input keyevent 4; sleep 3
 focused | grep -q "$PKG"; ok "back returns to pullquote" $?
 adb shell input keyevent 4; sleep 2
 
+# Alerts & watchlist drawer (the app shows the notification settings)
+adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null
+tap "/^Alerts and watchlist/" && sleep 2
+waitfor "/Notify me when a big story lands/" 8; ok "alerts drawer shows notification settings" $?
+shot 10-alerts
+tap "/Notify me when a big story lands/" && sleep 2
+waitfor "/notification for big new stories/" 6; ok "alerts turn on" $?
+shot 11-alerts-on
+for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/Notify me when a big story lands/" > /dev/null || break; done
+
+# Background check is scheduled with Android
+adb shell dumpsys jobscheduler > "$OUT/jobs.txt" 2>/dev/null
+grep -q "$PKG" "$OUT/jobs.txt"; ok "background check scheduled" $?
+
+# Home screen widget: registered, fetches the edition, and its links open a story
+adb shell dumpsys appwidget > "$OUT/appwidget.txt" 2>/dev/null
+grep -q "HeadlinesWidget" "$OUT/appwidget.txt"; ok "home screen widget is installed" $?
+for i in $(seq 1 10); do adb logcat -d -s PullquoteWidget:* | grep -q "cached 3 stories" && break; sleep 2; done
+adb logcat -d -s PullquoteWidget:* | grep -q "cached 3 stories"; ok "widget fetched the top three stories" $? "$(adb logcat -d -s PullquoteWidget:* | tail -2)"
+TOP="$(curl -s https://raw.githubusercontent.com/m4roon3d/pullquote/main/feed.json | python3 -c 'import json,sys; s=sorted(json.load(sys.stdin)["stories"], key=lambda x: x.get("rank", 999))[0]; print(s["id"] + "\t" + s["headline"])')"
+TOP_ID="${TOP%%$'\t'*}"; TOP_HEAD="${TOP#*$'\t'}"
+adb shell am start -W -a android.intent.action.VIEW -d "pullquote://story/$TOP_ID" $PKG > /dev/null; sleep 4
+waitfor "/^Next story/" 10; ok "widget link opens the story" $? "$TOP_ID"
+shot 12-widget-link
+adb shell input keyevent 4; sleep 2
+
 # Small phone
 adb shell wm size 720x1280; adb shell wm density 320; sleep 3
 adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity > /dev/null; sleep 8

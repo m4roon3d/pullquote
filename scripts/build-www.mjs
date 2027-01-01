@@ -7,7 +7,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const out = path.join(root, 'www');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
-for (const f of ['index.html', 'feed.json', 'favicon.svg', 'manifest.webmanifest', 'assets']) {
+for (const f of ['index.html', 'feed.json', 'favicon.svg', 'manifest.webmanifest', 'assets', 'runners']) {
   fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
 }
 // Capacitor's plugin bridge (browser build of @capacitor/core), loaded before the app module.

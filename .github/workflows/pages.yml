@@ -30,7 +30,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir _site
-          cp -r index.html feed.json favicon.svg manifest.webmanifest .nojekyll assets _site/
+          cp -r index.html feed.json favicon.svg manifest.webmanifest .nojekyll assets editions _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

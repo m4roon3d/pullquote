@@ -47,6 +47,22 @@ export const store = {
     write('scans', read('scans', []).filter((s) => s.id !== id));
   },
 
+  // Watchlist: repos the reader follows, with the stars when they started following.
+  watchlist: () => read('watchlist', []),
+  isWatching: (repo) => read('watchlist', []).some((w) => w.repo.toLowerCase() === String(repo).toLowerCase()),
+  watch(repo, stars = null) {
+    const list = read('watchlist', []).filter((w) => w.repo.toLowerCase() !== repo.toLowerCase());
+    list.unshift({ repo, addedAt: new Date().toISOString(), starsAtAdd: stars });
+    write('watchlist', list.slice(0, 30));
+  },
+  unwatch(repo) {
+    write('watchlist', read('watchlist', []).filter((w) => w.repo.toLowerCase() !== repo.toLowerCase()));
+  },
+
+  // Alerts (Android app): big new stories in the chosen desks.
+  alerts: () => read('alerts', { enabled: false, desks: [] }),
+  setAlerts: (a) => write('alerts', a),
+
   settings: () => read('settings', { provider: 'gemini', model: '', baseUrl: '', apiKey: '', githubToken: '', remember: true }),
   setSettings: (s) => write('settings', s),
   clearKeys() {

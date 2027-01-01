@@ -53,13 +53,13 @@ jobs:
       - name: Commit the new edition
         id: commit
         run: |
-          if git diff --quiet -- feed.json data; then
+          if git diff --quiet -- feed.json data && [ -z "$(git status --porcelain editions)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "pullquote-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add feed.json data
+          git add feed.json data editions
           git commit -m "Edition update $(TZ=Asia/Kolkata date +'%Y-%m-%d %H:%M') IST"
           git pull --rebase -q origin main
           git push

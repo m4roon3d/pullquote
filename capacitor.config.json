@@ -12,6 +12,14 @@
       "insetsHandling": "native",
       "initialViewportFitValueHint": "cover",
       "style": "LIGHT"
+    },
+    "BackgroundRunner": {
+      "label": "io.github.m4roon3d.pullquote.check",
+      "src": "runners/pullquote.js",
+      "event": "check",
+      "repeat": true,
+      "interval": 30,
+      "autoStart": true
     }
   }
 }

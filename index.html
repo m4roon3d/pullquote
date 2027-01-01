@@ -27,7 +27,7 @@
 
   <header class="masthead" id="top">
     <div class="bar wrap">
-      <p class="edition mono"><span class="pulse" aria-hidden="true"></span><span id="edition-label">Daily Edition</span></p>
+      <button class="edition mono" id="btn-editions" aria-label="Past editions" title="Past editions"><span class="pulse" aria-hidden="true"></span><span id="edition-label">Daily Edition</span></button>
       <div class="tools">
         <button class="icon-btn" id="btn-search" aria-label="Search stories (/)" title="Search ( / )">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
@@ -38,6 +38,10 @@
         </button>
         <button class="icon-btn desk-only" id="btn-refresh" aria-label="Check for new stories (r)" title="Refresh ( r )">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-alerts" aria-label="Alerts and watchlist" title="Alerts and watchlist">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+          <span class="count" id="watch-count" hidden>0</span>
         </button>
         <button class="icon-btn" id="btn-theme" aria-label="Toggle dark mode (d)" title="Theme ( d )">
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -88,6 +92,13 @@
         <section id="hero" aria-label="Lead story"></section>
         <div class="section-rule"><h2>Featured Dispatches</h2><span class="mono muted" id="featured-meta"></span></div>
         <section id="featured" class="featured" aria-label="Featured dispatches"></section>
+        <section id="beyond" class="beyond" aria-labelledby="beyond-title" hidden>
+          <div class="section-rule"><h2 id="beyond-title">Beyond GitHub</h2><span class="mono muted" id="beyond-meta"></span></div>
+          <div class="beyond-cols">
+            <div class="beyond-col"><h3>Trending on Hugging Face</h3><ol id="beyond-hf"></ol></div>
+            <div class="beyond-col"><h3>Show HN</h3><ol id="beyond-hn"></ol></div>
+          </div>
+        </section>
         <section id="your-scans" class="your-scans" aria-label="Your scans" hidden>
           <div class="section-rule"><h2>From Your Scans</h2><span class="mono muted">kept in this browser</span></div>
           <div class="featured" id="scans-grid"></div>
@@ -110,6 +121,7 @@
   <footer class="foot wrap">
     <p><span class="logo-small">pullquote<span class="dot">.</span></span> Built from public GitHub data. Not affiliated with GitHub or any project covered.</p>
     <p class="mono muted" id="foot-meta"></p>
+    <p><button class="link-btn" id="foot-editions">Past editions</button></p>
   </footer>
 
   <!-- Story reader -->
@@ -138,6 +150,42 @@
   </dialog>
 
   <!-- Saved drawer -->
+  <dialog class="drawer" id="editions" aria-labelledby="editions-title">
+    <div class="drawer-head">
+      <h2 id="editions-title">Past editions</h2>
+      <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer-body" id="editions-body"></div>
+  </dialog>
+
+  <dialog class="drawer wide" id="alerts" aria-labelledby="alerts-title">
+    <div class="drawer-head">
+      <h2 id="alerts-title">Alerts &amp; watchlist</h2>
+      <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer-body">
+      <section class="alert-box">
+        <h3>Big new stories</h3>
+        <div id="alerts-native">
+          <label class="switch"><input type="checkbox" id="a-enabled"><span>Notify me when a big story lands</span></label>
+          <p class="hint">A story counts as big when it leads the edition or gains 150+ stars a day. The app checks about every 30 minutes in the background; Android decides the exact times.</p>
+          <p class="a-label">Sections</p>
+          <div class="chips" id="a-desks"></div>
+        </div>
+        <p class="hint" id="alerts-web" hidden>Notifications work in the Android app. On the web, pull down or press <kbd>r</kbd> to check for new stories.</p>
+      </section>
+      <section class="alert-box">
+        <h3>Watchlist</h3>
+        <p class="hint">Follow a repo to see its latest release and how many stars it gained since you followed it. In the app you also get a notification for new releases and sudden jumps in stars.</p>
+        <form class="input-row" id="watch-form">
+          <input id="watch-input" type="text" placeholder="owner/repo or a GitHub link" spellcheck="false" autocomplete="off" aria-label="Repository to follow">
+          <button class="btn primary" type="submit">Follow</button>
+        </form>
+        <div id="watch-list"></div>
+      </section>
+    </div>
+  </dialog>
+
   <dialog class="drawer" id="saved" aria-labelledby="saved-title">
     <div class="drawer-head">
       <h2 id="saved-title">Reading list</h2>
@@ -204,6 +252,11 @@
         <dt>Scorecard</dt><dd>Verdict, setup effort, star velocity, freshness and licence at a glance.</dd>
         <dt>Scan Repo</dt><dd>Paste any repository to get a story on the spot. Add your own Gemini or OpenAI key for an AI-written version.</dd>
         <dt>Reading list</dt><dd>Save stories for later. They stay in this browser.</dd>
+        <dt>Refresh</dt><dd>Pull down on the front page to check for new stories. The edition updates every hour.</dd>
+        <dt>Watchlist</dt><dd>Follow a repo from its story or the bell menu to track its releases and stars.</dd>
+        <dt>Past editions</dt><dd>Tap the date at the top to read an earlier day. Search covers past editions too.</dd>
+        <dt>Lookalikes</dt><dd>A red <em>Possible lookalike</em> label marks repos named after a known product but not from its makers. Treat them with care.</dd>
+        <dt>Beyond GitHub</dt><dd>Trending models and apps on Hugging Face and the best recent Show HN posts.</dd>
       </dl>
       <h3 class="kbd-only">Keyboard</h3>
       <ul class="keys kbd-only">

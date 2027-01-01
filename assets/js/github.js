@@ -80,3 +80,24 @@ export async function searchRepos(query, { perPage = 20, ...opts } = {}) {
   const res = await gh(`/search/repositories?q=${encodeURIComponent(query)}&sort=stars&order=desc&per_page=${perPage}`, opts);
   return res.items || [];
 }
+
+/** The account that owns a repository: age, public repo count. */
+export async function fetchOwner(login, opts = {}) {
+  return gh(`/users/${encodeURIComponent(login)}`, opts);
+}
+
+/** The owner's newest public repositories, to spot accounts that churn out copies. */
+export async function fetchOwnerRepos(login, opts = {}) {
+  return gh(`/users/${encodeURIComponent(login)}/repos?sort=created&direction=desc&per_page=30`, opts);
+}
+
+/** Latest published release, or null when the project has none. */
+export async function fetchLatestRelease(full, opts = {}) {
+  try {
+    const r = await gh(`/repos/${full}/releases/latest`, opts);
+    return { tag: r.tag_name, name: r.name || r.tag_name, url: r.html_url, publishedAt: r.published_at };
+  } catch (e) {
+    if (e.status === 404) return null;
+    throw e;
+  }
+}

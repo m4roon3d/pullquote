@@ -87,3 +87,21 @@ test('howToUse picks setup commands, requirements and deploy buttons from the RE
   assert.ok(!mp.steps.some((s) => s.code.includes('playsound')), 'FAQ fixes are left out');
   assert.equal(howToUse('# Nothing here\n\nJust words.', repo), null);
 });
+
+test('lookalikeCheck flags copies of known products but not the real makers', async () => {
+  const { lookalikeCheck } = await import('../assets/js/core.js');
+  const fs = await import('node:fs');
+  const brands = JSON.parse(fs.readFileSync(new URL('../scripts/brands.json', import.meta.url), 'utf8'));
+  const now = new Date('2027-01-01T00:00:00Z');
+  const young = { login: 'newacct', created_at: '2026-12-20T00:00:00Z' };
+  const old = { login: 'oldacct', created_at: '2019-01-01T00:00:00Z' };
+  const burst = Array.from({ length: 6 }, (_, i) => ({ created_at: `2026-12-2${i}T00:00:00Z` }));
+  const copy = { full_name: 'newacct/redgate-sql-toolbelt-free', name: 'redgate-sql-toolbelt-free', description: 'Redgate SQL Toolbelt full version', homepage: 'https://newacct.github.io/redgate-sql-toolbelt-free', stargazers_count: 900, forks_count: 2 };
+  const r = lookalikeCheck(copy, { owner: young, ownerRepos: burst, brands, now });
+  assert.equal(r.level, 'lookalike');
+  assert.ok(r.score >= 3 && r.reasons.length >= 2);
+  const real = { full_name: 'langfuse/langfuse-python', name: 'langfuse-python', description: 'Langfuse Python SDK', homepage: 'https://langfuse.com', stargazers_count: 800, forks_count: 200 };
+  assert.equal(lookalikeCheck(real, { owner: { login: 'langfuse', created_at: '2023-01-01T00:00:00Z' }, ownerRepos: [], brands, now }), null);
+  const plain = { full_name: 'oldacct/paperclip', name: 'paperclip', description: 'Orchestrate agents', homepage: '', stargazers_count: 5000, forks_count: 600 };
+  assert.equal(lookalikeCheck(plain, { owner: old, ownerRepos: [], brands, now }), null);
+});

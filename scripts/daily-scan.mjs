@@ -18,9 +18,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  DESK_IDS, heuristicStory, buildPrompt, mergeAiDraft, assembleStory, momentum, daysBetween, starVelocity, SITE,
+  DESK_IDS, heuristicStory, buildPrompt, mergeAiDraft, assembleStory, momentum, daysBetween, starVelocity, lookalikeCheck, SITE,
 } from '../assets/js/core.js';
-import { fetchBundle, searchRepos } from '../assets/js/github.js';
+import { fetchBundle, searchRepos, fetchOwner, fetchOwnerRepos } from '../assets/js/github.js';
+import { huggingFace, showHN } from './beyond.mjs';
 import { complete, PROVIDERS } from '../assets/js/llm.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,6 +32,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
 const config = readJSON('scripts/desks.json');
+const brands = readJSON('scripts/brands.json', {});
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 const MAX = Number(process.env.MAX_STORIES || config.maxStories || 10);
 const DRY = process.env.DRY_RUN === '1';
@@ -231,6 +233,27 @@ function recordHistory(repos) {
   }
 }
 
+/* ---------- past editions ---------- */
+// editions/<day>.json keeps the latest copy of each day's edition (India time);
+// editions/index.json lists them with each story's headline, for the archive and search.
+function writeEditions(feed) {
+  const dir = file('editions');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${feed.edition.date}.json`), JSON.stringify(feed) + '\n');
+  const days = fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().reverse();
+  for (const old of days.slice(120)) fs.rmSync(path.join(dir, old));
+  const index = days.slice(0, 120).map((f) => {
+    const e = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    return {
+      date: e.edition?.date || f.slice(0, 10),
+      issueNo: e.edition?.issueNo ?? null,
+      generatedAt: e.edition?.generatedAt || null,
+      stories: (e.stories || []).map((s) => ({ id: s.id, headline: s.headline, repo: s.repo, desk: s.desk })),
+    };
+  });
+  fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify({ editions: index }) + '\n');
+}
+
 async function main() {
   const freshMin = Number(process.env.SKIP_IF_FRESH_MIN || 0);
   const age = (Date.now() - Date.parse(prevFeed.edition?.generatedAt || 0)) / 60000;
@@ -243,7 +266,26 @@ async function main() {
   log(`candidates ${pool.size}, radar pool ${radarPool.size}`);
   const chosen = pick(pool);
   log('picked', chosen.map((c) => `${c.repo.full_name} (${c.desk}, ${Math.round(c.v.perDay)}/day${c.v.measured ? '' : ' est.'})`).join(', '));
-  if (DRY) return;
+  // Owner lookups for the lookalike guard, cached per account.
+  const owners = new Map();
+  const ownerInfo = async (login) => {
+    if (!owners.has(login)) {
+      owners.set(login, (async () => {
+        try { return { owner: await fetchOwner(login, { token }), ownerRepos: await fetchOwnerRepos(login, { token }) }; }
+        catch (e) { log('owner lookup failed', login, e.message); return {}; }
+      })());
+    }
+    return owners.get(login);
+  };
+  if (DRY) {
+    for (const c of chosen) {
+      const r = lookalikeCheck(c.repo, { ...(await ownerInfo(c.repo.full_name.split('/')[0])), brands });
+      if (r) log('lookalike', c.repo.full_name, r.reasons.join('; '));
+    }
+    const [hf, hn] = await Promise.all([huggingFace(log), showHN(log)]);
+    log(`beyond: ${hf.length} Hugging Face (${hf.slice(0, 3).map((x) => x.id).join(', ')}), ${hn.length} Show HN (${hn.slice(0, 3).map((x) => x.title).join(' | ')})`);
+    return;
+  }
 
   const stories = [];
   for (const entry of chosen) {
@@ -260,6 +302,23 @@ async function main() {
   stories.sort((a, b) => momentum(b) - momentum(a)).forEach((s, i) => { s.rank = i + 1; });
 
   const radar = radarItems(radarPool, new Set(stories.map((s) => s.repo)));
+
+  // Lookalike guard: flag copycats of known products so readers see a warning.
+  const repoOf = new Map([...pool.values(), ...radarPool.values()].map((e) => [e.repo.full_name, e.repo]));
+  for (const item of [...stories, ...radar]) {
+    const repo = repoOf.get(item.repo) || { full_name: item.repo, homepage: item.homepage, stargazers_count: item.stats?.stars ?? item.stars, forks_count: item.stats?.forks };
+    const risk = lookalikeCheck(repo, { ...(await ownerInfo(item.repo.split('/')[0])), brands });
+    if (risk) { item.risk = risk; log('lookalike', item.repo, risk.reasons.join('; ')); } else delete item.risk;
+  }
+
+  // Beyond GitHub: keep the last good lists if a source is down.
+  const [hf, hn] = await Promise.all([huggingFace(log), showHN(log)]);
+  const beyond = {
+    huggingface: hf.length ? hf : prevFeed.beyond?.huggingface || [],
+    showhn: hn.length ? hn : prevFeed.beyond?.showhn || [],
+    fetchedAt: today.toISOString(),
+  };
+  log(`beyond: ${beyond.huggingface.length} Hugging Face, ${beyond.showhn.length} Show HN`);
   const aiCount = stories.filter((s) => s.method === 'ai').length;
   const feed = {
     edition: {
@@ -272,11 +331,13 @@ async function main() {
     },
     stories,
     radar,
+    beyond,
   };
 
   recordHistory([...pool.values()].map((e) => e.repo).concat([...radarPool.values()].map((e) => e.repo)));
   for (const s of stories) covered[s.repo] = TODAY;
   writeJSON('feed.json', feed);
+  writeEditions(feed);
   writeJSON('data/history.json', history);
   writeJSON('data/covered.json', covered);
   log(`wrote ${stories.length} stories (${aiCount} AI), ${radar.length} radar`);
