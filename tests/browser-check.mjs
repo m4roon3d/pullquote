@@ -18,6 +18,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME || un
 
 async function setup(ctxOpts, { gemini = false } = {}) {
   const ctx = await browser.newContext(ctxOpts);
+  // Pin the edition to the launch fixture so the checks don't depend on the hourly scan.
+  await ctx.route(/\/feed\.json(\?.*)?$/, (route) => route.fulfill({ status: 200, body: mock('feed.json'), contentType: 'application/json' }));
   await ctx.route('https://api.github.com/**', (route) => {
     const u = route.request().url();
     if (u.includes('/readme')) return route.fulfill({ status: 200, body: mock('readme.md'), contentType: 'text/plain' });
