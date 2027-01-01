@@ -37,13 +37,18 @@ def main():
         box = next((n for n in nodes(root) if 'CheckBox' in (n.get('class') or '') and n.get('bounds') != '[0,0][0,0]'), None)
         if box is None:
             sys.exit(1)
-        x, y = centre(box)
+        (x0, y0), (x1, y1) = [tuple(map(int, t)) for t in re.findall(r'\[(\d+),(\d+)\]', box.get('bounds'))]
         raw = subprocess.run(['adb', 'exec-out', 'screencap'], capture_output=True).stdout
         w, h = int.from_bytes(raw[0:4], 'little'), int.from_bytes(raw[4:8], 'little')
         off = len(raw) - w * h * 4
-        px = [tuple(raw[off + (y * w + x - d) * 4: off + (y * w + x - d) * 4 + 3]) for d in (8, 10, 12)]
-        print('checkbox pixels', px)
-        sys.exit(0 if sum(1 for r, g, b in px if r > 90 and g < 110 and b < 110) >= 2 else 1)
+        total = red = 0
+        for yy in range(max(0, y0), min(h, y1), 2):
+            for xx in range(max(0, x0), min(w, x1), 2):
+                r, g, b = raw[off + (yy * w + xx) * 4: off + (yy * w + xx) * 4 + 3]
+                total += 1
+                red += r > 90 and g < 110 and b < 110
+        print(f'checkbox {box.get("bounds")} screen {w}x{h}: {red}/{total} accent pixels')
+        sys.exit(0 if total and red / total > 0.2 else 1)
     q = sys.argv[2]
     screen_h = max(int(re.findall(r'\[(\d+),(\d+)\]', n.get('bounds'))[1][1]) for n in nodes(root) if n.get('bounds'))
     for n in nodes(root):
