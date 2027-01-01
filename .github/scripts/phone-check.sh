@@ -106,6 +106,7 @@ waitfor "/Notify me when a big story lands/" 8; ok "alerts drawer shows notifica
 shot 10-alerts
 tap "/Notify me when a big story lands/" && sleep 3
 for i in 1 2 3 4 5; do ui checked && break; sleep 1; done
+ui xml > "$OUT/alerts-ui.xml" 2>/dev/null
 ui checked; ok "alerts turn on" $?
 shot 11-alerts-on
 for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/Notify me when a big story lands/" > /dev/null || break; done

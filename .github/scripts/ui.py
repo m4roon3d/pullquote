@@ -22,6 +22,9 @@ def centre(n):
 def main():
     cmd = sys.argv[1]
     root = dump()
+    if cmd == 'xml':
+        print(ET.tostring(root, encoding='unicode'))
+        return
     if cmd == 'text':
         for n in nodes(root):
             for k in ('text', 'content-desc'):
@@ -30,7 +33,8 @@ def main():
         return
     if cmd == 'checked':
         # exit 0 when a checkbox on screen is ticked
-        sys.exit(0 if any(n.get('checkable') == 'true' and n.get('checked') == 'true' and 'CheckBox' in (n.get('class') or '') for n in nodes(root)) else 1)
+        # Web checkboxes show up as checkable nodes; pressed chips are toggle buttons, so skip those.
+        sys.exit(0 if any(n.get('checked') == 'true' and 'Toggle' not in (n.get('class') or '') and 'Button' not in (n.get('class') or '') for n in nodes(root)) else 1)
     q = sys.argv[2]
     screen_h = max(int(re.findall(r'\[(\d+),(\d+)\]', n.get('bounds'))[1][1]) for n in nodes(root) if n.get('bounds'))
     for n in nodes(root):
