@@ -135,11 +135,12 @@ if (isNative) {
 
 /* ---------- background alerts (Android app) ---------- */
 const RUNNER = 'io.github.m4roon3d.pullquote.check';
-export const canAlert = () => !!plugin('BackgroundRunner');
+// The plugin registers natively as CapacitorBackgroundRunner.
+export const canAlert = () => isNative && !!cap?.isPluginAvailable?.('CapacitorBackgroundRunner');
 
 /** Asks Android for permission to show notifications. Resolves true when granted. */
 export async function allowNotifications() {
-  const br = plugin('BackgroundRunner');
+  const br = plugin('CapacitorBackgroundRunner');
   if (!br) return false;
   try {
     const now = await br.checkPermissions();
@@ -153,14 +154,14 @@ export async function allowNotifications() {
 
 /** Hands the alert settings and watchlist to the background check. */
 export async function syncBackground(prefs) {
-  const br = plugin('BackgroundRunner');
+  const br = plugin('CapacitorBackgroundRunner');
   if (!br) return;
   try { await br.dispatchEvent({ label: RUNNER, event: 'setPrefs', details: { prefs } }); } catch { /* next sync retries */ }
 }
 
 /** Runs the background check now (used after changing settings). */
 export async function checkInBackgroundNow() {
-  const br = plugin('BackgroundRunner');
+  const br = plugin('CapacitorBackgroundRunner');
   if (!br) return;
   try { await br.dispatchEvent({ label: RUNNER, event: 'checkNow', details: {} }); } catch {}
 }
