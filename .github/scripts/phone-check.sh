@@ -12,8 +12,9 @@ ui() { python3 .github/scripts/ui.py "$@"; }
 # Close a system dialog (the emulator's launcher sometimes shows "isn't responding") before acting.
 calm() {
   if adb shell dumpsys window | grep -q 'mCurrentFocus.*Application Not Responding'; then
-    local xy; xy=$(ui find "/^Wait$/") && adb shell input tap $xy || adb shell input keyevent 4
-    sleep 2
+    # "Wait" leaves the launcher hung and the dialog comes back; closing it restarts the launcher.
+    local xy; xy=$(ui find "/^Close app$/") && adb shell input tap $xy || adb shell am force-stop com.google.android.apps.nexuslauncher
+    sleep 3
   fi
   adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
 }
