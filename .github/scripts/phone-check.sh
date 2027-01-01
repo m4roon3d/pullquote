@@ -23,10 +23,10 @@ adb install -r pullquote.apk > /dev/null; ok "install" $?
 adb logcat -c
 adb shell am start -W -n $PKG/.MainActivity > /dev/null
 waitfor "/$(printf %s "$HEADLINE" | sed 's/[][\.*^$()+?{}|/]/./g')/" 45; ok "live edition loads (lead story shown)" $?
-for i in $(seq 1 30); do ui find "/offline/" > /dev/null || break; sleep 2; done
+for i in $(seq 1 30); do ui find "/You.re offline/" > /dev/null || break; sleep 2; done
 sleep 2; shot 01-front
 ui text > "$OUT/front-texts.txt"
-! grep -qi "offline" "$OUT/front-texts.txt"; ok "live edition, no offline notice" $?
+! grep -qi "You.re offline" "$OUT/front-texts.txt"; ok "live edition, no offline notice" $?
 
 # Reader
 tap "/$(printf %s "$HEADLINE" | sed 's/[][\.*^$()+?{}|/]/./g')/" && sleep 3
@@ -73,7 +73,7 @@ adb shell wm size reset; adb shell wm density reset; sleep 2
 # Offline: the last edition stays readable
 adb shell cmd connectivity airplane-mode enable; sleep 3
 adb shell am force-stop $PKG; adb shell am start -W -n $PKG/.MainActivity > /dev/null
-waitfor "/offline/" 40; ok "offline notice shows" $?
+waitfor "/You.re offline/" 40; ok "offline notice shows" $?
 ui find "/$(printf %s "$HEADLINE" | sed 's/[][\.*^$()+?{}|/]/./g')/" > /dev/null; ok "edition still readable offline" $?
 shot 09-offline
 adb shell cmd connectivity airplane-mode disable

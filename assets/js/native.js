@@ -118,7 +118,7 @@ if (isNative) {
     let hiddenAt = 0;
     app.addListener('appStateChange', ({ isActive }) => {
       if (!isActive) { hiddenAt = Date.now(); return; }
-      if (hiddenAt && Date.now() - hiddenAt > 30 * 60 * 1000) resumeHandler?.();
+      if (hiddenAt && Date.now() - hiddenAt > 15 * 60 * 1000) resumeHandler?.();
     });
   }
 }

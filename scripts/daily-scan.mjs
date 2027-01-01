@@ -1,6 +1,9 @@
 #!/usr/bin/env node
-// Daily scanner: finds trending repos on each desk, reads their README and issues,
-// writes the day's stories and commits feed.json (see .github/workflows/daily-scan.yml).
+// Scanner: finds trending repos on each desk, reads their README and issues,
+// writes the stories and commits feed.json (see .github/workflows/daily-scan.yml).
+// It runs every hour. Each run refreshes the day's rolling edition: stories already filed
+// today can stay, new breakouts come in, and AI-written stories are reused so a model is
+// asked about each repo once a day.
 //
 // Env:
 //   GITHUB_TOKEN      required in Actions (provided automatically)
@@ -8,14 +11,14 @@
 //   OPENAI_API_KEY    optional, AI-written stories with OpenAI or a compatible API
 //   OPENAI_BASE_URL   optional, for OpenAI-compatible providers
 //   AI_MODEL          optional, model name override
-//   MAX_STORIES       default 10
+//   MAX_STORIES       default from scripts/desks.json
 //   DRY_RUN=1         print the plan, write nothing
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  DESK_IDS, heuristicStory, buildPrompt, mergeAiDraft, assembleStory, momentum, daysBetween, SITE,
+  DESK_IDS, heuristicStory, buildPrompt, mergeAiDraft, assembleStory, momentum, daysBetween, starVelocity, SITE,
 } from '../assets/js/core.js';
 import { fetchBundle, searchRepos } from '../assets/js/github.js';
 import { complete, PROVIDERS } from '../assets/js/llm.js';
@@ -39,6 +42,9 @@ const ai = process.env.GEMINI_API_KEY
 
 const today = new Date();
 const isoDay = (d) => d.toISOString().slice(0, 10);
+// The edition's day follows India time, the reader's clock (midnight IST starts a new edition).
+const editionDay = (d) => new Date(d.getTime() + 330 * 60000).toISOString().slice(0, 10);
+const TODAY = editionDay(today);
 const daysAgo = (n) => isoDay(new Date(today.getTime() - n * 86400000));
 
 const history = readJSON('data/history.json', {});
@@ -116,7 +122,8 @@ function pick(pool) {
     .map((e) => {
       const v = velocity(e.repo);
       const last = covered[e.repo.full_name];
-      const recentlyCovered = last && daysBetween(last) < (config.coverCooldownDays || 7);
+      // Today's stories may stay on the rolling front page; earlier days' stories rest for a week.
+      const recentlyCovered = last && last !== TODAY && daysBetween(last) < (config.coverCooldownDays || 7);
       return { ...e, v, score: recentlyCovered ? -1 : v.perDay };
     })
     .filter((e) => e.score > 0)
@@ -142,8 +149,32 @@ function pick(pool) {
   return chosen.slice(0, MAX);
 }
 
+// An AI-written story filed earlier today is kept, with its numbers refreshed,
+// so the model is asked about a repo at most once a day.
+const filedToday = new Map((prevFeed.edition?.date === TODAY ? prevFeed.stories || [] : [])
+  .filter((s) => s.method === 'ai' && s.scannedAt && editionDay(new Date(s.scannedAt)) === TODAY)
+  .map((s) => [s.repo, s]));
+
+function refreshed(story, repo) {
+  const ageDays = daysBetween(repo.created_at) || 1;
+  return {
+    ...story,
+    scorecard: { ...story.scorecard, velocity: starVelocity(repo.stargazers_count, ageDays, lastSnapshot(repo.full_name)), lastCommit: repo.pushed_at },
+    stats: {
+      ...story.stats,
+      stars: repo.stargazers_count, forks: repo.forks_count, openIssues: repo.open_issues_count,
+      pushedAt: repo.pushed_at, ageDays, pushedDays: daysBetween(repo.pushed_at),
+    },
+  };
+}
+
 async function write(entry) {
   const name = entry.repo.full_name;
+  const earlier = filedToday.get(name);
+  if (earlier) {
+    log('keeping', name);
+    return { ...refreshed(earlier, entry.repo), desk: entry.desk };
+  }
   log('reading', name);
   const bundle = await fetchBundle(name, { token });
   await sleep(token ? 2500 : 7000);
@@ -188,6 +219,9 @@ function recordHistory(repos) {
   const at = today.toISOString();
   for (const r of repos) {
     const h = history[r.full_name] || [];
+    // One snapshot every ~6 hours is enough for day-over-day velocity and keeps the file small.
+    const last = h[h.length - 1];
+    if (last && today.getTime() - Date.parse(last.at) < 5.5 * 3600000) continue;
     h.push({ at, stars: r.stargazers_count });
     history[r.full_name] = h.slice(-30);
   }
@@ -214,7 +248,7 @@ async function main() {
     }
   }
   if (stories.length < Math.min(4, MAX)) {
-    console.error(`Only ${stories.length} stories written. Keeping yesterday's edition.`);
+    console.error(`Only ${stories.length} stories written. Keeping the current edition.`);
     process.exit(1);
   }
   stories.sort((a, b) => momentum(b) - momentum(a)).forEach((s, i) => { s.rank = i + 1; });
@@ -223,10 +257,11 @@ async function main() {
   const aiCount = stories.filter((s) => s.method === 'ai').length;
   const feed = {
     edition: {
-      date: isoDay(today),
+      date: TODAY,
       generatedAt: today.toISOString(),
       kind: 'scan',
-      issueNo: (prevFeed.edition?.issueNo || 0) + 1,
+      // One issue number per day; hourly runs update the same issue.
+      issueNo: (prevFeed.edition?.issueNo || 0) + (prevFeed.edition?.date === TODAY ? 0 : 1),
       method: `Filed automatically by the ${SITE.name} scanner from GitHub search, READMEs and the most-reacted and most-discussed issues. ${aiCount ? `${aiCount} of ${stories.length} stories were written by ${ai.model} and checked against those sources; ` : ''}${aiCount < stories.length ? 'automatic drafts are assembled without AI. ' : ''}Star velocity is measured day over day where we have yesterday’s count.`,
     },
     stories,
@@ -234,7 +269,7 @@ async function main() {
   };
 
   recordHistory([...pool.values()].map((e) => e.repo).concat([...radarPool.values()].map((e) => e.repo)));
-  for (const s of stories) covered[s.repo] = feed.edition.date;
+  for (const s of stories) covered[s.repo] = TODAY;
   writeJSON('feed.json', feed);
   writeJSON('data/history.json', history);
   writeJSON('data/covered.json', covered);

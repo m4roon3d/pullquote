@@ -93,7 +93,15 @@ function renderEdition() {
   const long = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   const short = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
   const label = $('#edition-label');
-  const fit = () => { label.textContent = matchMedia('(max-width: 560px)').matches ? short : `Daily Edition · ${long}`; };
+  // Hourly scans refresh the day's edition, so show when it was last updated.
+  const gen0 = e.generatedAt && e.kind === 'scan' ? new Date(e.generatedAt) : null;
+  const at = gen0 ? gen0.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
+  const shortDay = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const fit = () => {
+    label.textContent = matchMedia('(max-width: 560px)').matches
+      ? (at ? `${shortDay} · ${at}` : short)
+      : `Daily Edition · ${long}${at ? ` · Updated ${at}` : ''}`;
+  };
   fit();
   if (renderEdition.fit) matchMedia('(max-width: 560px)').removeEventListener('change', renderEdition.fit);
   renderEdition.fit = fit;
