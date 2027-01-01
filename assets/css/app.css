@@ -534,3 +534,63 @@ body::before {
 @media print {
   .masthead .bar, .desks, .col-side, .foot, .reader-bar { display: none; }
 }
+
+/* ---------- lookalike guard ---------- */
+.badge.v-risk { color: var(--bad); background: var(--bad-soft); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+.radar .badge.v-risk { margin-left: 6px; font-size: 10.5px; padding: 1px 7px; }
+.risk-box { border: 1px solid var(--bad); background: var(--bad-soft); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 24px; color: var(--ink); }
+.risk-box h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 600 15px var(--sans); color: var(--bad); }
+.risk-box h3 svg { width: 18px; height: 18px; }
+.risk-box p { margin: 0 0 6px; font-size: 14px; line-height: 1.5; }
+.risk-box ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-2); }
+.ht-caution.strong { color: var(--bad); }
+
+/* ---------- beyond github ---------- */
+.beyond { margin-top: 8px; }
+.beyond-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+.beyond-col h3 { margin: 12px 0 2px; font: 600 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.beyond ol { list-style: none; margin: 0; padding: 0; }
+.beyond li { padding: 10px 0; border-bottom: 1px solid var(--rule); display: grid; gap: 3px; }
+.beyond li > a { color: var(--ink); text-decoration: none; font: 600 15px/1.35 var(--serif); overflow-wrap: anywhere; }
+.beyond li > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.beyond .bmeta { display: flex; flex-wrap: wrap; gap: 4px 10px; font: 400 11.5px var(--mono); color: var(--muted); }
+.beyond .bmeta a { color: var(--muted); }
+.beyond li.none { color: var(--muted); font-size: 14px; }
+@media (max-width: 760px) { .beyond-cols { grid-template-columns: 1fr; } }
+
+/* ---------- past editions ---------- */
+button.edition { background: none; border: 0; padding: 6px 0; cursor: pointer; font-family: var(--mono); }
+button.edition:hover #edition-label { text-decoration: underline; text-underline-offset: 3px; }
+.notice .link-btn { color: var(--accent); font-weight: 600; margin-left: 6px; }
+.edition-list { list-style: none; margin: 0; padding: 0; }
+.edition-item { display: grid; gap: 3px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 14px 4px; cursor: pointer; color: var(--ink); }
+.edition-item:hover { background: var(--sunk); }
+.edition-item[aria-current='true'] .ed-day { color: var(--accent); }
+.ed-day { font: 600 17px var(--serif); }
+.ed-meta { font-size: 11.5px; color: var(--muted); }
+.ed-heads { font-size: 13.5px; color: var(--ink-2); line-height: 1.4; }
+.results li.group { padding: 12px 12px 4px; font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- alerts + watchlist ---------- */
+.alert-box { padding: 4px 0 20px; border-bottom: 1px solid var(--rule); margin-bottom: 16px; }
+.alert-box:last-child { border-bottom: 0; }
+.alert-box h3 { margin: 0 0 8px; font: 600 17px var(--serif); }
+.a-label { margin: 14px 0 8px; font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.switch { display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer; }
+.switch input { width: 20px; height: 20px; accent-color: var(--accent); }
+#watch-form { margin: 12px 0 4px; display: flex; gap: 8px; }
+#watch-form input { flex: 1; min-width: 0; }
+.watch-items { list-style: none; margin: 8px 0 0; padding: 0; }
+.watch-items li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.w-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.w-repo { font: 600 15px var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.w-top .icon-btn { width: 32px; height: 32px; }
+.w-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
+.w-meta .up { color: var(--ok); }
+.w-meta svg { width: 13px; height: 13px; vertical-align: -2px; margin-right: 3px; }
+.w-meta a { color: var(--ink-2); }
+.empty.small { padding: 16px 0; text-align: left; font-size: 14px; }
+#btn-alerts { position: relative; }
+
+/* Long tokens (links, package names) in headlines wrap instead of running off the screen. */
+.hero h2, .card h3, #r-headline, .rh { overflow-wrap: break-word; }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="w_bg">#FBFAF7</color>
+    <color name="w_ink">#161513</color>
+    <color name="w_muted">#6E6A62</color>
+    <color name="w_accent">#C2361B</color>
+    <string name="widget_description">Today’s top three stories</string>
+</resources>

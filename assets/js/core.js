@@ -211,7 +211,12 @@ export function starVelocity(stars, ageDays, prev) {
 export function heuristicStory(bundle) {
   const { repo, readme, issues } = bundle;
   const name = prettyName(repo.name);
-  const desc = (repo.description || '').replace(/\s+/g, ' ').trim();
+  // Descriptions sometimes carry a link ("Discord: https://…"); drop the sentences that do.
+  const rawDesc = (repo.description || '').replace(/\s+/g, ' ').trim();
+  const URL_RE = /(?:https?:\/\/|www\.)\S+/i;
+  const kept = rawDesc.split(/(?<=[.!?])\s+/).filter((x) => !URL_RE.test(x)).join(' ');
+  const desc = (kept || rawDesc.replace(new RegExp(URL_RE.source, 'gi'), ''))
+    .replace(/\s*\([^)]*$/, '').replace(/[\s,;:|–-]+$/, '').trim();
   const desk = guessDesk(`${desc} ${cleanReadme(readme, 3000)}`, repo.topics || []);
   const ageDays = daysBetween(repo.created_at) || 1;
   const pushedDays = daysBetween(repo.pushed_at);
@@ -224,7 +229,7 @@ export function heuristicStory(bundle) {
 
   return {
     desk,
-    headline: desc ? `${name}: ${stripEmoji(desc).replace(/\.$/, '')}` : `${name} is climbing GitHub. Here is what it does`,
+    headline: desc ? `${name}: ${stripEmoji(desc).replace(new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[:–-]\\s*`, 'i'), '').replace(/\.$/, '')}` : `${name} is climbing GitHub. Here is what it does`,
     subhead: `${formatCount(repo.stargazers_count)} stars, ${repo.language || 'mixed-language'} code, last commit ${freshnessLabel(pushedDays).toLowerCase()}.`,
     hook: `${name} ${ageDays < 60 ? 'is new' : 'has been around ' + freshnessLabel(ageDays).replace(' ago', '')} and ${repo.stargazers_count > 10000 ? 'already counts' : 'counts'} ${formatCount(repo.stargazers_count)} stars. This draft was assembled from its README and issue tracker without an AI model.`,
     dispatch: [
@@ -569,4 +574,42 @@ export function howToUse(readme, repo = {}) {
   const docs = /^https:\/\//i.test(repo.homepage || '') ? repo.homepage : (repo.html_url ? `${repo.html_url}#readme` : null);
   if (!steps.length && !deploy.length && !needs.length && !guides.length) return null;
   return { steps, needs, deploy, guides, runsWith, docs };
+}
+
+/* ---------- lookalike guard ---------- */
+
+/**
+ * Scores signs that a repository is a copycat of a known product, a common way to spread malware.
+ * Signals: named after a paid product (3) or a well-known project (2) from another account,
+ * an account under 60 days old (2), five or more new repos in two weeks (1), a github.io
+ * homepage for the repo itself (1), and many stars with almost no forks (1).
+ * Returns { level: 'lookalike', score, reasons } at a score of 3 or more, otherwise null.
+ */
+export function lookalikeCheck(repo, { owner = null, ownerRepos = [], brands = {}, now = Date.now() } = {}) {
+  if (!repo?.full_name) return null;
+  const [login, name] = repo.full_name.toLowerCase().split('/');
+  const norm = (s) => String(s || '').toLowerCase().replace(/[_\s.]+/g, '-');
+  const slugName = norm(name);
+  const hasWord = (brand) => new RegExp(`(^|-)${brand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(-|$)`).test(slugName);
+  const reasons = [];
+  let score = 0;
+  const matchIn = (list) => Object.entries(list || {}).find(([b, owners]) => hasWord(b) && !owners.map(norm).includes(login));
+  const paid = matchIn(brands.commercial);
+  const proj = !paid && matchIn(brands.projects);
+  const label = (b) => b.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  if (paid) { score += 3; reasons.push(`Named after ${label(paid[0])}, a paid product, but not from its maker’s account`); }
+  if (proj) { score += 2; reasons.push(`Named after ${label(proj[0])} but not from that project’s account`); }
+  // Only a borrowed name makes a lookalike; a young account with its own docs page is just new.
+  if (!paid && !proj) return null;
+  const ageDays = owner?.created_at ? (now - Date.parse(owner.created_at)) / 86400000 : null;
+  if (ageDays != null && ageDays < 60) { score += 2; reasons.push(`The account is ${Math.max(1, Math.round(ageDays))} days old`); }
+  const recent = (ownerRepos || []).filter((r) => r.created_at && now - Date.parse(r.created_at) < 14 * 86400000).length;
+  if (recent >= 5) { score += 1; reasons.push(`The account made ${recent} new repos in the last two weeks`); }
+  if (new RegExp(`^https?://${login}\\.github\\.io/${name}/?$`, 'i').test(repo.homepage || '')) {
+    score += 1; reasons.push('Its homepage is a page the account made for this repo');
+  }
+  if ((repo.stargazers_count || 0) >= 300 && (repo.forks_count || 0) * 150 < repo.stargazers_count) {
+    score += 1; reasons.push(`${formatCount(repo.stargazers_count)} stars but only ${repo.forks_count || 0} forks`);
+  }
+  return score >= 3 ? { level: 'lookalike', score, reasons } : null;
 }

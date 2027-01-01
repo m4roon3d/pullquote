@@ -14,6 +14,10 @@ It is a static site. No server, no build step, free on GitHub Pages. The same co
 - **Story reader:** shareable links (`#/story/<id>`), Save for Later (kept in `localStorage`), Copy Tech Brief.
 - **Scan any repo:** paste a GitHub URL and get a story on the spot. Without a key you get an automatic draft built from the README and issues. Add your own **Gemini** or **OpenAI-compatible** key for an AI-written story. Keys stay in your browser's `localStorage` and are sent only to the provider you pick.
 - **Hourly scanner:** a GitHub Actions workflow searches GitHub every hour, reads READMEs and issues, updates the day's edition and commits `feed.json`.
+- **Past editions:** each day's edition is kept in `editions/` for 120 days. Tap the date at the top to read an earlier day; search covers past editions too.
+- **Watchlist:** Follow a repo from its story (or add one by link) to see its stars since you followed and its latest release.
+- **Lookalike guard:** the scanner flags repos named after a known product or project but not from its makers (young account, burst of new repos, a `*.github.io` landing page). They get a red *Possible lookalike* label and a caution in the story. Known names live in `scripts/brands.json`.
+- **Beyond GitHub:** trending models and apps on Hugging Face and the best Show HN posts of the last three days, on the front page.
 - **Light and dark themes** that follow your device until you pick one, keyboard shortcuts, responsive from phone to desktop.
 
 ### Keyboard
@@ -48,6 +52,8 @@ The app is this same site wrapped with [Capacitor](https://capacitorjs.com), so 
 
 - **Install:** open the repository's **Releases** page on your phone, download `pullquote.apk` and open it. Each new build installs over the last one, as long as it is signed with the same key.
 - **Daily edition:** the app reads the live `feed.json` (GitHub Pages and GitHub, whichever is newer), so each hourly update shows up without a new APK. Pull down on the front page to check now; it also checks every 5 minutes while open and when you come back. An update that lands while you're reading waits behind a **New stories** button. It keeps the last edition for reading offline and tries again when you're back online.
+- **Alerts:** the bell opens Alerts & watchlist. Turn on notifications for big new stories (they lead the edition or gain 150+ stars a day) in the sections you pick. Watched repos notify on a new release or a sudden jump in stars. A background check runs about every 30 minutes; Android decides the exact times.
+- **Home screen widget:** long-press the home screen, pick Widgets, then *pullquote headlines*. It shows the top three stories; tap one to open it, or tap the time to refresh.
 - **In the app:** the back button closes the open panel, then the story, then leaves the app. GitHub and project links open in the phone's browser. Scan keys stay on the phone.
 
 `.github/workflows/android.yml` builds the APK on every pull request and push to `main`, installs it on an emulated phone to check the main screens (screenshots go to the `phone-shots` branch), and on `main` publishes it as the latest release. Hourly edition commits don't trigger it.
@@ -116,7 +122,11 @@ assets/js/core.js          shared story engine (browser + Node)
 assets/js/github.js        GitHub REST helpers
 assets/js/llm.js           Gemini / OpenAI-compatible calls
 assets/js/store.js         localStorage
-assets/js/native.js        app-only glue (live feed, back button, links)
+assets/js/native.js        app-only glue (live feed, back button, links, alerts)
+runners/pullquote.js       background check for alerts (Capacitor Background Runner)
+editions/                  past editions and editions/index.json for search
+scripts/beyond.mjs         Hugging Face trending and Show HN
+scripts/brands.json        names used by the lookalike guard
 android/                   Capacitor Android project
 capacitor.config.json      app id and settings
 feed.json                  today's edition

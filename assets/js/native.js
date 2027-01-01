@@ -118,10 +118,61 @@ if (isNative) {
   const app = plugin('App');
   if (app) {
     app.addListener('backButton', onBack);
+    // pullquote://story/<id> links from the home screen widget open that story.
+    const openLink = (url) => {
+      const m = String(url || '').match(/^pullquote:\/\/story\/([\w-]+)/);
+      if (m) location.hash = `#/story/${m[1]}`;
+    };
+    app.addListener('appUrlOpen', ({ url }) => openLink(url));
+    app.getLaunchUrl?.().then((r) => openLink(r?.url)).catch(() => {});
     let hiddenAt = 0;
     app.addListener('appStateChange', ({ isActive }) => {
       if (!isActive) { hiddenAt = Date.now(); return; }
       if (hiddenAt && Date.now() - hiddenAt > 2 * 60 * 1000) resumeHandler?.();
     });
   }
+}
+
+/* ---------- background alerts (Android app) ---------- */
+const RUNNER = 'io.github.m4roon3d.pullquote.check';
+// The plugin registers natively as CapacitorBackgroundRunner.
+export const canAlert = () => isNative && !!cap?.isPluginAvailable?.('CapacitorBackgroundRunner');
+
+/** Asks Android for permission to show notifications. Resolves true when granted. */
+export async function allowNotifications() {
+  const br = plugin('CapacitorBackgroundRunner');
+  if (!br) return false;
+  try {
+    const now = await br.checkPermissions();
+    if (now?.notifications === 'granted') return true;
+    const res = await br.requestPermissions({ apis: ['notifications'] });
+    return res?.notifications === 'granted';
+  } catch {
+    return false;
+  }
+}
+
+/** Hands the alert settings and watchlist to the background check. */
+export async function syncBackground(prefs) {
+  const br = plugin('CapacitorBackgroundRunner');
+  if (!br) return;
+  try { await br.dispatchEvent({ label: RUNNER, event: 'setPrefs', details: { prefs } }); } catch { /* next sync retries */ }
+}
+
+/** Runs the background check now (used after changing settings). */
+export async function checkInBackgroundNow() {
+  const br = plugin('CapacitorBackgroundRunner');
+  if (!br) return;
+  try { await br.dispatchEvent({ label: RUNNER, event: 'checkNow', details: {} }); } catch {}
+}
+
+/** Where the archive lives: the site itself on the web, the live site in the app. */
+export const dataUrl = (p) => (isNative ? `https://m4roon3d.github.io/pullquote/${p}` : p);
+
+/** Cache-busted JSON fetch for archive files. */
+export async function fetchData(p) {
+  const url = dataUrl(p);
+  const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+  if (!res.ok) throw new Error(String(res.status));
+  return res.json();
 }

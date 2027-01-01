@@ -9,6 +9,34 @@ const BASE = process.env.BASE || 'http://localhost:4173/';
 const OUT = process.env.OUT || 'qa-shots';
 fs.mkdirSync(OUT, { recursive: true });
 const mock = (f) => fs.readFileSync('tests/fixtures/' + f, 'utf8');
+// The pinned edition, plus Beyond GitHub picks and one lookalike flag to exercise those parts.
+function enrich(body) {
+  const f = JSON.parse(body);
+  f.beyond = {
+    huggingface: [
+      { kind: 'model', id: 'acme/tiny-llm', url: 'https://huggingface.co/acme/tiny-llm', likes: 1200, downloads: 50000, task: 'text-generation' },
+      { kind: 'space', id: 'acme/voice-demo', url: 'https://huggingface.co/spaces/acme/voice-demo', likes: 300, downloads: null, task: 'gradio' },
+    ],
+    showhn: [{ id: '1', title: 'Show HN: A tiny database in one file', url: 'https://example.com/db', hnUrl: 'https://news.ycombinator.com/item?id=1', points: 230, comments: 80, github: 'example/db' }],
+    fetchedAt: f.edition.generatedAt,
+  };
+  f.stories.find((x) => x.id === 'harry0703-moneyprinterturbo').risk = { level: 'lookalike', score: 4, reasons: ['Uses the name of MoneyPrinter, which comes from another account'] };
+  f.radar[3].risk = { level: 'lookalike', score: 3, reasons: ['Account is 12 days old'] };
+  return JSON.stringify(f);
+}
+const BASE_FEED = enrich(mock('feed.json'));
+// An earlier edition for the archive: same shape, different lead.
+function olderFeed() {
+  const f = JSON.parse(BASE_FEED);
+  f.edition.date = '2026-12-30';
+  f.edition.issueNo = 0;
+  f.stories[0] = { ...f.stories[0], id: 'old-lead', headline: 'Yesterday’s lead about a vintage compiler', repo: 'old/compiler' };
+  return JSON.stringify(f);
+}
+const EDITIONS = JSON.stringify({ editions: [
+  { date: '2026-12-31', issueNo: 1, generatedAt: '2026-12-31T13:12:15Z', stories: JSON.parse(BASE_FEED).stories.map((x) => ({ id: x.id, headline: x.headline, repo: x.repo, desk: x.desk })) },
+  { date: '2026-12-30', issueNo: 0, generatedAt: '2026-12-30T13:12:15Z', stories: JSON.parse(olderFeed()).stories.map((x) => ({ id: x.id, headline: x.headline, repo: x.repo, desk: x.desk })) },
+] });
 const errors = [];
 const results = [];
 process.on('exit', () => { fs.writeFileSync(OUT + '/results.txt', results.join('\n') + '\n' + (errors.length ? 'ERRORS:\n' + errors.join('\n') : 'No page errors') + '\n'); });
@@ -19,11 +47,14 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME || un
 async function setup(ctxOpts, { gemini = false } = {}) {
   const ctx = await browser.newContext(ctxOpts);
   // Pin the edition to the launch fixture so the checks don't depend on the hourly scan.
-  ctx.feedBody = mock('feed.json');
+  ctx.feedBody = BASE_FEED;
+  await ctx.route(/\/editions\/index\.json(\?.*)?$/, (route) => route.fulfill({ status: 200, body: EDITIONS, contentType: 'application/json' }));
+  await ctx.route(/\/editions\/2026-12-30\.json(\?.*)?$/, (route) => route.fulfill({ status: 200, body: olderFeed(), contentType: 'application/json' }));
   await ctx.route(/\/feed\.json(\?.*)?$/, (route) => route.fulfill({ status: 200, body: ctx.feedBody, contentType: 'application/json' }));
   await ctx.route('https://api.github.com/**', (route) => {
     const u = route.request().url();
     if (u.includes('/readme')) return route.fulfill({ status: 200, body: mock('readme.md'), contentType: 'text/plain' });
+    if (u.includes('/releases/latest')) return route.fulfill({ status: 200, body: JSON.stringify({ tag_name: 'v2.4.0', name: 'v2.4.0', html_url: 'https://github.com/example/releases/tag/v2.4.0', published_at: new Date(Date.now() - 3 * 864e5).toISOString() }), contentType: 'application/json' });
     if (u.includes('/search/issues')) return route.fulfill({ status: 200, body: mock('issues.json'), contentType: 'application/json' });
     if (/\/repos\/[^/]+\/[^/]+$/.test(u)) return route.fulfill({ status: 200, body: mock('repo.json'), contentType: 'application/json' });
     return route.fulfill({ status: 404, body: '{}' });
@@ -49,7 +80,7 @@ async function setup(ctxOpts, { gemini = false } = {}) {
 
 // A newer edition: one extra story and a later timestamp.
 function newerFeed() {
-  const f = JSON.parse(mock('feed.json'));
+  const f = JSON.parse(BASE_FEED);
   f.edition.generatedAt = new Date().toISOString();
   f.stories.push({ ...f.stories[1], id: 'fresh-story', repo: 'example/fresh', headline: 'A fresh story from the next hourly scan', rank: 99 });
   return JSON.stringify(f);
@@ -158,6 +189,64 @@ const shot = (page, name, full = false) => page.screenshot({ path: `${OUT}/${nam
   await shot(page, 'desk-howto-dark');
   await page.keyboard.press('Escape');
   ok('your scans section', !(await page.isHidden('#your-scans')));
+
+  // Beyond GitHub + lookalike guard
+  await page.keyboard.press('d'); // back to light
+  ok('beyond section', !(await page.isHidden('#beyond')) && (await page.$$('#beyond-hf li')).length === 2 && (await page.$$('#beyond-hn li')).length === 1);
+  ok('lookalike badges', (await page.$$('.badge.v-risk')).length >= 2, `${(await page.$$('.badge.v-risk')).length}`);
+  await page.evaluate(() => document.querySelector('#beyond').scrollIntoView());
+  await shot(page, 'desk-beyond');
+  await page.click('.tab[data-desk="local"]');
+  ok('beyond only on All', await page.isHidden('#beyond'));
+  await page.click('.tab[data-desk="all"]');
+  await page.evaluate(() => { location.hash = '#/story/harry0703-moneyprinterturbo'; });
+  await page.waitForSelector('#reader[open] .risk-box');
+  ok('lookalike caution in reader', (await page.textContent('#reader .risk-box')).includes('MoneyPrinter'));
+  await shot(page, 'desk-risk-reader');
+
+  // Follow → watchlist
+  await page.click('#reader [data-action="follow"]');
+  ok('follow updates button', (await page.getAttribute('#reader [data-action="follow"]', 'aria-pressed')) === 'true');
+  ok('watch count', (await page.textContent('#watch-count')) === '1' && !(await page.isHidden('#watch-count')));
+  await page.keyboard.press('Escape');
+  await page.click('#btn-alerts');
+  await page.waitForSelector('#alerts[open] .watch-items li');
+  await page.waitForFunction(() => !document.querySelector('.w-stars').textContent.includes('Loading'), null, { timeout: 5000 }).catch(() => {});
+  ok('watchlist shows stars', (await page.textContent('.w-stars')).includes('★'), await page.textContent('.w-stars'));
+  ok('watchlist shows latest release', (await page.textContent('.w-release')).includes('v2.4.0'), await page.textContent('.w-release'));
+  ok('alerts say app only on web', !(await page.isHidden('#alerts-web')) && await page.isHidden('#alerts-native'));
+  await page.fill('#watch-input', 'https://github.com/ollama/ollama');
+  await page.click('#watch-form button');
+  await page.waitForTimeout(200);
+  ok('add to watchlist by link', (await page.$$('.watch-items li')).length === 2);
+  await shot(page, 'desk-alerts');
+  await page.click('.watch-items [data-action="unfollow"][data-repo="ollama/ollama"]');
+  await page.waitForTimeout(150);
+  ok('unfollow', (await page.$$('.watch-items li')).length === 1 && (await page.textContent('#watch-count')) === '1');
+  await page.keyboard.press('Escape');
+
+  // Past editions
+  await page.click('#btn-editions');
+  await page.waitForSelector('#editions[open] .edition-item');
+  ok('editions list', (await page.$$('.edition-item')).length === 2);
+  await shot(page, 'desk-editions');
+  await page.click('.edition-item[data-date="2026-12-30"]');
+  await page.waitForFunction(() => document.querySelector('.hero h2').textContent.includes('vintage compiler'), null, { timeout: 5000 }).catch(() => {});
+  ok('archive edition opens', (await page.textContent('.hero h2')).includes('vintage compiler'));
+  ok('archive notice', !(await page.isHidden('#notice')) && (await page.textContent('#notice')).includes('Back to today'));
+  await shot(page, 'desk-archive');
+  await page.click('#notice [data-action="back-today"]');
+  await page.waitForFunction(() => document.querySelector('.hero h2').textContent.includes('Browser Use'), null, { timeout: 5000 }).catch(() => {});
+  ok('back to today', (await page.textContent('.hero h2')).includes('Browser Use') && await page.isHidden('#notice'));
+  await page.keyboard.press('/');
+  await page.fill('#q', 'vintage');
+  await page.waitForSelector('#results li.group', { timeout: 5000 }).catch(() => {});
+  ok('search covers past editions', (await page.textContent('#results')).includes('vintage compiler'));
+  await shot(page, 'desk-search-archive');
+  await page.click('#results a[data-action="open-edition"]');
+  await page.waitForSelector('#reader[open]', { timeout: 5000 }).catch(() => {});
+  ok('archive search opens story', ((await page.textContent('#r-headline')) || '').includes('vintage compiler'));
+  await page.keyboard.press('Escape');
   await ctx.close();
 }
 
@@ -207,7 +296,7 @@ for (const [w, h] of [[390, 844], [360, 740]]) {
     ok('pull: new story arrives', (await page.textContent('#toast')).includes('1 new story'));
     ok('pull: new story on the page', (await page.textContent('#front')).includes('A fresh story from the next hourly scan'));
     // While scrolled down, an automatic update waits behind the New stories button.
-    ctx.feedBody = mock('feed.json').replace('"generatedAt": "', '"generatedAt": "2099-');
+    ctx.feedBody = BASE_FEED.replace('"generatedAt":"', '"generatedAt":"2099-');
     await page.evaluate(() => window.scrollTo(0, 1200));
     await page.evaluate(() => window.dispatchEvent(new Event('online')));
     await page.waitForSelector('#new-pill:not([hidden])', { timeout: 5000 }).catch(() => {});
@@ -216,9 +305,20 @@ for (const [w, h] of [[390, 844], [360, 740]]) {
     await page.tap('#new-pill');
     await page.waitForTimeout(600);
     ok('new stories button applies the update', await page.isHidden('#new-pill'));
-    ctx.feedBody = mock('feed.json');
+    ctx.feedBody = BASE_FEED;
     await page.evaluate(() => window.scrollTo(0, 0));
   }
+  await page.tap('#btn-editions');
+  await page.waitForSelector('#editions[open] .edition-item');
+  await shot(page, `phone${w}-editions`);
+  await page.tap('#editions [data-close]');
+  await page.tap('#btn-alerts');
+  await page.waitForSelector('#alerts[open]');
+  await shot(page, `phone${w}-alerts`);
+  await page.tap('#alerts [data-close]');
+  await page.evaluate(() => document.querySelector('#beyond').scrollIntoView());
+  await shot(page, `phone${w}-beyond`);
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.tap('.hero h2 a');
   await page.waitForSelector('#reader[open]');
   await shot(page, `phone${w}-reader`);

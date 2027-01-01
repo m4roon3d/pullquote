@@ -2,10 +2,10 @@ import {
   SITE, DESKS, VERDICTS, SETUPS, deskLabel, formatCount, freshnessLabel, daysBetween,
   parseRepoInput, heuristicStory, buildPrompt, mergeAiDraft, assembleStory, techBrief, momentum,
 } from './core.js';
-import { fetchBundle } from './github.js';
+import { fetchBundle, fetchRepo, fetchLatestRelease } from './github.js';
 import { complete, PROVIDERS } from './llm.js';
 import { store } from './store.js';
-import { loadFeed, onResume } from './native.js';
+import { loadFeed, onResume, isNative, canAlert, allowNotifications, syncBackground, checkInBackgroundNow, fetchData } from './native.js';
 import { enablePullToRefresh } from './pull.js';
 
 /* ---------- helpers ---------- */
@@ -15,6 +15,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const safeUrl = (u) => (/^https:\/\//i.test(String(u || '')) ? u : null);
 const verdictClass = (v) => ({ 'Worth Installing': 'v-worth', Watchlist: 'v-watch', 'Hype Alert': 'v-hype' }[v] || 'plain');
 const badge = (v) => `<span class="badge ${verdictClass(v)}">${esc(v)}</span>`;
+const riskBadge = (x) => (x?.risk ? '<span class="badge v-risk" title="Named after a known product but not from its makers">Possible lookalike</span>' : '');
 const isTyping = (e) => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
 
 const ICON = {
@@ -26,6 +27,8 @@ const ICON = {
   x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   terminal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15H17"/></svg>',
   rocket: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 11a13 13 0 0 1 11-8 13 13 0 0 1-8 11l-3 1-1-1z"/><circle cx="15" cy="9" r="1.5"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+  tag: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.3"/></svg>',
   book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg>',
 };
 
@@ -67,6 +70,8 @@ async function boot() {
     else if (hiddenAt && Date.now() - hiddenAt > 2 * 60 * 1000) auto();
   });
   enablePullToRefresh(() => refreshFeed({ source: 'pull' }));
+  updateWatchCount();
+  if (isNative) pushBackgroundPrefs();
 }
 
 const stamp = (f) => String(f?.edition?.generatedAt || f?.edition?.date || '');
@@ -91,6 +96,7 @@ async function refreshFeed({ source = 'auto' } = {}) {
       return;
     }
     const { feed, offline } = res;
+    if (state.archive && source !== 'pull') { state.today = feed; return; }
     clearTimeout(refreshFeed.retry);
     if (offline) {
       // Try the live edition again shortly, and as soon as the phone is back online.
@@ -100,6 +106,14 @@ async function refreshFeed({ source = 'auto' } = {}) {
       if (source === 'pull') toast('You’re offline');
     } else $('#notice').hidden = true;
 
+    if (state.archive) {
+      // Reading a past edition: a pull takes the reader back to today.
+      state.archive = null;
+      state.today = null;
+      applyFeed(feed);
+      toast('Back to today’s edition');
+      return;
+    }
     const current = state.pending || state.feed;
     if (current?.stories?.length && stamp(current) === stamp(feed)) {
       if (source === 'pull' && !offline) toast('You’re up to date');
@@ -136,11 +150,12 @@ function showNewPill(added) {
 }
 function hideNewPill() { $('#new-pill').hidden = true; }
 
-function showNotice(msg) {
+function showNotice(msg, html = false) {
   const n = $('#notice');
-  n.textContent = msg;
+  if (html) n.innerHTML = msg; else n.textContent = msg;
   n.hidden = false;
 }
+function hideNotice() { $('#notice').hidden = true; }
 
 function renderEdition() {
   const e = state.feed.edition || {};
@@ -213,6 +228,7 @@ function renderAll() {
   $('#scans-grid').innerHTML = scans.map((s) => cardHTML(s, true)).join('');
 
   renderRadar();
+  renderBeyond();
   state.order = [...list, ...scans].map((s) => s.id);
 }
 
@@ -235,7 +251,7 @@ function heroHTML(s) {
   const v = s.scorecard?.velocity || {};
   return `<article class="hero" data-open="${esc(s.id)}">
     <div>
-      <span class="kicker">${esc(deskLabel(s.desk))}<span class="sep"></span><span class="plain">Lead story</span></span>
+      <span class="kicker">${esc(deskLabel(s.desk))}<span class="sep"></span><span class="plain">Lead story</span>${riskBadge(s)}</span>
       <h2><a href="#/story/${esc(s.id)}">${esc(s.headline)}</a></h2>
       <p class="dek">${esc(s.subhead)}</p>
       <p class="hook">${esc(s.hook)}</p>
@@ -253,7 +269,7 @@ function heroHTML(s) {
 function cardHTML(s, isScan = false) {
   const saved = store.isSaved(s.id);
   return `<article class="card" data-open="${esc(s.id)}">
-    <span class="kicker">${esc(deskLabel(s.desk))}${isScan ? '<span class="sep"></span><span class="plain tag-scan">Your scan</span>' : ''}</span>
+    <span class="kicker">${esc(deskLabel(s.desk))}${isScan ? '<span class="sep"></span><span class="plain tag-scan">Your scan</span>' : ''}${riskBadge(s)}</span>
     <h3><a href="#/story/${esc(s.id)}">${esc(s.headline)}</a></h3>
     <p class="dek">${esc(s.subhead)}</p>
     <div class="meta-row">
@@ -265,6 +281,25 @@ function cardHTML(s, isScan = false) {
   </article>`;
 }
 
+function renderBeyond() {
+  const b = state.feed.beyond || {};
+  const hf = b.huggingface || [];
+  const hn = b.showhn || [];
+  const show = state.desk === 'all' && (hf.length || hn.length);
+  $('#beyond').hidden = !show;
+  if (!show) return;
+  const at = b.fetchedAt ? new Date(b.fetchedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
+  $('#beyond-meta').textContent = at ? `updated ${at}` : '';
+  $('#beyond-hf').innerHTML = hf.slice(0, 7).map((m) => safeUrl(m.url) ? `<li>
+      <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.id)}</a>
+      <span class="bmeta"><span>${m.kind === 'space' ? 'App' : 'Model'}${m.task ? ' · ' + esc(m.task) : ''}</span>${m.likes != null ? `<span>♥ ${formatCount(m.likes)}</span>` : ''}${m.downloads ? `<span>↓ ${formatCount(m.downloads)}</span>` : ''}</span>
+    </li>` : '').join('') || '<li class="none">Nothing right now.</li>';
+  $('#beyond-hn').innerHTML = hn.slice(0, 7).map((h) => safeUrl(h.url) ? `<li>
+      <a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a>
+      <span class="bmeta"><span>▲ ${formatCount(h.points)}</span>${safeUrl(h.hnUrl) ? `<a href="${esc(h.hnUrl)}" target="_blank" rel="noopener">${formatCount(h.comments)} comments</a>` : ''}${h.github ? '<span>on GitHub</span>' : ''}</span>
+    </li>` : '').join('') || '<li class="none">Nothing right now.</li>';
+}
+
 function renderRadar() {
   const all = state.feed.radar || [];
   const items = state.desk === 'all' ? all : all.filter((r) => r.desk === state.desk);
@@ -273,7 +308,7 @@ function renderRadar() {
     const age = daysBetween(r.createdAt);
     const url = safeUrl(r.url) || `https://github.com/${r.repo}`;
     return `<li>
-      <a class="repo" href="${esc(url)}" target="_blank" rel="noopener">${esc(r.repo)}</a>
+      <a class="repo" href="${esc(url)}" target="_blank" rel="noopener">${esc(r.repo)}</a>${riskBadge(r)}
       <p>${esc(r.line)}</p>
       <span class="rmeta"><span>★ ${formatCount(r.stars)}</span>${r.perDay ? `<span class="up">+${formatCount(r.perDay)}/day</span>` : ''}<span>${age != null ? (age <= 1 ? 'new this week' : `${age} days old`) : ''}</span><span>${esc(deskLabel(r.desk))}</span></span>
     </li>`;
@@ -309,7 +344,7 @@ function openStory(id, { push = true } = {}) {
         </ol>` : ''}
         ${(ht.deploy || []).length ? `<h3>${ICON.rocket} One-click deploy</h3><p class="ht-links">${ht.deploy.map((d) => safeUrl(d.url) ? `<a class="btn small" href="${esc(d.url)}" target="_blank" rel="noopener">Deploy on ${esc(d.name)}</a>` : '').join('')}</p>` : ''}
         ${(ht.guides || []).length ? `<h3>${ICON.book} Setup guides</h3><p class="ht-links">${ht.guides.map((g) => safeUrl(g.url) ? `<a class="btn small" href="${esc(g.url)}" target="_blank" rel="noopener">${esc(g.text)}</a>` : '').join('')}<a class="btn small" href="${esc(readmeUrl)}" target="_blank" rel="noopener">Full README</a></p>` : `<p class="ht-links"><a class="btn small" href="${esc(readmeUrl)}" target="_blank" rel="noopener">${ICON.book}<span>Full README</span></a></p>`}
-        <p class="ht-caution">${ICON.warn}<span>These commands come straight from the project’s README. Read them before you run anything, and check that the repository is the real project, not a copy with a similar name.</span></p>`}
+        <p class="ht-caution${s.risk ? ' strong' : ''}">${ICON.warn}<span>${s.risk ? 'This repo is flagged as a possible lookalike. Don’t run these commands unless you’re sure it’s the real project. ' : ''}These commands come straight from the project’s README. Read them before you run anything, and check that the repository is the real project, not a copy with a similar name.</span></p>`}
       </div>
     </section>`;
 
@@ -325,8 +360,10 @@ function openStory(id, { push = true } = {}) {
       <div class="reader-tools">
         <button class="btn small" data-action="save" data-id="${esc(id)}" aria-pressed="${saved}">${ICON.bookmark}<span>${saved ? 'Saved' : 'Save for later'}</span></button>
         <button class="btn small" data-action="brief" data-id="${esc(id)}">${ICON.copy}<span>Copy Tech Brief</span></button>
+        <button class="btn small" data-action="follow" data-repo="${esc(s.repo)}" data-stars="${Number(s.stats?.stars) || ''}" aria-pressed="${store.isWatching(s.repo)}">${ICON.eye}<span>${store.isWatching(s.repo) ? 'Following' : 'Follow'}</span></button>
       </div>
     </div>
+    ${s.risk ? `<aside class="risk-box" role="note"><h3>${ICON.warn} Possible lookalike</h3><p>This repo may be copying a known product. It’s a common way to spread malware. Don’t download or run anything from it until you’ve checked it’s the real project.</p><ul>${(s.risk.reasons || []).map((r) => `<li>${esc(r)}</li>`).join('')}</ul></aside>` : ''}
     <h2 class="label-60">The 60-Second Dispatch</h2>
     <div class="prose">${(s.dispatch || []).map((p) => `<p>${esc(p)}</p>`).join('')}</div>
 
@@ -457,6 +494,136 @@ function renderSaved() {
     : `<div class="empty"><h3>Nothing saved yet</h3><p>Tap the bookmark on any story to keep it here.</p></div>`;
 }
 
+/* ---------- past editions ---------- */
+async function editionsIndex() {
+  if (editionsIndex.cache && Date.now() - editionsIndex.at < 10 * 60 * 1000) return editionsIndex.cache;
+  const idx = await fetchData('editions/index.json');
+  editionsIndex.cache = idx.editions || [];
+  editionsIndex.at = Date.now();
+  return editionsIndex.cache;
+}
+
+const dayLabel = (date, opts = { weekday: 'long', month: 'long', day: 'numeric' }) => new Date(date + 'T12:00:00').toLocaleDateString('en-US', opts);
+
+async function openEditions() {
+  openDrawer('editions');
+  const body = $('#editions-body');
+  body.innerHTML = '<p class="hint">Loading past editions…</p>';
+  try {
+    const list = await editionsIndex();
+    const today = state.today?.edition?.date || (state.archive ? null : state.feed.edition?.date);
+    body.innerHTML = list.length ? `<ol class="edition-list">${list.map((e) => `<li>
+        <button class="edition-item" data-action="open-edition" data-date="${esc(e.date)}" aria-current="${(state.archive || today) === e.date}">
+          <span class="ed-day">${esc(dayLabel(e.date))}${e.date === today ? ' · today' : ''}</span>
+          <span class="ed-meta mono">${e.issueNo ? `No. ${e.issueNo} · ` : ''}${e.stories.length} stories</span>
+          <span class="ed-heads">${e.stories.slice(0, 2).map((x) => esc(x.headline)).join(' · ')}</span>
+        </button></li>`).join('')}</ol>` : '<div class="empty"><h3>No past editions yet</h3><p>Each day’s edition is kept here from now on.</p></div>';
+  } catch {
+    body.innerHTML = '<div class="empty"><h3>Couldn’t load past editions</h3><p>Check your connection and try again.</p></div>';
+  }
+}
+
+async function openEdition(date, storyId = null) {
+  const today = state.today?.edition?.date || (!state.archive ? state.feed.edition?.date : null);
+  try {
+    if (date === today) {
+      state.archive = null;
+      applyFeed(state.today || state.feed);
+      hideNotice();
+    } else {
+      const feed = await fetchData(`editions/${date}.json`);
+      if (!state.archive) state.today = state.feed;
+      state.archive = date;
+      applyFeed(feed);
+      showNotice(`You’re reading the ${dayLabel(date, { month: 'long', day: 'numeric' })} edition. <button class="link-btn" data-action="back-today">Back to today</button>`, true);
+    }
+    $$('dialog[open]').forEach((d) => d.close());
+    window.scrollTo({ top: 0 });
+    if (storyId) setTimeout(() => openStory(storyId), 50);
+  } catch {
+    toast('Couldn’t load that edition');
+  }
+}
+
+function backToToday() {
+  state.archive = null;
+  hideNotice();
+  if (state.today) applyFeed(state.today);
+  state.today = null;
+  refreshFeed({ source: 'pull' });
+}
+
+/* ---------- watchlist + alerts ---------- */
+function parseWatchInput(v) {
+  const m = String(v || '').trim().match(/^(?:https?:\/\/github\.com\/)?([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/i);
+  return m ? `${m[1]}/${m[2]}` : null;
+}
+
+function updateWatchCount() {
+  const n = store.watchlist().length;
+  const c = $('#watch-count');
+  c.textContent = n;
+  c.hidden = !n;
+}
+
+function pushBackgroundPrefs() {
+  syncBackground({ alerts: store.alerts(), watchlist: store.watchlist().map((w) => ({ repo: w.repo })) });
+}
+
+async function toggleFollow(repo, stars) {
+  if (store.isWatching(repo)) { store.unwatch(repo); toast(`Stopped following ${repo}`); }
+  else { store.watch(repo, Number(stars) || null); toast(`Following ${repo}`); }
+  updateWatchCount();
+  pushBackgroundPrefs();
+  $$(`[data-action="follow"][data-repo="${CSS.escape(repo)}"]`).forEach((b) => {
+    const on = store.isWatching(repo);
+    b.setAttribute('aria-pressed', on);
+    b.querySelector('span').textContent = on ? 'Following' : 'Follow';
+  });
+  if ($('#alerts').open) renderWatchlist();
+}
+
+function renderAlertSettings() {
+  const native = canAlert();
+  $('#alerts-native').hidden = !native;
+  $('#alerts-web').hidden = native;
+  const a = store.alerts();
+  $('#a-enabled').checked = !!a.enabled;
+  const chosen = new Set(a.desks || []);
+  $('#a-desks').innerHTML = DESKS.filter((d) => d.id !== 'all').map((d) => `<button class="chip" type="button" data-alert-desk="${d.id}" aria-pressed="${!chosen.size || chosen.has(d.id)}">${esc(d.label)}</button>`).join('');
+}
+
+async function renderWatchlist() {
+  const list = store.watchlist();
+  const box = $('#watch-list');
+  if (!list.length) { box.innerHTML = '<div class="empty small"><p>You’re not following any repos yet. Tap <b>Follow</b> on a story, or add one above.</p></div>'; return; }
+  box.innerHTML = `<ul class="watch-items">${list.map((w) => `<li data-repo="${esc(w.repo)}">
+      <div class="w-top"><a href="https://github.com/${esc(w.repo)}" target="_blank" rel="noopener" class="w-repo">${esc(w.repo)}</a>
+      <button class="icon-btn" data-action="unfollow" data-repo="${esc(w.repo)}" aria-label="Stop following ${esc(w.repo)}">${ICON.x}</button></div>
+      <div class="w-meta mono"><span class="w-stars">Loading…</span><span class="w-release"></span></div>
+    </li>`).join('')}</ul>`;
+  const token = store.settings().githubToken || undefined;
+  await Promise.all(list.map(async (w) => {
+    const li = box.querySelector(`li[data-repo="${CSS.escape(w.repo)}"]`);
+    try {
+      const [repo, rel] = await Promise.all([fetchRepo(w.repo, { token }), fetchLatestRelease(w.repo, { token }).catch(() => null)]);
+      const gain = w.starsAtAdd != null ? repo.stargazers_count - w.starsAtAdd : null;
+      li.querySelector('.w-stars').innerHTML = `★ ${formatCount(repo.stargazers_count)}${gain ? ` <span class="${gain > 0 ? 'up' : ''}">${gain > 0 ? '+' : ''}${formatCount(gain)} since you followed</span>` : ''}`;
+      li.querySelector('.w-release').innerHTML = rel && safeUrl(rel.url)
+        ? `${ICON.tag}<a href="${esc(rel.url)}" target="_blank" rel="noopener">${esc(rel.tag)}</a> · ${esc(freshnessLabel(daysBetween(rel.publishedAt)).toLowerCase())}`
+        : `Last commit ${esc(freshnessLabel(daysBetween(repo.pushed_at)).toLowerCase())}`;
+    } catch (e) {
+      li.querySelector('.w-stars').textContent = e.status === 404 ? 'Not found on GitHub' : 'Couldn’t reach GitHub';
+    }
+  }));
+}
+
+function openAlerts() {
+  renderAlertSettings();
+  openDrawer('alerts');
+  renderWatchlist();
+}
+
 /* ---------- search ---------- */
 function openSearch() {
   const d = $('#search');
@@ -482,9 +649,21 @@ function renderResults(q) {
     for (const t of terms) out = out.replace(new RegExp(`(${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'ig'), '<mark>$1</mark>');
     return out;
   };
-  $('#results').innerHTML = hits.length
+  // Earlier editions: headlines and repos from the archive index.
+  const shownIds = new Set(hits.map((s) => s.id));
+  const past = terms.length && editionsIndex.cache
+    ? editionsIndex.cache.filter((e) => e.date !== (state.archive || state.feed.edition?.date)).flatMap((e) => e.stories.map((x) => ({ ...x, date: e.date })))
+      .filter((x) => !shownIds.has(x.id) && terms.every((t) => `${x.headline} ${x.repo} ${deskLabel(x.desk)}`.toLowerCase().includes(t)))
+      .filter((x, i, a) => a.findIndex((y) => y.id === x.id) === i).slice(0, 10)
+    : [];
+  $('#results').innerHTML = (hits.length
     ? hits.slice(0, 20).map((s, i) => `<li role="option" aria-selected="${i === 0}"><a href="#/story/${esc(s.id)}"><span class="rh">${mark(s.headline)}</span><span class="rs">${mark(s.repo)} · ${esc(deskLabel(s.desk))} · ${esc(s.scorecard?.verdict)}</span></a></li>`).join('')
-    : `<li class="none">No stories match “${esc(q)}”. You can scan a repo by name instead.</li>`;
+    : (past.length ? '' : `<li class="none">No stories match “${esc(q)}”. You can scan a repo by name instead.</li>`))
+    + (past.length ? `<li class="group" aria-hidden="true">Earlier editions</li>` + past.map((x) => `<li role="option" aria-selected="false"><a href="#" data-action="open-edition" data-date="${esc(x.date)}" data-id="${esc(x.id)}"><span class="rh">${mark(x.headline)}</span><span class="rs">${mark(x.repo)} · ${esc(dayLabel(x.date, { month: 'short', day: 'numeric' }))}</span></a></li>`).join('') : '');
+  if (terms.length && !editionsIndex.cache && !renderResults.loading) {
+    renderResults.loading = true;
+    editionsIndex().then(() => { if ($('#search').open) renderResults($('#q').value); }).catch(() => {}).finally(() => { renderResults.loading = false; });
+  }
 }
 
 function moveSel(dir) {
@@ -630,6 +809,40 @@ function toggleFilters(force) {
 function wireChrome() {
   $('#btn-theme').addEventListener('click', toggleTheme);
   $('#btn-refresh').addEventListener('click', () => refreshFeed({ source: 'pull' }));
+  $('#btn-editions').addEventListener('click', openEditions);
+  $('#foot-editions').addEventListener('click', openEditions);
+  $('#btn-alerts').addEventListener('click', openAlerts);
+  $('#watch-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const repo = parseWatchInput($('#watch-input').value);
+    if (!repo) { toast('Use owner/repo or a GitHub link'); return; }
+    $('#watch-input').value = '';
+    if (!store.isWatching(repo)) toggleFollow(repo);
+    else toast(`Already following ${repo}`);
+  });
+  $('#a-enabled').addEventListener('change', async (e) => {
+    const a = store.alerts();
+    if (e.target.checked && !(await allowNotifications())) {
+      e.target.checked = false;
+      toast('Allow notifications for pullquote in Android settings first');
+      return;
+    }
+    store.setAlerts({ ...a, enabled: e.target.checked });
+    pushBackgroundPrefs();
+    if (e.target.checked) { checkInBackgroundNow(); toast('You’ll get a notification for big new stories'); }
+  });
+  $('#a-desks').addEventListener('click', (e) => {
+    const c = e.target.closest('[data-alert-desk]');
+    if (!c) return;
+    const all = DESKS.filter((d) => d.id !== 'all').map((d) => d.id);
+    const a = store.alerts();
+    let set = new Set(a.desks?.length ? a.desks : all);
+    if (set.has(c.dataset.alertDesk)) set.delete(c.dataset.alertDesk); else set.add(c.dataset.alertDesk);
+    if (!set.size) set = new Set(all);
+    store.setAlerts({ ...a, desks: set.size === all.length ? [] : [...set] });
+    pushBackgroundPrefs();
+    renderAlertSettings();
+  });
   $('#new-pill').addEventListener('click', () => {
     if (state.pending) applyFeed(state.pending);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -687,6 +900,10 @@ function wireChrome() {
       const id = a.dataset.id;
       if (a.dataset.action === 'save') toggleSave(id);
       else if (a.dataset.action === 'brief') copyBrief(id);
+      else if (a.dataset.action === 'follow') toggleFollow(a.dataset.repo, a.dataset.stars);
+      else if (a.dataset.action === 'unfollow') toggleFollow(a.dataset.repo);
+      else if (a.dataset.action === 'open-edition') openEdition(a.dataset.date, a.dataset.id || null);
+      else if (a.dataset.action === 'back-today') backToToday();
       else if (a.dataset.action === 'copy-code') {
         const code = byId(id)?.howTo?.steps?.[Number(a.dataset.step)]?.code;
         if (code) copyText(code).then(() => toast('Command copied'));
