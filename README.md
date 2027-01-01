@@ -47,7 +47,7 @@ Open http://localhost:4173. Any static server works; ES modules need `http://`, 
 The app is this same site wrapped with [Capacitor](https://capacitorjs.com), so one codebase serves the web, Android and, later, iOS.
 
 - **Install:** open the repository's **Releases** page on your phone, download `pullquote.apk` and open it. Each new build installs over the last one, as long as it is signed with the same key.
-- **Daily edition:** the app reads the live `feed.json` from GitHub Pages, so each hourly update shows up without a new APK. It keeps the last edition for reading offline and tries again when you're back online.
+- **Daily edition:** the app reads the live `feed.json` (GitHub Pages and GitHub, whichever is newer), so each hourly update shows up without a new APK. Pull down on the front page to check now; it also checks every 5 minutes while open and when you come back. An update that lands while you're reading waits behind a **New stories** button. It keeps the last edition for reading offline and tries again when you're back online.
 - **In the app:** the back button closes the open panel, then the story, then leaves the app. GitHub and project links open in the phone's browser. Scan keys stay on the phone.
 
 `.github/workflows/android.yml` builds the APK on every pull request and push to `main`, installs it on an emulated phone to check the main screens (screenshots go to the `phone-shots` branch), and on `main` publishes it as the latest release. Hourly edition commits don't trigger it.
@@ -80,7 +80,7 @@ On a Mac with Xcode: `npx cap add ios`, then `node scripts/build-www.mjs && npx 
 
 ## The daily scanner
 
-`.github/workflows/daily-scan.yml` runs every hour at :17 UTC (:47 IST) and can be started by hand from the Actions tab (tick *dry run* to only print the picks). Each run refreshes one rolling edition per day (India time): stories filed earlier that day can stay, new breakouts come in, and the rest of the week's stories stay out for 7 days. AI-written stories from earlier in the day are kept with fresh numbers, so a model writes about each repo at most once a day. A run takes about 8 minutes; the repository is public, so GitHub Actions minutes are free.
+`.github/workflows/daily-scan.yml` runs every hour at :17 UTC (:47 IST). GitHub's own scheduler hasn't started it reliably, so each run also waits for the next :17 and queues the following run itself (the `next` job); a timed run skips if the edition is under 35 minutes old, so the cron and the chain never double up. It can also be started by hand from the Actions tab (tick *dry run* to only print the picks). Each run refreshes one rolling edition per day (India time): stories filed earlier that day can stay, new breakouts come in, and the rest of the week's stories stay out for 7 days. AI-written stories from earlier in the day are kept with fresh numbers, so a model writes about each repo at most once a day. A run takes about 8 minutes; the repository is public, so GitHub Actions minutes are free.
 
 It:
 

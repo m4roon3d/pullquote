@@ -6,6 +6,7 @@ import { fetchBundle } from './github.js';
 import { complete, PROVIDERS } from './llm.js';
 import { store } from './store.js';
 import { loadFeed, onResume } from './native.js';
+import { enablePullToRefresh } from './pull.js';
 
 /* ---------- helpers ---------- */
 const $ = (s, el = document) => el.querySelector(s);
@@ -52,37 +53,88 @@ function toast(msg) {
 /* ---------- boot ---------- */
 async function boot() {
   wireChrome();
-  await refreshFeed();
+  await refreshFeed({ source: 'boot' });
   updateSavedCount();
   route();
-  onResume(refreshFeed);
-  window.addEventListener('online', () => refreshFeed());
+  const auto = () => refreshFeed({ source: 'auto' });
+  onResume(auto);
+  window.addEventListener('online', auto);
+  // Check for a newer edition every 5 minutes while the page is on screen, and on return.
+  setInterval(() => { if (document.visibilityState === 'visible') auto(); }, 5 * 60 * 1000);
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt > 2 * 60 * 1000) auto();
+  });
+  enablePullToRefresh(() => refreshFeed({ source: 'pull' }));
 }
 
 const stamp = (f) => String(f?.edition?.generatedAt || f?.edition?.date || '');
 
-async function refreshFeed() {
-  try {
-    const { feed, offline } = await loadFeed();
-    const same = state.feed?.stories?.length && stamp(state.feed) === stamp(feed);
-    if (!same) state.feed = feed;
+/**
+ * Loads the newest edition. source: 'boot' (first load), 'auto' (timer, resume, back online)
+ * or 'pull' (pull down / refresh button). An automatic update that arrives while the reader
+ * is scrolled down or has a story open waits behind the "new stories" button instead of
+ * reshuffling the page under them.
+ */
+async function refreshFeed({ source = 'auto' } = {}) {
+  if (refreshFeed.running) return refreshFeed.running;
+  refreshFeed.running = (async () => {
+    let res;
+    try {
+      res = await loadFeed();
+    } catch {
+      if (source === 'pull') toast('Couldn’t reach the edition. Check your connection.');
+      if (state.feed?.stories?.length) return;
+      applyFeed({ edition: {}, stories: [], radar: [] });
+      showNotice('Today’s edition could not be loaded. Your scans and reading list still work.');
+      return;
+    }
+    const { feed, offline } = res;
     clearTimeout(refreshFeed.retry);
     if (offline) {
       // Try the live edition again shortly, and as soon as the phone is back online.
-      refreshFeed.retry = setTimeout(refreshFeed, 20000);
+      refreshFeed.retry = setTimeout(() => refreshFeed({ source: 'auto' }), 20000);
       const d = feed.edition?.date ? new Date(feed.edition.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' }) : 'an earlier day';
       showNotice(`You’re offline, so this is the edition from ${d}. Your scans and reading list still work.`);
+      if (source === 'pull') toast('You’re offline');
     } else $('#notice').hidden = true;
-    if (same) return;
-  } catch {
-    if (state.feed?.stories?.length) return;
-    state.feed = { edition: {}, stories: [], radar: [] };
-    showNotice('Today’s edition could not be loaded. Your scans and reading list still work.');
-  }
+
+    const current = state.pending || state.feed;
+    if (current?.stories?.length && stamp(current) === stamp(feed)) {
+      if (source === 'pull' && !offline) toast('You’re up to date');
+      return;
+    }
+    const first = !state.feed?.stories?.length;
+    const oldIds = new Set((state.feed?.stories || []).map((s) => s.id));
+    const added = (feed.stories || []).filter((s) => !oldIds.has(s.id)).length;
+    const busy = document.querySelector('dialog[open]') || window.scrollY > 240;
+    if (!first && source === 'auto' && busy) {
+      state.pending = feed;
+      showNewPill(added);
+      return;
+    }
+    applyFeed(feed);
+    if (!first) toast(added ? `${added} new ${added === 1 ? 'story' : 'stories'}` : 'Edition updated');
+  })();
+  try { return await refreshFeed.running; } finally { refreshFeed.running = null; }
+}
+
+function applyFeed(feed) {
+  state.feed = feed;
+  state.pending = null;
+  hideNewPill();
   state.feed.stories = (state.feed.stories || []).slice().sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99) || momentum(b) - momentum(a));
   renderEdition();
   renderAll();
 }
+
+function showNewPill(added) {
+  const b = $('#new-pill');
+  b.querySelector('span').textContent = added ? `${added} new ${added === 1 ? 'story' : 'stories'}` : 'Edition updated';
+  b.hidden = false;
+}
+function hideNewPill() { $('#new-pill').hidden = true; }
 
 function showNotice(msg) {
   const n = $('#notice');
@@ -577,6 +629,11 @@ function toggleFilters(force) {
 
 function wireChrome() {
   $('#btn-theme').addEventListener('click', toggleTheme);
+  $('#btn-refresh').addEventListener('click', () => refreshFeed({ source: 'pull' }));
+  $('#new-pill').addEventListener('click', () => {
+    if (state.pending) applyFeed(state.pending);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
   // Follow the device's light or dark setting until the reader picks one with the button.
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
     if (store.theme()) return;
@@ -680,6 +737,7 @@ function wireChrome() {
     if (isTyping(e)) return;
     if (e.key === '/') { e.preventDefault(); openSearch(); }
     else if (e.key === 'd') toggleTheme();
+    else if (e.key === 'r') refreshFeed({ source: 'pull' });
     else if (e.key === '?') openDrawer('guide');
     else if (e.key === 's' && !otherOpen) { e.preventDefault(); $('#btn-scan').click(); }
     else if (readerOpen && !otherOpen && (e.key === 'j' || e.key === 'ArrowRight')) step(1);

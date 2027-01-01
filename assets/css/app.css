@@ -448,6 +448,30 @@ input:focus, select:focus { outline: none; border-color: var(--ink-2); box-shado
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- pull to refresh + new stories ---------- */
+html, body { overscroll-behavior-y: contain; }
+.ptr {
+  position: fixed; top: env(safe-area-inset-top, 0px); left: 50%; z-index: 950; width: 40px; height: 40px;
+  display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--ink-2);
+  border: 1px solid var(--rule); box-shadow: var(--shadow); transform: translate(-50%, -56px); opacity: 0;
+  transition: transform .2s var(--ease), opacity .2s; pointer-events: none;
+}
+.ptr .ptr-icon { width: 20px; height: 20px; transition: transform .1s linear; }
+.ptr.ready { color: var(--accent); }
+.ptr .ptr-spin { display: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--rule); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+.ptr.busy .ptr-icon { display: none; }
+.ptr.busy .ptr-spin { display: block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.new-pill {
+  position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 940;
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 16px; border: 0; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink); font: 600 13.5px var(--sans); box-shadow: var(--shadow); cursor: pointer;
+  animation: pill-in .3s var(--ease);
+}
+@keyframes pill-in { from { opacity: 0; transform: translate(-50%, -8px); } }
+.new-pill[hidden] { display: none; }
+.new-pill svg { width: 16px; height: 16px; }
+
 /* ---------- safe areas (phones with notches, the Android and iOS apps) ---------- */
 body { padding-bottom: env(safe-area-inset-bottom, 0px); }
 body::before {
@@ -495,6 +519,9 @@ body::before {
   .filter-btn span:not(.count) { display: none; }
   .filter-btn { width: 34px; padding: 0; justify-content: center; }
   .filter-btn .count { position: absolute; top: -4px; right: -4px; }
+}
+@media (max-width: 560px) {
+  .desk-only { display: none; }
 }
 @media (max-width: 380px) {
   .icon-btn { width: 34px; height: 34px; }
