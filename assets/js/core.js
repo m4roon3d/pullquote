@@ -594,6 +594,8 @@ export function lookalikeCheck(repo, { owner = null, ownerRepos = [], brands = {
   const label = (b) => b.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
   if (paid) { score += 3; reasons.push(`Named after ${label(paid[0])}, a paid product, but not from its maker’s account`); }
   if (proj) { score += 2; reasons.push(`Named after ${label(proj[0])} but not from that project’s account`); }
+  // Only a borrowed name makes a lookalike; a young account with its own docs page is just new.
+  if (!paid && !proj) return null;
   const ageDays = owner?.created_at ? (now - Date.parse(owner.created_at)) / 86400000 : null;
   if (ageDays != null && ageDays < 60) { score += 2; reasons.push(`The account is ${Math.max(1, Math.round(ageDays))} days old`); }
   const recent = (ownerRepos || []).filter((r) => r.created_at && now - Date.parse(r.created_at) < 14 * 86400000).length;

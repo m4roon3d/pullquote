@@ -104,4 +104,6 @@ test('lookalikeCheck flags copies of known products but not the real makers', as
   assert.equal(lookalikeCheck(real, { owner: { login: 'langfuse', created_at: '2023-01-01T00:00:00Z' }, ownerRepos: [], brands, now }), null);
   const plain = { full_name: 'oldacct/paperclip', name: 'paperclip', description: 'Orchestrate agents', homepage: '', stargazers_count: 5000, forks_count: 600 };
   assert.equal(lookalikeCheck(plain, { owner: old, ownerRepos: [], brands, now }), null);
+  const fresh = { full_name: 'newacct/stickman', name: 'stickman', description: 'Video director', homepage: 'https://newacct.github.io/stickman', stargazers_count: 400, forks_count: 30 };
+  assert.equal(lookalikeCheck(fresh, { owner: young, ownerRepos: burst, brands, now }), null, 'a new account alone is not a lookalike');
 });
