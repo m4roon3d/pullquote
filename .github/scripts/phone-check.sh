@@ -107,7 +107,7 @@ shot 10-alerts
 tap "/Notify me when a big story lands/" && sleep 3
 for i in 1 2 3 4 5; do ui checked && break; sleep 1; done
 ui xml > "$OUT/alerts-ui.xml" 2>/dev/null
-ui checked; ok "alerts turn on" $?
+ui checked >> "$R"; ok "alerts turn on" $?
 shot 11-alerts-on
 for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/Notify me when a big story lands/" > /dev/null || break; done
 
@@ -148,6 +148,7 @@ adb shell input keyevent 4; sleep 2
 
 adb logcat -d -s Capacitor/Console:* Capacitor:* chromium:* AndroidRuntime:E > "$OUT/logcat.txt"
 # UiAutomation is the test tool itself; its crashes aren't the app's.
-grep -E "Uncaught|TypeError|ReferenceError|FATAL EXCEPTION" "$OUT/logcat.txt" | grep -v "FATAL EXCEPTION: UiAutomation" > "$OUT/errors.txt"
+UIA_PIDS="$(grep 'FATAL EXCEPTION: UiAutomation' -A1 "$OUT/logcat.txt" | grep -o 'PID: [0-9]*' | awk '{print $2}' | paste -sd'|')"
+grep -E "Uncaught|TypeError|ReferenceError|FATAL EXCEPTION" "$OUT/logcat.txt" | grep -vE "FATAL EXCEPTION: UiAutomation${UIA_PIDS:+|^\S+ \S+ +($UIA_PIDS) }" > "$OUT/errors.txt"
 [ ! -s "$OUT/errors.txt" ]; ok "no script errors or crashes in logcat" $? "$(head -3 "$OUT/errors.txt")"
 cat "$R"

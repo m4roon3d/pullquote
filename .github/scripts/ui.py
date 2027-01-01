@@ -32,9 +32,18 @@ def main():
                     print(n.get(k))
         return
     if cmd == 'checked':
-        # exit 0 when a checkbox on screen is ticked
-        # Web checkboxes show up as checkable nodes; pressed chips are toggle buttons, so skip those.
-        sys.exit(0 if any(n.get('checked') == 'true' and 'Toggle' not in (n.get('class') or '') and 'Button' not in (n.get('class') or '') for n in nodes(root)) else 1)
+        # The WebView doesn't always report a ticked checkbox to accessibility, so look at the pixels:
+        # a ticked box is filled with the accent colour, an empty one is light.
+        box = next((n for n in nodes(root) if 'CheckBox' in (n.get('class') or '') and n.get('bounds') != '[0,0][0,0]'), None)
+        if box is None:
+            sys.exit(1)
+        x, y = centre(box)
+        raw = subprocess.run(['adb', 'exec-out', 'screencap'], capture_output=True).stdout
+        w, h = int.from_bytes(raw[0:4], 'little'), int.from_bytes(raw[4:8], 'little')
+        off = len(raw) - w * h * 4
+        px = [tuple(raw[off + (y * w + x - d) * 4: off + (y * w + x - d) * 4 + 3]) for d in (8, 10, 12)]
+        print('checkbox pixels', px)
+        sys.exit(0 if sum(1 for r, g, b in px if r > 90 and g < 110 and b < 110) >= 2 else 1)
     q = sys.argv[2]
     screen_h = max(int(re.findall(r'\[(\d+),(\d+)\]', n.get('bounds'))[1][1]) for n in nodes(root) if n.get('bounds'))
     for n in nodes(root):
