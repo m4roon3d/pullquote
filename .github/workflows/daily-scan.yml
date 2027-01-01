@@ -1,8 +1,8 @@
-name: Daily scan
+name: Hourly scan
 
 on:
   schedule:
-    - cron: '17 1 * * *'   # 06:47 IST every day
+    - cron: '17 * * * *'   # every hour at :17 (xx:47 IST); GitHub can start scheduled runs a few minutes late
   workflow_dispatch:
     inputs:
       dry_run:
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Scan GitHub and write today's edition
+      - name: Scan GitHub and update today's edition
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -51,7 +51,8 @@ jobs:
           git config user.name "pullquote-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add feed.json data
-          git commit -m "Daily edition $(date -u +%Y-%m-%d)"
+          git commit -m "Edition update $(TZ=Asia/Kolkata date +'%Y-%m-%d %H:%M') IST"
+          git pull --rebase -q origin main
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 

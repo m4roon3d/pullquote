@@ -13,7 +13,7 @@ It is a static site. No server, no build step, free on GitHub Pages. The same co
 - **Filters and search:** filter by verdict and setup effort; instant search across headlines, repos and summaries.
 - **Story reader:** shareable links (`#/story/<id>`), Save for Later (kept in `localStorage`), Copy Tech Brief.
 - **Scan any repo:** paste a GitHub URL and get a story on the spot. Without a key you get an automatic draft built from the README and issues. Add your own **Gemini** or **OpenAI-compatible** key for an AI-written story. Keys stay in your browser's `localStorage` and are sent only to the provider you pick.
-- **Daily scanner:** a GitHub Actions workflow searches GitHub every morning, reads READMEs and issues, writes the edition and commits `feed.json`.
+- **Hourly scanner:** a GitHub Actions workflow searches GitHub every hour, reads READMEs and issues, updates the day's edition and commits `feed.json`.
 - **Light and dark themes** that follow your device until you pick one, keyboard shortcuts, responsive from phone to desktop.
 
 ### Keyboard
@@ -47,10 +47,10 @@ Open http://localhost:4173. Any static server works; ES modules need `http://`, 
 The app is this same site wrapped with [Capacitor](https://capacitorjs.com), so one codebase serves the web, Android and, later, iOS.
 
 - **Install:** open the repository's **Releases** page on your phone, download `pullquote.apk` and open it. Each new build installs over the last one, as long as it is signed with the same key.
-- **Daily edition:** the app reads the live `feed.json` from GitHub Pages, so new stories show up without a new APK. It keeps the last edition for reading offline and tries again when you're back online.
+- **Daily edition:** the app reads the live `feed.json` from GitHub Pages, so each hourly update shows up without a new APK. It keeps the last edition for reading offline and tries again when you're back online.
 - **In the app:** the back button closes the open panel, then the story, then leaves the app. GitHub and project links open in the phone's browser. Scan keys stay on the phone.
 
-`.github/workflows/android.yml` builds the APK on every pull request and push to `main`, installs it on an emulated phone to check the main screens (screenshots go to the `phone-shots` branch), and on `main` publishes it as the latest release. Daily edition commits don't trigger it.
+`.github/workflows/android.yml` builds the APK on every pull request and push to `main`, installs it on an emulated phone to check the main screens (screenshots go to the `phone-shots` branch), and on `main` publishes it as the latest release. Hourly edition commits don't trigger it.
 
 ### Your signing key
 
@@ -80,14 +80,14 @@ On a Mac with Xcode: `npx cap add ios`, then `node scripts/build-www.mjs && npx 
 
 ## The daily scanner
 
-`.github/workflows/daily-scan.yml` runs every day at 01:17 UTC (06:47 IST) and can be started by hand from the Actions tab (tick *dry run* to only print the picks).
+`.github/workflows/daily-scan.yml` runs every hour at :17 UTC (:47 IST) and can be started by hand from the Actions tab (tick *dry run* to only print the picks). Each run refreshes one rolling edition per day (India time): stories filed earlier that day can stay, new breakouts come in, and the rest of the week's stories stay out for 7 days. AI-written stories from earlier in the day are kept with fresh numbers, so a model writes about each repo at most once a day. A run takes about 8 minutes; the repository is public, so GitHub Actions minutes are free.
 
 It:
 
 1. Searches GitHub for each desk's topics (`scripts/desks.json`): new breakouts, established movers and small repos for the Rising Radar.
 2. Ranks by star velocity. Day-over-day velocity comes from `data/history.json`; until a repo has a day of history, its lifetime average is used (discounted for older repos).
-3. Picks up to 14 stories, at least one per desk, at most three per desk, skipping repos covered in the last 7 days (`data/covered.json`) and anything matching `excludeKeywords`.
-4. Reads each README and its most-reacted and most-discussed issues, writes the story, then commits `feed.json` and `data/` and republishes the site.
+3. Picks up to 14 stories, at least one per desk, at most three per desk, skipping repos covered on the previous 7 days (`data/covered.json`) and anything matching `excludeKeywords`.
+4. Reads each README and its most-reacted and most-discussed issues, writes the story, then commits `feed.json` and `data/` and republishes the site. Day-over-day star velocity uses `data/history.json`, which keeps a star count about every 6 hours.
 
 **AI writing is optional.** Add one of these as a repository secret (Settings → Secrets and variables → Actions):
 
