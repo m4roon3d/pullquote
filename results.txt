@@ -1,0 +1,26 @@
+PASS install
+Lead story on screen: Rea: Reverse engineer anything, Reimagin
+PASS live edition loads (a story from the edition is shown)
+PASS live edition, no offline notice
+PASS story opens
+PASS back closes the story and stays in the app
+PASS story closed after back
+PASS scan drawer opens
+PASS back closes the scan drawer and stays in the app
+PASS back closes search and stays in the app
+PASS Open on GitHub button found
+After Open on GitHub, focus:   mCurrentFocus=Window{ac33497 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}
+  mFocusedApp=ActivityRecord{533b06 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t9}
+PASS GitHub link opens in a browser tab
+PASS back returns to pullquote
+PASS alerts drawer shows notification settings
+checkbox [63,448][118,506] screen 1080x2400: 524/812 accent pixels
+PASS alerts turn on
+PASS background check scheduled
+PASS home screen widget is installed
+PASS widget fetched the top three stories
+PASS widget link opens the story
+PASS offline notice shows
+PASS edition still readable offline
+PASS back on the front page leaves the app
+PASS no script errors or crashes in logcat

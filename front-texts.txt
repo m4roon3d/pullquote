@@ -1,0 +1,241 @@
+pullquote · The daily read on open-source automation
+Skip to the stories
+Skip to the stories
+Past editions
+Search stories (/)
+Saved reading list
+Alerts and watchlist
+Toggle dark mode (d)
+Guide and shortcuts (?)
+Scan a repo
+pullquote, front page
+pullquote, front page
+pullquote
+.
+The daily read on the open-source automation boom
+Topic desks
+All14
+AI Agents3
+Social Automation1
+Content & Growth Bots1
+Local AI2
+Workflows1
+DevOps1
+Release Management1
+Mobile Apps3
+Web Apps1
+Lead story
+MOBILE APPS
+LEAD STORY
+Rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
+Rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
+Rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools
+519k stars, TypeScript code, last commit 2 days ago.
+Rea has been around 9 months and already counts 519k stars. This draft was assembled from its README and issue tracker without an AI model.
+WORTH INSTALLING
+morluto/rea
+★ 519k
++914/day
+1 min read
+At a glance
+FEATURED DISPATCHES
+13 stories
+Featured dispatches
+AI AGENTS
+Orca: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime
+Orca: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime
+Orca: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime
+229k stars, TypeScript code, last commit today.
+WATCHLIST
+Moderate
+1 min
+Save to reading list
+AI AGENTS
+Firecrawl: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else
+Firecrawl: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else
+Firecrawl: Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else
+228k stars, TypeScript code, last commit today.
+WATCHLIST
+5-Min Docker
+1 min
+Save to reading list
+AI AGENTS
+Hyperframes: Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen
+Hyperframes: Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen
+Hyperframes: Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen
+118k stars, TypeScript code, last commit today.
+WATCHLIST
+Moderate
+1 min
+Save to reading list
+SOCIAL AUTOMATION
+Stickman Video Director: AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT)
+Stickman Video Director: AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT)
+Stickman Video Director: AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT)
+16k stars, Python code, last commit yesterday.
+WORTH INSTALLING
+Dev-Only
+1 min
+Save to reading list
+MOBILE APPS
+PocketNT: Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel
+PocketNT: Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel
+PocketNT: Run Windows programs on Android without a virtual machine: ARM64 natively, x64 and 32-bit x86 with Windows' own translator. A user-mode NT kernel
+4.9k stars, C++ code, last commit today.
+WATCHLIST
+Dev-Only
+1 min
+Save to reading list
+LOCAL AI
+WeKnora: Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki
+WeKnora: Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki
+WeKnora: Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki
+40.7k stars, Go code, last commit today.
+WATCHLIST
+5-Min Docker
+1 min
+Save to reading list
+WEB APPS
+openGym: Open-source gym & body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/FitNotes. Self-host it or use it on the phone alone
+openGym: Open-source gym & body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/FitNotes. Self-host it or use it on the phone alone
+openGym: Open-source gym & body-weight tracker, now in the App Store (iPhone + Apple Watch) and as an Android APK. Plan routines, log workouts, see which muscles are trained, import from Strong/Hevy/FitNotes. Self-host it or use it on the phone alone
+28.4k stars, JavaScript code, last commit yesterday.
+WORTH INSTALLING
+5-Min Docker
+1 min
+Save to reading list
+MOBILE APPS
+Komi Store: A free, open-source app store for developers' releases on GitHub, Codeberg & Forgejo — browse, discover, and install apps with one click. Formerly GitHub Store
+Komi Store: A free, open-source app store for developers' releases on GitHub, Codeberg & Forgejo — browse, discover, and install apps with one click. Formerly GitHub Store
+Komi Store: A free, open-source app store for developers' releases on GitHub, Codeberg & Forgejo — browse, discover, and install apps with one click. Formerly GitHub Store
+29k stars, Kotlin code, last commit today.
+WATCHLIST
+Moderate
+1 min
+Save to reading list
+CONTENT & GROWTH BOTS
+MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow
+MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow
+MoneyPrinterTurbo: 利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow
+152k stars, Python code, last commit today.
+WATCHLIST
+5-Min Docker
+1 min
+Save to reading list
+LOCAL AI
+Basalt: Local inference engine optimized for NVIDIA Blackwell
+Basalt: Local inference engine optimized for NVIDIA Blackwell
+Basalt: Local inference engine optimized for NVIDIA Blackwell
+11.6k stars, C++ code, last commit today.
+WATCHLIST
+5-Min Docker
+1 min
+Save to reading list
+WORKFLOWS
+LangBot: AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica
+LangBot: AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica
+LangBot: AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica
+28.4k stars, Python code, last commit today.
+WATCHLIST
+5-Min Docker
+1 min
+Save to reading list
+DEVOPS
+Caliper: Self-hosted mobile APM (Android, iOS, Flutter & RN) in a single ~100 MiB Go binary — 6-format symbolication, Zero-Lie DDSketch CI release gates & 24-tool RBAC MCP server
+Caliper: Self-hosted mobile APM (Android, iOS, Flutter & RN) in a single ~100 MiB Go binary — 6-format symbolication, Zero-Lie DDSketch CI release gates & 24-tool RBAC MCP server
+Caliper: Self-hosted mobile APM (Android, iOS, Flutter & RN) in a single ~100 MiB Go binary — 6-format symbolication, Zero-Lie DDSketch CI release gates & 24-tool RBAC MCP server
+269 stars, Go code, last commit 4 days ago.
+WATCHLIST
+5-Min Docker
+1 min
+Save to reading list
+RELEASE MANAGEMENT
+Goreleaser: Release engineering, simplified
+Goreleaser: Release engineering, simplified
+Goreleaser: Release engineering, simplified
+16.2k stars, Go code, last commit today.
+WORTH INSTALLING
+Dev-Only
+1 min
+Save to reading list
+Rising Radar
+RISING RADAR
+under 500 stars
+01
+7shdcd77cb-ship-it/awesome-free-ai-apis
+7shdcd77cb-ship-it/awesome-free-ai-apis
+3,992+ live truth-audited free AI, Photo/Video Gen, Parsing/SERP, AI Coworkers, Sandboxes, Dev Tools & Grants across 9 departments with dail
+★ 357
++357/day
+new this week
+AI Agents
+02
+sunmodza/picgrep
+sunmodza/picgrep
+Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents.
+★ 356
++119/day
+3 days old
+AI Agents
+03
+elsyegvirre/ClipBrain
+elsyegvirre/ClipBrain
+AI-powered clipboard manager that runs 100% locally. Fix grammar, extract data, translate, and format text with one hotkey.
+★ 281
++94/day
+3 days old
+Local AI
+04
+lusor-ai/blood-phone
+lusor-ai/blood-phone
+Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/ph
+★ 479
++80/day
+6 days old
+AI Agents
+05
+xskysharma/1-wave
+xskysharma/1-wave
+1-wave 2.0.25 Premium: all your music in one app, without ads and without an account, by Aakash Sharma. Android, Android TV, Windows and Lin
+★ 437
++73/day
+6 days old
+Mobile Apps
+06
+BillMcneil7/PulseCheck-CLI
+BillMcneil7/PulseCheck-CLI
+Fast CLI tool to monitor website uptime, response latency, and SSL certificate expiration.
+★ 117
++59/day
+2 days old
+DevOps
+07
+ShintoKosei/apple-cross-action
+ShintoKosei/apple-cross-action
+Zero-Mac, zero-Xcode 5-OS Apple toolchain (macOS, iOS/iPadOS, watchOS, tvOS, visionOS) across Linux, native Windows, WSL2, Android Termux, H
+★ 354
++59/day
+6 days old
+Mobile Apps
+08
+danielwh2/dormer
+danielwh2/dormer
+A deterministic rendering engine in Rust, with WebKit views and hardware media for macOS.
+★ 494
++55/day
+9 days old
+AI Agents
+09
+BillMcneil7/PortSentry
+BillMcneil7/PortSentry
+Fast local port scanner and process inspector. Identify who owns any port and free blocked sockets in one command.
+★ 109
++55/day
+2 days old
+DevOps
+Small projects gaining stars quickly. Early, unproven, and worth a look.
+How this edition is made
+Filed automatically by the pullquote scanner from GitHub search, READMEs and the most-reacted and most-discussed issues. automatic drafts are assembled without AI. Star velocity is measured day over day where we have yesterday’s count.
+pullquote. Built from public GitHub data. Not affiliated with GitHub or any project covered.
+No. 3 · Data pulled Jan 1, 02:17 PM · Automated scan
+Past editions

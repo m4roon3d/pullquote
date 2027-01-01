@@ -1,0 +1,144 @@
+--------- beginning of main
+01-01 14:40:15.722  3529  3613 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-01 14:40:15.722  3529  3613 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-01 14:40:16.358  3529  3529 D Capacitor: Starting BridgeActivity
+01-01 14:40:16.755  3635  3670 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-01 14:40:16.755  3635  3670 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+01-01 14:40:17.235  3635  3670 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-01 14:40:17.615  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:17.620  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:17.620  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:17.620  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:17.621  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:17.621  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+--------- beginning of crash
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: FATAL EXCEPTION: UiAutomation
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: PID: 3846
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.accessibilityservice.IAccessibilityServiceConnection$Stub$Proxy.findAccessibilityNodeInfoByAccessibilityId(IAccessibilityServiceConnection.java:1229)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.findAccessibilityNodeInfoByAccessibilityId(AccessibilityInteractionClient.java:671)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.view.accessibility.AccessibilityNodeInfo.refresh(AccessibilityNodeInfo.java:1202)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache$AccessibilityNodeRefresher.refreshNode(AccessibilityCache.java:914)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache.onAccessibilityEvent(AccessibilityCache.java:296)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.onAccessibilityEvent(AccessibilityInteractionClient.java:1173)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$onAccessibilityEvent$2(AccessibilityService.java:2980)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$BK9U4O9uTvtOrxe1k6nU74w4nWg(Unknown Source:0)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda8.run(D8$$SyntheticClass:0)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:959)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:232)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: Error reporting crash
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:586)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:441)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:428)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:175)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.app.ActivityManager$3.create(ActivityManager.java:5692)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.app.ActivityManager$3.create(ActivityManager.java:5689)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:44)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:5680)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:170)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1071)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1066)
+01-01 14:40:24.229  3846  3860 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2306)
+01-01 14:40:24.231  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:24.256  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:24.258  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:24.260  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:24.261  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:24.261  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:40.629  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:46.748  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:54.617  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:40:58.914  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:04.415  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:11.850  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:11.865  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:11.865  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:11.865  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:11.865  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:28.034  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:28.035  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:28.035  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:28.035  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:36.494  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:36.501  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:36.502  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:36.502  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:36.502  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:36.502  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:40.983  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:40.991  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:40.991  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:40.991  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:40.992  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:40.992  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:41:44.195  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:09.153  2583  2583 I chromium: [INFO:chrome_browser_cloud_management_controller.cc(273)] Deferring CBCM Controller Initialization until it is unblocked.
+01-01 14:42:09.733  2583  5242 W chromium: [WARNING:ev_root_ca_metadata.cc(119)] Not implemented
+01-01 14:42:15.222  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:19.601  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:26.093  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:36.224  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.479  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.495  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.499  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.499  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.500  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.500  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.714  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.760  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.761  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.761  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.761  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:49.761  3635  3670 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:53.438  5641  5641 D Capacitor: Starting BridgeActivity
+01-01 14:42:53.499  5666  5684 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-01 14:42:53.954  5666  5684 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-01 14:42:54.002  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:54.005  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:54.006  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:54.006  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:54.006  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:42:54.006  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.098  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.120  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.125  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.126  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.126  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.126  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.320  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.382  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.382  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.382  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.383  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:02.383  5666  5684 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:08.743  5843  5865 I chromium: [0101/144308.741463:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+01-01 14:43:08.792  5843  5877 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-01 14:43:08.808  5843  5876 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.m4roon3d.pullquote/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-01 14:43:08.808  5843  5876 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-01 14:43:08.809  5843  5876 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.m4roon3d.pullquote/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-01 14:43:08.809  5843  5876 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-01 14:43:08.841  5843  5843 D Capacitor: Starting BridgeActivity
+01-01 14:43:08.909  5868  5897 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+01-01 14:43:09.174  5868  5897 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+01-01 14:43:09.351  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:09.356  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:09.356  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:09.356  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:09.356  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:09.357  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:09.562  2583  5246 W chromium: [WARNING:media_drm_origin_id_manager.cc(328)] Failed to provision origin ID
+01-01 14:43:11.676  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:11.685  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:11.685  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:11.685  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:11.685  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:11.685  5868  5897 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+01-01 14:43:21.789  5843  5843 E chromium: [ERROR:aw_browser_terminator.cc(154)] Renderer process (5868) crash detected (code -1).
