@@ -374,6 +374,7 @@ export function assembleStory(bundle, draft, { prev = null, source = 'scan', mod
     model,
     source,
     scannedAt: now.toISOString(),
+    howTo: howToUse(bundle.readme, repo),
   };
   story.readingTime = readingTime(story);
   return story;
@@ -399,4 +400,173 @@ export function techBrief(story) {
     `${story.repo}: ${story.url}`,
     `via ${SITE.name}`,
   ].join('\n');
+}
+
+/* ---------- how to use / deploy (from the README, never from a model) ---------- */
+
+const HOWTO_HEADING = /\b(install(ation|ing)?|quick ?start|getting started|get started|setup|set up|usage|how to use|run(ning)?( it| locally)?|deploy(ment|ing)?|self[- ]?host(ing|ed)?|docker|build(ing)? from source|from source)\b/i;
+const TROUBLE = /\b(can'?t|cannot|fail(s|ed|ing)?|error|trouble|issue|problem|fix|not working|uninstall|faq|known issues)\b/i;
+const HOWTO_RANK = (t) => (/quick ?start|getting started|get started/i.test(t) ? 3 : /install/i.test(t) ? 2 : 1);
+const NEED_HEADING = /\b(requirements?|prerequisites?|dependencies|before you begin|you will need|you'll need)\b/i;
+const SHELL_LANGS = new Set(['', 'bash', 'sh', 'shell', 'zsh', 'console', 'terminal', 'powershell', 'ps1', 'pwsh', 'cmd', 'bat', 'fish', 'docker', 'dockerfile']);
+const COMMAND = /^(\$\s*)?(sudo\s+)?(git clone|npm|npx|pnpm|yarn|bun|bunx|deno|pip3?|pipx|uv|uvx|poetry|conda|python3?|docker|docker-compose|podman|kubectl|helm|brew|apt(-get)?|winget|choco|scoop|cargo|go (install|run|build)|make|curl|wget|iwr|irm|cd|cp|mv|ollama|flutter|dart|composer|gem|bundle|mvn|gradle|\.\/)/i;
+const DEPLOY_HOSTS = [
+  [/^https:\/\/vercel\.com\/(new|import)/i, 'Vercel'],
+  [/^https:\/\/render\.com\/deploy/i, 'Render'],
+  [/^https:\/\/railway\.(app|com)\/(new\/)?template/i, 'Railway'],
+  [/^https:\/\/(www\.)?heroku\.com\/deploy/i, 'Heroku'],
+  [/^https:\/\/app\.netlify\.com\/start\/deploy/i, 'Netlify'],
+  [/^https:\/\/deploy\.cloud\.run/i, 'Google Cloud Run'],
+  [/^https:\/\/cloud\.digitalocean\.com\/apps\/new/i, 'DigitalOcean'],
+  [/^https:\/\/(www\.)?zeabur\.com\/templates/i, 'Zeabur'],
+  [/^https:\/\/(www\.)?koyeb\.com\/deploy/i, 'Koyeb'],
+  [/^https:\/\/portal\.azure\.com\/#create/i, 'Azure'],
+];
+const GUIDE_TEXT = /\b(install(ation)?|quick ?start|getting started|get started|setup|deploy(ment)?|docker|self[- ]?host(ing)?|configuration|usage|user guide|documentation|docs)\b/i;
+
+const plain = (s) => String(s || '')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+  .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+  .replace(/<[^>]+>/g, '')
+  .replace(/[`*_>#]/g, '')
+  .replace(/&[a-z]+;/g, ' ')
+  .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+function absUrl(href, repo) {
+  const h = String(href || '').trim();
+  if (/^https:\/\//i.test(h)) return h;
+  if (/^(#|mailto:|http:|javascript:|data:)/i.test(h) || !repo?.html_url) return null;
+  const clean = h.replace(/^\.?\//, '');
+  if (!clean || clean.includes('..')) return null;
+  return `${repo.html_url}/blob/${repo.default_branch || 'main'}/${clean}`;
+}
+
+/** Splits a README into sections with their prose lines and fenced code blocks. */
+function readmeSections(md) {
+  const sections = [{ title: '', level: 0, lines: [], blocks: [], parents: [] }];
+  const stack = [];
+  let fence = null;
+  for (const raw of String(md || '').replace(/\r/g, '').split('\n')) {
+    const cur = sections[sections.length - 1];
+    const f = raw.match(/^\s*(```+|~~~+)\s*([\w+-]*)/);
+    if (fence) {
+      if (f && f[1][0] === fence.mark[0] && f[1].length >= fence.mark.length && !f[2]) {
+        cur.blocks.push({ lang: fence.lang, code: fence.lines.join('\n'), after: cur.lines.length });
+        fence = null;
+      } else fence.lines.push(raw);
+      continue;
+    }
+    if (f) { fence = { mark: f[1], lang: f[2].toLowerCase(), lines: [] }; continue; }
+    const h = raw.match(/^\s{0,3}(#{1,4})\s+(.+?)\s*#*\s*$/) || raw.match(/^\s*<h([1-4])[^>]*>(.*?)<\/h\1>/i);
+    if (h) {
+      const level = typeof h[1] === 'string' && h[1].startsWith('#') ? h[1].length : Number(h[1]);
+      const title = plain(h[2]);
+      while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
+      sections.push({ title, level, lines: [], blocks: [], parents: stack.map((x) => x.title) });
+      stack.push({ level, title });
+      continue;
+    }
+    cur.lines.push(raw);
+  }
+  return sections;
+}
+
+function tidyCode(code) {
+  const lines = code.split('\n').map((l) => l.replace(/\s+$/, '')).filter((l, i, a) => l || (i > 0 && i < a.length - 1));
+  return lines.map((l) => l.replace(/^\$\s+/, '')).join('\n').trim();
+}
+
+function looksRunnable(block, inHowtoSection) {
+  const code = tidyCode(block.code);
+  if (!code || code.length > 700 || code.split('\n').length > 10) return false;
+  if (!SHELL_LANGS.has(block.lang) && !(inHowtoSection && ['yaml', 'yml'].includes(block.lang) && /services:|image:/.test(code))) return false;
+  const first = code.split('\n').find((l) => l.trim() && !l.trim().startsWith('#')) || '';
+  if (['yaml', 'yml'].includes(block.lang)) return true;
+  return COMMAND.test(first.trim());
+}
+
+function labelFor(section, block) {
+  // The last prose line before the block, if it reads like an instruction.
+  const before = section.lines.slice(0, block.after).map(plain).filter(Boolean);
+  const last = before[before.length - 1] || '';
+  if (last && last.length <= 140 && !/^[-|]/.test(last)) return last.replace(/:$/, '');
+  return section.title || '';
+}
+
+/**
+ * Builds the "How to use" panel from a repository's own README: requirements,
+ * up to four commands with their labels, one-click deploy buttons and links to setup guides.
+ */
+export function howToUse(readme, repo = {}) {
+  const sections = readmeSections(readme);
+  const steps = [];
+  const seen = new Set();
+  const add = (section, block) => {
+    const code = tidyCode(block.code);
+    const key = code.replace(/\s+/g, ' ');
+    if (seen.has(key) || steps.length >= 4) return;
+    seen.add(key);
+    const pos = sections.indexOf(section) * 1000 + section.blocks.indexOf(block);
+    steps.push({ label: labelFor(section, block).slice(0, 140), code, lang: block.lang || 'bash', pos });
+  };
+  const troubled = (s) => TROUBLE.test(s.title) || s.parents.some((p) => TROUBLE.test(p));
+  const howtoSections = sections
+    .map((s, i) => ({ s, i }))
+    .filter(({ s }) => HOWTO_HEADING.test(s.title) && !troubled(s))
+    .sort((a, b) => HOWTO_RANK(b.s.title) - HOWTO_RANK(a.s.title) || a.i - b.i)
+    .map(({ s }) => s);
+  for (const s of howtoSections) for (const b of s.blocks) if (looksRunnable(b, true)) add(s, b);
+  if (steps.length === 0) {
+    for (const s of sections) {
+      if (TROUBLE.test(s.title)) continue;
+      for (const b of s.blocks) if (looksRunnable(b, false) && !TROUBLE.test(labelFor(s, b))) add(s, b);
+    }
+  }
+
+  // Show the chosen commands in the README's own order.
+  steps.sort((a, b) => a.pos - b.pos).forEach((st) => { delete st.pos; });
+
+  const needs = [];
+  for (const s of sections.filter((x) => NEED_HEADING.test(x.title))) {
+    for (const l of s.lines) {
+      const m = l.match(/^\s*[-*+]\s+(.+)/) || l.match(/^\s*\d+[.)]\s+(.+)/);
+      const t = m && plain(m[1]);
+      if (t && t.length <= 90 && needs.length < 5 && !needs.includes(t)) needs.push(t);
+    }
+  }
+
+  const deploy = [];
+  const guides = [];
+  const linkRe = /\[((?:!\[[^\]]*\]\([^)]*\)|[^\]])*)\]\(\s*([^)\s]+)[^)]*\)|<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = linkRe.exec(String(readme || '')))) {
+    const href = m[2] || m[3];
+    const text = plain(m[1] ?? m[4]);
+    const url = absUrl(href, repo);
+    if (!url) continue;
+    const host = DEPLOY_HOSTS.find(([re]) => re.test(url));
+    if (host && !deploy.some((d) => d.name === host[1]) && deploy.length < 4) { deploy.push({ name: host[1], url }); continue; }
+    if (text && text.length <= 48 && !/[/\\]|\.md\b/i.test(text) && GUIDE_TEXT.test(text) && !/badge|shield/i.test(url) && !guides.some((g) => g.url === url) && guides.length < 4) {
+      guides.push({ text, url });
+    }
+  }
+
+  const all = sections.flatMap((s) => s.blocks.map((b) => b.code)).join('\n').toLowerCase();
+  const runsWith = [
+    [/docker(-| )compose|docker run|docker pull|\bimage:/, 'Docker'],
+    [/\b(npm|npx|pnpm|yarn|bun)\b/, 'Node.js'],
+    [/\b(pip3?|pipx|uv|uvx|poetry|conda)\b|python3? -m/, 'Python'],
+    [/\bbrew install\b/, 'Homebrew'],
+    [/\bcargo (install|run|build)\b/, 'Rust'],
+    [/\bgo (install|run|build)\b/, 'Go'],
+    [/\b(helm|kubectl)\b/, 'Kubernetes'],
+    [/\bollama\b/, 'Ollama'],
+    [/\bflutter\b/, 'Flutter'],
+  ].filter(([re]) => re.test(all)).map(([, name]) => name).slice(0, 5);
+
+  const docs = /^https:\/\//i.test(repo.homepage || '') ? repo.homepage : (repo.html_url ? `${repo.html_url}#readme` : null);
+  if (!steps.length && !deploy.length && !needs.length && !guides.length) return null;
+  return { steps, needs, deploy, guides, runsWith, docs };
 }

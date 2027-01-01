@@ -67,3 +67,23 @@ test('setup and desk detection', () => {
   assert.equal(guessDesk('A Flutter app for Android and iOS'), 'mobile');
   assert.equal(guessDesk('Next.js SaaS starter with a full-stack dashboard'), 'webapps');
 });
+
+test('howToUse picks setup commands, requirements and deploy buttons from the README', async () => {
+  const { howToUse } = await import('../assets/js/core.js');
+  const fs = await import('node:fs');
+  const repo = { html_url: 'https://github.com/a/b', default_branch: 'main', homepage: '' };
+  const h = howToUse(fs.readFileSync(new URL('./fixtures/readme-setup.md', import.meta.url), 'utf8'), repo);
+  assert.deepEqual(h.steps.map((s) => s.label), ['Clone the repo', 'Install dependencies', 'Run it with Docker']);
+  assert.equal(h.steps[0].code, 'git clone https://github.com/a/b\ncd b');
+  assert.ok(!h.steps.some((s) => s.code.includes('cache clean')), 'troubleshooting commands are left out');
+  assert.ok(!h.steps.some((s) => s.code.includes('"not"')), 'non-shell blocks are left out');
+  assert.deepEqual(h.needs, ['Node.js 20 or newer', 'A Postgres database']);
+  assert.deepEqual(h.deploy.map((d) => d.name), ['Vercel', 'Render']);
+  assert.equal(h.guides[0].url, 'https://github.com/a/b/blob/main/docs/deploy.md');
+  assert.deepEqual(h.runsWith, ['Docker', 'Node.js']);
+
+  const mp = howToUse(fs.readFileSync(new URL('./fixtures/readme.md', import.meta.url), 'utf8'), repo);
+  assert.equal(mp.steps[0].code, 'ollama serve\nollama pull llama3.1:8b');
+  assert.ok(!mp.steps.some((s) => s.code.includes('playsound')), 'FAQ fixes are left out');
+  assert.equal(howToUse('# Nothing here\n\nJust words.', repo), null);
+});
