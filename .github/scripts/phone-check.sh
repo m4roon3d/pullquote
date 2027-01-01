@@ -86,7 +86,9 @@ tap "/^Toggle dark mode/" && sleep 1
 # External link opens outside the app
 tap "/$(printf %s "$HEADLINE" | sed 's/[][\.*^$()+?{}|/]/./g')/" && sleep 3
 scrolltap "/Open on GitHub/"; ok "Open on GitHub button found" $?
-sleep 6
+# The browser can take a while to start the first time.
+for i in $(seq 1 10); do sleep 2; focused | grep "mCurrentFocus" | grep -q "$PKG/.*MainActivity" || break; done
+sleep 2
 F="$(focused)"; echo "After Open on GitHub, focus: $F" >> "$R"
 shot 07-open-github
 echo "$F" | grep "mCurrentFocus" | grep -vq "$PKG/.*MainActivity\|nexuslauncher"; ok "GitHub link opens in a browser tab" $? "$F"
