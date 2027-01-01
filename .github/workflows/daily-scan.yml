@@ -23,7 +23,8 @@ permissions:
   actions: write   # lets the run queue the next hourly run
 
 concurrency:
-  group: daily-scan
+  # Dry runs get their own group so they never queue behind, or replace, a real scan.
+  group: daily-scan-${{ inputs.dry_run && 'dry' || 'live' }}
   cancel-in-progress: false
 
 jobs:
