@@ -37,5 +37,6 @@
   "langbot-app/LangBot": "2027-01-01",
   "caliper-apm/caliper": "2027-01-01",
   "goreleaser/goreleaser": "2027-01-01",
-  "future-agi/trajectdb": "2027-01-01"
+  "future-agi/trajectdb": "2027-01-01",
+  "growthbook/growthbook": "2027-01-01"
 }

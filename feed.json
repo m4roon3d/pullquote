@@ -1,7 +1,7 @@
 {
   "edition": {
     "date": "2027-01-01",
-    "generatedAt": "2027-01-01T16:17:10.357Z",
+    "generatedAt": "2027-01-01T17:17:34.865Z",
     "kind": "scan",
     "issueNo": 3,
     "method": "Filed automatically by the pullquote scanner from GitHub search, READMEs and the most-reacted and most-discussed issues. automatic drafts are assembled without AI. Star velocity is measured day over day where we have yesterday’s count."
@@ -62,7 +62,7 @@
         "verdict": "Worth Installing",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 1047,
+          "perDay": 1109,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-30T17:27:47Z",
@@ -70,9 +70,9 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 519091,
-        "forks": 122506,
-        "openIssues": 1117,
+        "stars": 519153,
+        "forks": 122515,
+        "openIssues": 1120,
         "createdAt": "2026-04-14T00:51:32Z",
         "pushedAt": "2026-12-30T17:27:47Z",
         "ageDays": 263,
@@ -81,7 +81,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [
           {
@@ -117,8 +117,8 @@
       "homepage": "https://orca.dev",
       "desk": "agents",
       "headline": "Orca: Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime",
-      "subhead": "229k stars, TypeScript code, last commit today.",
-      "hook": "Orca has been around 10 months and already counts 229k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "subhead": "230k stars, TypeScript code, last commit today.",
+      "hook": "Orca has been around 10 months and already counts 230k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: 中文 · 日本語 · 한국어 · Español · Français · Português · Türkçe · Русский · Українська",
         "Setup looks moderate: a package-manager install, then configuration. It is licensed MIT, with 15.4k open issues and pull requests.",
@@ -153,26 +153,26 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 1625,
+          "perDay": 1698,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T16:23:02Z",
+        "lastCommit": "2027-01-01T17:24:38Z",
         "license": "MIT",
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 229463,
-        "forks": 15029,
-        "openIssues": 15352,
+        "stars": 229536,
+        "forks": 15035,
+        "openIssues": 15365,
         "createdAt": "2026-03-17T03:28:57Z",
-        "pushedAt": "2027-01-01T16:23:02Z",
+        "pushedAt": "2027-01-01T17:24:38Z",
         "ageDays": 291,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [
           {
@@ -270,26 +270,26 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 953,
+          "perDay": 1018,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T16:04:26Z",
+        "lastCommit": "2027-01-01T16:36:40Z",
         "license": "AGPL-3.0",
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 227989,
-        "forks": 11902,
-        "openIssues": 1319,
+        "stars": 228054,
+        "forks": 11906,
+        "openIssues": 1321,
         "createdAt": "2024-04-15T21:02:29Z",
-        "pushedAt": "2027-01-01T16:04:26Z",
+        "pushedAt": "2027-01-01T16:36:40Z",
         "ageDays": 991,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [
           {
@@ -410,26 +410,26 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 542,
+          "perDay": 559,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T16:22:49Z",
+        "lastCommit": "2027-01-01T17:21:46Z",
         "license": "Apache-2.0",
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 118032,
-        "forks": 11580,
+        "stars": 118049,
+        "forks": 11585,
         "openIssues": 265,
         "createdAt": "2026-03-10T01:51:06Z",
-        "pushedAt": "2027-01-01T16:22:49Z",
+        "pushedAt": "2027-01-01T17:21:46Z",
         "ageDays": 298,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [
           {
@@ -484,7 +484,7 @@
       "hook": "PocketNT is new and counts 5k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: PocketNT is a user-mode NT kernel. It loads unmodified Windows programs and Microsoft's own DLLs",
-        "Setup looks developer-only: expect to read the code before it runs. It is licensed GPL-3.0, with 314 open issues and pull requests.",
+        "Setup looks developer-only: expect to read the code before it runs. It is licensed GPL-3.0, with 330 open issues and pull requests.",
         "The issue tracker’s loudest threads are about errors in everyday use and sign-in and auth breakage. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -540,7 +540,7 @@
         "verdict": "Watchlist",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 984,
+          "perDay": 1025,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T14:20:05Z",
@@ -548,9 +548,9 @@
         "language": "C++"
       },
       "stats": {
-        "stars": 5009,
-        "forks": 362,
-        "openIssues": 314,
+        "stars": 5050,
+        "forks": 373,
+        "openIssues": 330,
         "createdAt": "2026-12-26T01:02:34Z",
         "pushedAt": "2027-01-01T14:20:05Z",
         "ageDays": 7,
@@ -559,7 +559,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [],
         "needs": [],
@@ -599,7 +599,7 @@
         "verdict": "Worth Installing",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 238,
+          "perDay": 246,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-31T04:02:18Z",
@@ -607,8 +607,8 @@
         "language": "Python"
       },
       "stats": {
-        "stars": 16019,
-        "forks": 2623,
+        "stars": 16027,
+        "forks": 2624,
         "openIssues": 0,
         "createdAt": "2026-08-03T07:44:33Z",
         "pushedAt": "2026-12-31T04:02:18Z",
@@ -618,7 +618,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [],
         "needs": [],
@@ -694,7 +694,7 @@
         "verdict": "Worth Installing",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 120,
+          "perDay": 126,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T02:00:10Z",
@@ -702,8 +702,8 @@
         "language": "JavaScript"
       },
       "stats": {
-        "stars": 28443,
-        "forks": 3946,
+        "stars": 28449,
+        "forks": 3947,
         "openIssues": 680,
         "createdAt": "2026-07-18T20:41:24Z",
         "pushedAt": "2027-01-01T02:00:10Z",
@@ -713,7 +713,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [
           {
@@ -813,26 +813,26 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 340,
+          "perDay": 355,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T16:19:21Z",
+        "lastCommit": "2027-01-01T17:25:07Z",
         "license": "Apache-2.0",
         "language": "Kotlin"
       },
       "stats": {
-        "stars": 29056,
+        "stars": 29071,
         "forks": 1063,
         "openIssues": 67,
         "createdAt": "2025-11-21T13:03:23Z",
-        "pushedAt": "2027-01-01T16:19:21Z",
+        "pushedAt": "2027-01-01T17:25:07Z",
         "ageDays": 406,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [
           {
@@ -923,7 +923,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 300,
+          "perDay": 311,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T15:28:51Z",
@@ -931,8 +931,8 @@
         "language": "Go"
       },
       "stats": {
-        "stars": 40674,
-        "forks": 5877,
+        "stars": 40685,
+        "forks": 5880,
         "openIssues": 1670,
         "createdAt": "2025-07-22T08:01:23Z",
         "pushedAt": "2027-01-01T15:28:51Z",
@@ -942,7 +942,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [
           {
@@ -990,7 +990,7 @@
       "hook": "Basalt has been around 3 months and already counts 11.6k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Basalt is a local inference engine for large language models: Qwen3.8-Flash-Next, DeepSeek-V4.1-Flash, Qwen3.8-27B, Qwen4-35B-A3B, Qwen3.6-35B-A3B (opt-in), Hy4.1-flash, Hy4-flash, Inkling 2 Mini, ERNIE-5.5-Flash, Gemma 4, GLM-5.3-Flash, Mistral 5 Nano and Muse Glimmer 1.5. It runs",
-        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 538 open issues and pull requests.",
+        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 546 open issues and pull requests.",
         "The issue tracker’s loudest threads are about memory and hardware limits and sign-in and auth breakage. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -1046,26 +1046,26 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 212,
+          "perDay": 224,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T15:57:12Z",
+        "lastCommit": "2027-01-01T17:25:00Z",
         "license": "MIT",
         "language": "C++"
       },
       "stats": {
-        "stars": 11588,
-        "forks": 2051,
-        "openIssues": 538,
+        "stars": 11600,
+        "forks": 2056,
+        "openIssues": 546,
         "createdAt": "2026-10-06T22:17:02Z",
-        "pushedAt": "2027-01-01T15:57:12Z",
+        "pushedAt": "2027-01-01T17:25:00Z",
         "ageDays": 87,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [
           {
@@ -1121,7 +1121,7 @@
       "hook": "LangBot has been around 4 years and already counts 28.4k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Bring AI assistants into Slack, Discord, Telegram, WeChat, QQ, Lark and other chat apps to look after your community, take routine work off your team and answer customer questions. Open source: host it yourself or use it online.",
-        "Setup looks quick: the README offers a Docker route. It is licensed Apache-2.0, with 197 open issues and pull requests.",
+        "Setup looks quick: the README offers a Docker route. It is licensed Apache-2.0, with 199 open issues and pull requests.",
         "The issue tracker’s loudest threads are about errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -1177,26 +1177,26 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 156,
+          "perDay": 163,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T16:20:57Z",
+        "lastCommit": "2027-01-01T17:22:42Z",
         "license": "Apache-2.0",
         "language": "Python"
       },
       "stats": {
-        "stars": 28407,
-        "forks": 2660,
-        "openIssues": 197,
+        "stars": 28414,
+        "forks": 2661,
+        "openIssues": 199,
         "createdAt": "2022-12-07T08:48:02Z",
-        "pushedAt": "2027-01-01T16:20:57Z",
+        "pushedAt": "2027-01-01T17:22:42Z",
         "ageDays": 1486,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [
           {
@@ -1315,7 +1315,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 94,
+          "perDay": 101,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T02:27:56Z",
@@ -1323,8 +1323,8 @@
         "language": "Python"
       },
       "stats": {
-        "stars": 151708,
-        "forks": 24559,
+        "stars": 151715,
+        "forks": 24560,
         "openIssues": 124,
         "createdAt": "2024-03-11T02:57:34Z",
         "pushedAt": "2027-01-01T02:27:56Z",
@@ -1334,7 +1334,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [
           {
@@ -1369,60 +1369,53 @@
       "rank": 12
     },
     {
-      "id": "future-agi-trajectdb",
-      "repo": "future-agi/trajectdb",
-      "url": "https://github.com/future-agi/trajectdb",
-      "homepage": "https://future-agi.github.io/trajectdb/",
+      "id": "caliper-apm-caliper",
+      "repo": "caliper-apm/caliper",
+      "url": "https://github.com/caliper-apm/caliper",
+      "homepage": "https://caliper-apm.github.io/caliper/",
       "desk": "devops",
-      "headline": "Trajectdb: Petabyte-scale Rust database for AI agent trajectories, voice/multimodal telemetry, 2000-attr wide traces, cognitive memory, MCP, and RLVR/evals",
-      "subhead": "620 stars, Rust code, last commit 2 days ago.",
-      "hook": "Trajectdb is new and counts 620 stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "headline": "Caliper: Self-hosted mobile APM (Android, iOS, Flutter & RN) in a single ~100 MiB Go binary — 6-format symbolication, Zero-Lie DDSketch CI release gates & 24-tool RBAC MCP server",
+      "subhead": "279 stars, Go code, last commit 4 days ago.",
+      "hook": "Caliper is new and counts 279 stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
-        "In its own words: Standard ANSI PostgreSQL & ClickHouse SQL natively extended with trajectory pattern matching (`TRAJECTORY`), execution forensics (`SHOW TREE`, `SHOW TIMELINE`, `DIFF TRAJECTORIES`, `REPLAY`, `ANALYZE CACHE`), hybrid BM25 + vector `RRF(...)`, and zero-ETL Parquet/Iceberg joins — running embedded, in the browser (`",
-        "Setup looks quick: the README offers a Docker route. It is licensed Apache-2.0, with 54 open issues and pull requests.",
+        "In its own words: Track stability, responsiveness, resource usage and success rates for key user actions.",
+        "Setup looks quick: the README offers a Docker route. It is under a custom or unstated licence, with 0 open issues and pull requests.",
         "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
       ],
       "tags": [],
       "fieldNotes": {
-        "praise": [
-          {
-            "text": "Users are invested enough to ask for more: “MCP: support protocol revision 2026-07-28 on /mcp (keeping current clients working)” (0 reactions).",
-            "issue": 13,
-            "url": "https://github.com/future-agi/trajectdb/issues/13",
-            "state": "open"
-          }
-        ],
+        "praise": [],
         "friction": []
       },
       "scorecard": {
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 89,
+          "perDay": 93,
           "basis": "since last scan"
         },
-        "lastCommit": "2026-12-30T09:49:33Z",
-        "license": "Apache-2.0",
-        "language": "Rust"
+        "lastCommit": "2026-12-28T15:43:45Z",
+        "license": "Custom",
+        "language": "Go"
       },
       "stats": {
-        "stars": 620,
-        "forks": 18,
-        "openIssues": 54,
-        "createdAt": "2026-12-14T13:27:06Z",
-        "pushedAt": "2026-12-30T09:49:33Z",
-        "ageDays": 18,
-        "pushedDays": 2
+        "stars": 279,
+        "forks": 48,
+        "openIssues": 0,
+        "createdAt": "2026-11-25T13:25:09Z",
+        "pushedAt": "2026-12-28T15:43:45Z",
+        "ageDays": 37,
+        "pushedDays": 4
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
+      "scannedAt": "2027-01-01T17:17:34.865Z",
       "howTo": {
         "steps": [
           {
-            "label": "Verify a signed compliance bundle, stop the local node, and run an offline BLAKE3 backup + verification",
-            "code": "curl -fsS http://127.0.0.1:4318/api/v1/security/attestation-key -o \"$work/attestation_pk.json\"\ntrajectdb verify-compliance --url http://127.0.0.1:4318 --public-key \"$work/attestation_pk.json\" > \"$work/verification.txt\"\ngrep \"^Signature Verified:\" \"$work/verification.txt\"\nkill \"$pid\"\nwait \"$pid\" || true\nunset pid\ntrajectdb backup --data-dir \"$work/data\" --out \"$work/backup\"\ntrajectdb verify-backup --backup \"$work/backup\"",
+            "label": "Use Bash, Go 1.23+, Node.js 22.13+ and npm. The first-event checks also use Python 3.9+. Clone the repository and choose a starting point.",
+            "code": "git clone https://github.com/caliper-apm/caliper.git\ncd caliper",
             "lang": "bash"
           }
         ],
@@ -1430,102 +1423,136 @@
         "deploy": [],
         "guides": [
           {
-            "text": "Docs",
-            "url": "https://future-agi.github.io/trajectdb/"
+            "text": "Self-host",
+            "url": "https://github.com/caliper-apm/caliper/blob/main/docs/self-hosting.md"
           },
           {
-            "text": "Installation",
-            "url": "https://github.com/future-agi/trajectdb/blob/main/docs/getting-started/installation.md"
+            "text": "Android emulator quickstart",
+            "url": "https://github.com/caliper-apm/caliper/blob/main/docs/first-event.md#android"
           },
           {
-            "text": "Quickstart",
-            "url": "https://github.com/future-agi/trajectdb/blob/main/docs/getting-started/quickstart.md"
-          },
-          {
-            "text": "Production Deployment",
-            "url": "https://github.com/future-agi/trajectdb/blob/main/docs/operations/production-deployment.md"
+            "text": "iOS Simulator quickstart",
+            "url": "https://github.com/caliper-apm/caliper/blob/main/docs/first-event.md#ios"
           }
         ],
-        "runsWith": [
-          "Docker",
-          "Node.js",
-          "Homebrew"
-        ],
-        "docs": "https://future-agi.github.io/trajectdb/"
+        "runsWith": [],
+        "docs": "https://caliper-apm.github.io/caliper/"
       },
       "readingTime": 1,
       "rank": 13
     },
     {
-      "id": "goreleaser-goreleaser",
-      "repo": "goreleaser/goreleaser",
-      "url": "https://github.com/goreleaser/goreleaser",
-      "homepage": "https://goreleaser.com",
+      "id": "growthbook-growthbook",
+      "repo": "growthbook/growthbook",
+      "url": "https://github.com/growthbook/growthbook",
+      "homepage": "https://www.growthbook.io",
       "desk": "release",
-      "headline": "Goreleaser: Release engineering, simplified",
-      "subhead": "16.2k stars, Go code, last commit today.",
-      "hook": "Goreleaser has been around 10 years and already counts 16.2k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "headline": "Growthbook: Open Source Feature Flags, Experimentation, and Product Analytics",
+      "subhead": "8.8k stars, TypeScript code, last commit yesterday.",
+      "hook": "Growthbook has been around 6 years and counts 8.8k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
-        "In its own words: We handle the complexities of releasing so you can focus in building what really",
-        "Setup looks developer-only: expect to read the code before it runs. It is licensed MIT, with 53 open issues and pull requests.",
-        "The issue tracker’s loudest threads are about container and deployment issues. Read the Field Notes before you put it near anything that matters."
+        "In its own words: Open Source Feature Flags, Experimentation, and Product Analytics",
+        "Setup looks quick: the README offers a Docker route. It is under a custom or unstated licence, with 1k open issues and pull requests.",
+        "The issue tracker’s loudest threads are about sign-in and auth breakage and errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
       "fieldNotes": {
         "praise": [
           {
-            "text": "Shipped after community demand: “Packaging and uploading MSI installer for Windows” drew 36 reactions before it closed.",
-            "issue": 1295,
-            "url": "https://github.com/goreleaser/goreleaser/issues/1295",
+            "text": "Shipped after community demand: “React 19 support” drew 71 reactions before it closed.",
+            "issue": 3430,
+            "url": "https://github.com/growthbook/growthbook/issues/3430",
             "state": "closed"
           },
           {
-            "text": "Shipped after community demand: “Release to GitLab” drew 21 reactions before it closed.",
-            "issue": 110,
-            "url": "https://github.com/goreleaser/goreleaser/issues/110",
+            "text": "Shipped after community demand: “Self-hosted SSO (enterprise feature)” drew 9 reactions before it closed.",
+            "issue": 88,
+            "url": "https://github.com/growthbook/growthbook/issues/88",
             "state": "closed"
           },
           {
-            "text": "Shipped after community demand: “add google/ko as brand new builder engine for building and pushing container images” drew 22 reactions before it closed.",
-            "issue": 2556,
-            "url": "https://github.com/goreleaser/goreleaser/issues/2556",
+            "text": "Shipped after community demand: “Add ability to link multiple projects to a single SDK connection” drew 8 reactions before it closed.",
+            "issue": 1400,
+            "url": "https://github.com/growthbook/growthbook/issues/1400",
             "state": "closed"
           }
         ],
         "friction": [
           {
-            "text": "“changelog.ai: add a generic OpenAI-compatible endpoint option” (open, 3 comments).",
-            "issue": 7308,
-            "url": "https://github.com/goreleaser/goreleaser/issues/7308",
+            "text": "“Allow changes to the pre-launch checklist at the Project or Environment scopes” (closed, 2 comments).",
+            "issue": 4119,
+            "url": "https://github.com/growthbook/growthbook/issues/4119",
+            "state": "closed"
+          },
+          {
+            "text": "“Feature flags can't be assigned to multiple projects.” (closed, 10 comments).",
+            "issue": 1461,
+            "url": "https://github.com/growthbook/growthbook/issues/1461",
+            "state": "closed"
+          },
+          {
+            "text": "“Feature flag updates not reflected unless app is restarted (Streaming not working)” (open, 7 comments).",
+            "issue": 4031,
+            "url": "https://github.com/growthbook/growthbook/issues/4031",
+            "state": "open"
+          },
+          {
+            "text": "Sign-in and auth breakage: “- unexpected token 'export' using with Bun and Sveltekit” (open, 14 comments).",
+            "issue": 2237,
+            "url": "https://github.com/growthbook/growthbook/issues/2237",
             "state": "open"
           }
         ]
       },
       "scorecard": {
-        "verdict": "Worth Installing",
-        "setup": "Dev-Only",
+        "verdict": "Watchlist",
+        "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 4,
+          "perDay": 5,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T08:13:43Z",
-        "license": "MIT",
-        "language": "Go"
+        "lastCommit": "2026-12-31T22:16:06Z",
+        "license": "Custom",
+        "language": "TypeScript"
       },
       "stats": {
-        "stars": 16234,
-        "forks": 1260,
-        "openIssues": 53,
-        "createdAt": "2016-12-21T17:13:39Z",
-        "pushedAt": "2027-01-01T08:13:43Z",
-        "ageDays": 3663,
-        "pushedDays": 0
+        "stars": 8790,
+        "forks": 960,
+        "openIssues": 1026,
+        "createdAt": "2021-05-07T23:11:51Z",
+        "pushedAt": "2026-12-31T22:16:06Z",
+        "ageDays": 2065,
+        "pushedDays": 1
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T16:17:10.357Z",
-      "howTo": null,
+      "scannedAt": "2027-01-01T17:17:34.865Z",
+      "howTo": {
+        "steps": [
+          {
+            "label": "Or run it yourself with",
+            "code": "git clone https://github.com/growthbook/growthbook.git\ncd growthbook\ndocker compose up -d",
+            "lang": "sh"
+          }
+        ],
+        "needs": [],
+        "deploy": [],
+        "guides": [
+          {
+            "text": "Self-Hosting Instructions",
+            "url": "https://docs.growthbook.io/self-host"
+          },
+          {
+            "text": "GrowthBook Docs",
+            "url": "https://docs.growthbook.io"
+          }
+        ],
+        "runsWith": [
+          "Docker"
+        ],
+        "docs": "https://www.growthbook.io"
+      },
       "readingTime": 1,
       "rank": 14
     }
@@ -1536,10 +1563,10 @@
       "url": "https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis",
       "desk": "agents",
       "line": "3,992+ live truth-audited free AI, Photo/Video Gen, Parsing/SERP, AI Coworkers, Sandboxes, Dev Tools & Grants across 9 departments with dail",
-      "stars": 363,
-      "perDay": 363,
+      "stars": 368,
+      "perDay": 368,
       "createdAt": "2027-01-01T09:25:23Z",
-      "pushedAt": "2027-01-01T16:08:11Z",
+      "pushedAt": "2027-01-01T16:50:12Z",
       "license": "MIT"
     },
     {
@@ -1547,8 +1574,8 @@
       "url": "https://github.com/sunmodza/picgrep",
       "desk": "agents",
       "line": "Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents.",
-      "stars": 371,
-      "perDay": 124,
+      "stars": 387,
+      "perDay": 129,
       "createdAt": "2026-12-29T18:36:56Z",
       "pushedAt": "2027-01-01T09:05:34Z",
       "license": "MIT"
@@ -1558,7 +1585,7 @@
       "url": "https://github.com/deaconblue5/GunRun",
       "desk": "mobile",
       "line": "Fan project that recompiles the Metal Slug games into native PC programs, with widescreen, 60fps, HDR and training tools in one launcher. No",
-      "stars": 412,
+      "stars": 413,
       "perDay": 103,
       "createdAt": "2026-12-28T12:21:36Z",
       "pushedAt": "2027-01-01T15:20:35Z",
@@ -1576,22 +1603,11 @@
       "license": "MIT"
     },
     {
-      "repo": "lusor-ai/blood-phone",
-      "url": "https://github.com/lusor-ai/blood-phone",
-      "desk": "agents",
-      "line": "Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/ph",
-      "stars": 496,
-      "perDay": 83,
-      "createdAt": "2026-12-26T14:32:09Z",
-      "pushedAt": "2026-12-31T14:31:38Z",
-      "license": "MIT"
-    },
-    {
       "repo": "xskysharma/1-wave",
       "url": "https://github.com/xskysharma/1-wave",
       "desk": "mobile",
       "line": "1-wave 2.0.25 Premium: all your music in one app, without ads and without an account, by Aakash Sharma. Android, Android TV, Windows and Lin",
-      "stars": 439,
+      "stars": 440,
       "perDay": 73,
       "createdAt": "2026-12-26T19:04:09Z",
       "pushedAt": "2027-01-01T05:04:48Z",
@@ -1605,7 +1621,7 @@
       "stars": 357,
       "perDay": 60,
       "createdAt": "2026-12-26T19:36:23Z",
-      "pushedAt": "2027-01-01T16:04:30Z",
+      "pushedAt": "2027-01-01T17:16:46Z",
       "license": "Apache-2.0"
     },
     {
@@ -1624,10 +1640,21 @@
       "url": "https://github.com/danielwh2/dormer",
       "desk": "agents",
       "line": "A deterministic rendering engine in Rust, with WebKit views and hardware media for macOS.",
-      "stars": 494,
+      "stars": 495,
       "perDay": 55,
       "createdAt": "2026-12-23T23:44:10Z",
       "pushedAt": "2026-12-31T18:01:18Z",
+      "license": "MIT"
+    },
+    {
+      "repo": "BillMcneil7/PortSentry",
+      "url": "https://github.com/BillMcneil7/PortSentry",
+      "desk": "devops",
+      "line": "Fast local port scanner and process inspector. Identify who owns any port and free blocked sockets in one command.",
+      "stars": 109,
+      "perDay": 55,
+      "createdAt": "2026-12-30T09:19:57Z",
+      "pushedAt": "2026-12-30T10:21:24Z",
       "license": "MIT"
     }
   ],
@@ -1637,7 +1664,7 @@
         "kind": "model",
         "id": "TelegramMessenger/TinyASR",
         "url": "https://huggingface.co/TelegramMessenger/TinyASR",
-        "likes": 4030,
+        "likes": 4054,
         "downloads": 284439,
         "task": "automatic-speech-recognition"
       },
@@ -1645,7 +1672,7 @@
         "kind": "model",
         "id": "openbmb/MiniCPM-o-5_5",
         "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-        "likes": 1022,
+        "likes": 1029,
         "downloads": 6204,
         "task": "any-to-any"
       },
@@ -1653,7 +1680,7 @@
         "kind": "model",
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-        "likes": 12768,
+        "likes": 12777,
         "downloads": 657885,
         "task": "image-text-to-text"
       },
@@ -1661,31 +1688,31 @@
         "kind": "model",
         "id": "sand-ai/MAGI-2",
         "url": "https://huggingface.co/sand-ai/MAGI-2",
-        "likes": 713,
+        "likes": 714,
         "downloads": 3198,
         "task": "text-to-video"
       },
       {
         "kind": "model",
-        "id": "FermionResearch/Neutrino-2",
-        "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-        "likes": 1263,
-        "downloads": 22745,
-        "task": "text-generation"
-      },
-      {
-        "kind": "model",
         "id": "neuphonic/neutts-mini-1",
         "url": "https://huggingface.co/neuphonic/neutts-mini-1",
-        "likes": 1049,
+        "likes": 1051,
         "downloads": 24637,
         "task": "text-to-speech"
       },
       {
         "kind": "model",
+        "id": "FermionResearch/Neutrino-2",
+        "url": "https://huggingface.co/FermionResearch/Neutrino-2",
+        "likes": 1265,
+        "downloads": 22745,
+        "task": "text-generation"
+      },
+      {
+        "kind": "model",
         "id": "meta-models/Muse-Glimmer-1.5-30B",
         "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-        "likes": 2628,
+        "likes": 2632,
         "downloads": 120281,
         "task": "image-text-to-text"
       },
@@ -1693,7 +1720,7 @@
         "kind": "model",
         "id": "unsloth/Qwen4-35B-A3B-GGUF",
         "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-        "likes": 5501,
+        "likes": 5506,
         "downloads": 53237403,
         "task": "image-text-to-text"
       },
@@ -1701,7 +1728,7 @@
         "kind": "space",
         "id": "OpenEvals/local-llm-leaderboard",
         "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
-        "likes": 1765,
+        "likes": 1769,
         "downloads": null,
         "task": "static"
       },
@@ -1709,7 +1736,7 @@
         "kind": "space",
         "id": "Poij3012/Myspace",
         "url": "https://huggingface.co/spaces/Poij3012/Myspace",
-        "likes": 536,
+        "likes": 539,
         "downloads": null,
         "task": "gradio"
       },
@@ -1717,7 +1744,7 @@
         "kind": "space",
         "id": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
         "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
-        "likes": 500,
+        "likes": 503,
         "downloads": null,
         "task": "gradio"
       },
@@ -1733,7 +1760,7 @@
         "kind": "space",
         "id": "mrfakename/tinyasr",
         "url": "https://huggingface.co/spaces/mrfakename/tinyasr",
-        "likes": 109,
+        "likes": 110,
         "downloads": null,
         "task": "static"
       },
@@ -1752,7 +1779,7 @@
         "title": "Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
         "url": "https://github.com/sunmodza/picgrep",
         "hnUrl": "https://news.ycombinator.com/item?id=51129845",
-        "points": 219,
+        "points": 221,
         "comments": 42,
         "createdAt": "2026-12-31T07:55:34Z",
         "github": true
@@ -1772,8 +1799,8 @@
         "title": "Plan all 12 months on one screen like a wall calendar, no scrolling",
         "url": "https://github.com/ianchitdas/Cadence",
         "hnUrl": "https://news.ycombinator.com/item?id=51145206",
-        "points": 62,
-        "comments": 19,
+        "points": 73,
+        "comments": 26,
         "createdAt": "2027-01-01T10:46:35Z",
         "github": true
       },
@@ -1782,7 +1809,7 @@
         "title": "Raxis – I rebuilt PyTorch's core to understand how it works",
         "url": "https://github.com/pgmesa/raxis",
         "hnUrl": "https://news.ycombinator.com/item?id=51119028",
-        "points": 52,
+        "points": 53,
         "comments": 2,
         "createdAt": "2026-12-30T14:05:21Z",
         "github": true
@@ -1792,7 +1819,7 @@
         "title": "PhotoBomb3D – Print any image and fold it into a 3D cube",
         "url": "https://henrygetz.github.io/PhotoBomb3D/",
         "hnUrl": "https://news.ycombinator.com/item?id=51143447",
-        "points": 47,
+        "points": 49,
         "comments": 5,
         "createdAt": "2027-01-01T06:00:27Z",
         "github": false
@@ -1813,7 +1840,7 @@
         "url": "https://vnymay.github.io/Manicule/",
         "hnUrl": "https://news.ycombinator.com/item?id=51145721",
         "points": 33,
-        "comments": 12,
+        "comments": 13,
         "createdAt": "2027-01-01T11:50:41Z",
         "github": false
       },
@@ -1828,6 +1855,6 @@
         "github": true
       }
     ],
-    "fetchedAt": "2027-01-01T16:17:10.357Z"
+    "fetchedAt": "2027-01-01T17:17:34.865Z"
   }
 }
