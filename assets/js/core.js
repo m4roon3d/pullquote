@@ -211,7 +211,12 @@ export function starVelocity(stars, ageDays, prev) {
 export function heuristicStory(bundle) {
   const { repo, readme, issues } = bundle;
   const name = prettyName(repo.name);
-  const desc = (repo.description || '').replace(/\s+/g, ' ').trim();
+  // Descriptions sometimes carry a link ("Discord: https://…"); drop the sentences that do.
+  const rawDesc = (repo.description || '').replace(/\s+/g, ' ').trim();
+  const URL_RE = /(?:https?:\/\/|www\.)\S+/i;
+  const kept = rawDesc.split(/(?<=[.!?])\s+/).filter((x) => !URL_RE.test(x)).join(' ');
+  const desc = (kept || rawDesc.replace(new RegExp(URL_RE.source, 'gi'), ''))
+    .replace(/\s*\([^)]*$/, '').replace(/[\s,;:|–-]+$/, '').trim();
   const desk = guessDesk(`${desc} ${cleanReadme(readme, 3000)}`, repo.topics || []);
   const ageDays = daysBetween(repo.created_at) || 1;
   const pushedDays = daysBetween(repo.pushed_at);
@@ -224,7 +229,7 @@ export function heuristicStory(bundle) {
 
   return {
     desk,
-    headline: desc ? `${name}: ${stripEmoji(desc).replace(/\.$/, '')}` : `${name} is climbing GitHub. Here is what it does`,
+    headline: desc ? `${name}: ${stripEmoji(desc).replace(new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[:–-]\\s*`, 'i'), '').replace(/\.$/, '')}` : `${name} is climbing GitHub. Here is what it does`,
     subhead: `${formatCount(repo.stargazers_count)} stars, ${repo.language || 'mixed-language'} code, last commit ${freshnessLabel(pushedDays).toLowerCase()}.`,
     hook: `${name} ${ageDays < 60 ? 'is new' : 'has been around ' + freshnessLabel(ageDays).replace(' ago', '')} and ${repo.stargazers_count > 10000 ? 'already counts' : 'counts'} ${formatCount(repo.stargazers_count)} stars. This draft was assembled from its README and issue tracker without an AI model.`,
     dispatch: [

@@ -591,3 +591,6 @@ button.edition:hover #edition-label { text-decoration: underline; text-underline
 .w-meta a { color: var(--ink-2); }
 .empty.small { padding: 16px 0; text-align: left; font-size: 14px; }
 #btn-alerts { position: relative; }
+
+/* Long tokens (links, package names) in headlines wrap instead of running off the screen. */
+.hero h2, .card h3, #r-headline, .rh { overflow-wrap: break-word; }

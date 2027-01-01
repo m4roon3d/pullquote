@@ -107,3 +107,9 @@ test('lookalikeCheck flags copies of known products but not the real makers', as
   const fresh = { full_name: 'newacct/stickman', name: 'stickman', description: 'Video director', homepage: 'https://newacct.github.io/stickman', stargazers_count: 400, forks_count: 30 };
   assert.equal(lookalikeCheck(fresh, { owner: young, ownerRepos: burst, brands, now }), null, 'a new account alone is not a lookalike');
 });
+
+test('automatic headlines leave out links from the description', () => {
+  const b = (d) => ({ repo: { name: 'rea', full_name: 'm/rea', description: d, stargazers_count: 10, created_at: '2026-01-01', pushed_at: '2026-12-01' }, readme: '', issues: [] });
+  assert.equal(heuristicStory(b('Rea: Reverse engineer anything. Discord: https://discord.gg/x')).headline, 'Rea: Reverse engineer anything');
+  assert.equal(heuristicStory(b('A fast tool (see www.x.com/docs)')).headline, 'Rea: A fast tool');
+});
