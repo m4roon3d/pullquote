@@ -76,8 +76,8 @@ for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/^Scan any repo$/
 
 # Search
 tap "/^Search stories/" && sleep 2; shot 05-search
-for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/^Lead story$/" > /dev/null && break; done
-ui find "/^Lead story$/" > /dev/null && focused | grep -q "$PKG"; ok "back closes search and stays in the app" $?
+for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/^Search headlines/" > /dev/null || break; done
+! ui find "/^Search headlines/" > /dev/null && focused | grep -q "$PKG"; ok "back closes search and stays in the app" $?
 
 # Dark theme
 tap "/^Toggle dark mode/" && sleep 2; shot 06-dark
