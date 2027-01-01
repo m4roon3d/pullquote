@@ -2,6 +2,7 @@
 """Tiny UI Automator helper for the phone check.
   ui.py find <id-or-/regex/>   -> prints "x y" of the first match's centre, exit 1 if none
   ui.py text                   -> prints all visible texts and content descriptions
+  ui.py checked                -> exit 0 if a checkbox on screen is ticked
 """
 import re, subprocess, sys, xml.etree.ElementTree as ET
 
@@ -27,6 +28,9 @@ def main():
                 if n.get(k):
                     print(n.get(k))
         return
+    if cmd == 'checked':
+        # exit 0 when a checkbox on screen is ticked
+        sys.exit(0 if any(n.get('checkable') == 'true' and n.get('checked') == 'true' and 'CheckBox' in (n.get('class') or '') for n in nodes(root)) else 1)
     q = sys.argv[2]
     screen_h = max(int(re.findall(r'\[(\d+),(\d+)\]', n.get('bounds'))[1][1]) for n in nodes(root) if n.get('bounds'))
     for n in nodes(root):

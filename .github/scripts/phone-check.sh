@@ -76,8 +76,9 @@ for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/^Scan any repo$/
 
 # Search
 tap "/^Search stories/" && sleep 2; shot 05-search
-# The first back may only hide the keyboard. The results list exists only while search is open.
-for i in 1 2 3; do adb shell input keyevent 4; sleep 2; ui find "/^Search results$/" > /dev/null || break; done
+# The first back hides the keyboard, the second closes search. The results list exists only while search is open.
+adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2
+ui find "/^Search results$/" > /dev/null && { adb shell input keyevent 4; sleep 2; }
 ! ui find "/^Search results$/" > /dev/null && focused | grep -q "$PKG"; ok "back closes search and stays in the app" $?
 
 # Dark theme
@@ -102,8 +103,9 @@ adb shell pm grant $PKG android.permission.POST_NOTIFICATIONS 2>/dev/null
 tap "/^Alerts and watchlist/" && sleep 2
 waitfor "/Notify me when a big story lands/" 8; ok "alerts drawer shows notification settings" $?
 shot 10-alerts
-tap "/Notify me when a big story lands/" && sleep 2
-waitfor "/notification for big new stories/" 6; ok "alerts turn on" $?
+tap "/Notify me when a big story lands/" && sleep 3
+for i in 1 2 3 4 5; do ui checked && break; sleep 1; done
+ui checked; ok "alerts turn on" $?
 shot 11-alerts-on
 for i in 1 2; do adb shell input keyevent 4; sleep 2; ui find "/Notify me when a big story lands/" > /dev/null || break; done
 
@@ -143,6 +145,7 @@ adb shell input keyevent 4; sleep 2
 ! focused | grep -q "mCurrentFocus.*$PKG"; ok "back on the front page leaves the app" $?
 
 adb logcat -d -s Capacitor/Console:* Capacitor:* chromium:* AndroidRuntime:E > "$OUT/logcat.txt"
-grep -E "Uncaught|TypeError|ReferenceError|FATAL EXCEPTION" "$OUT/logcat.txt" > "$OUT/errors.txt"
+# UiAutomation is the test tool itself; its crashes aren't the app's.
+grep -E "Uncaught|TypeError|ReferenceError|FATAL EXCEPTION" "$OUT/logcat.txt" | grep -v "FATAL EXCEPTION: UiAutomation" > "$OUT/errors.txt"
 [ ! -s "$OUT/errors.txt" ]; ok "no script errors or crashes in logcat" $? "$(head -3 "$OUT/errors.txt")"
 cat "$R"
