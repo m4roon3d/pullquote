@@ -54,6 +54,7 @@ async function setup(ctxOpts, { gemini = false } = {}) {
   await ctx.route('https://api.github.com/**', (route) => {
     const u = route.request().url();
     if (u.includes('/readme')) return route.fulfill({ status: 200, body: mock('readme.md'), contentType: 'text/plain' });
+    if (u.includes('/releases/latest')) return route.fulfill({ status: 200, body: JSON.stringify({ tag_name: 'v2.4.0', name: 'v2.4.0', html_url: 'https://github.com/example/releases/tag/v2.4.0', published_at: new Date(Date.now() - 3 * 864e5).toISOString() }), contentType: 'application/json' });
     if (u.includes('/search/issues')) return route.fulfill({ status: 200, body: mock('issues.json'), contentType: 'application/json' });
     if (/\/repos\/[^/]+\/[^/]+$/.test(u)) return route.fulfill({ status: 200, body: mock('repo.json'), contentType: 'application/json' });
     return route.fulfill({ status: 404, body: '{}' });
@@ -212,6 +213,7 @@ const shot = (page, name, full = false) => page.screenshot({ path: `${OUT}/${nam
   await page.waitForSelector('#alerts[open] .watch-items li');
   await page.waitForFunction(() => !document.querySelector('.w-stars').textContent.includes('Loading'), null, { timeout: 5000 }).catch(() => {});
   ok('watchlist shows stars', (await page.textContent('.w-stars')).includes('★'), await page.textContent('.w-stars'));
+  ok('watchlist shows latest release', (await page.textContent('.w-release')).includes('v2.4.0'), await page.textContent('.w-release'));
   ok('alerts say app only on web', !(await page.isHidden('#alerts-web')) && await page.isHidden('#alerts-native'));
   await page.fill('#watch-input', 'https://github.com/ollama/ollama');
   await page.click('#watch-form button');
