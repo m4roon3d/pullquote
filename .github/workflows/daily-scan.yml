@@ -1,12 +1,18 @@
 name: Hourly scan
 
 on:
+  # GitHub's scheduler has not started this workflow reliably, so each run also queues the
+  # next one (the "next" job below). The cron stays as a backup; duplicate runs skip themselves.
   schedule:
-    - cron: '17 * * * *'   # every hour at :17 (xx:47 IST); GitHub can start scheduled runs a few minutes late
+    - cron: '17 * * * *'   # every hour at :17 (xx:47 IST)
   workflow_dispatch:
     inputs:
       dry_run:
         description: 'Only print what would be picked'
+        type: boolean
+        default: false
+      chain:
+        description: 'Queued by the previous run (skips if the edition is fresh)'
         type: boolean
         default: false
 
@@ -14,6 +20,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write   # lets the run queue the next hourly run
 
 concurrency:
   group: daily-scan
@@ -38,6 +45,8 @@ jobs:
           OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
           AI_MODEL: ${{ vars.AI_MODEL }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          # Timed runs skip if another run updated the edition in the last 35 minutes.
+          SKIP_IF_FRESH_MIN: ${{ (github.event_name == 'schedule' || inputs.chain) && '35' || '' }}
         run: node scripts/daily-scan.mjs
       - name: Check feed.json
         run: node scripts/check-feed.mjs
@@ -60,3 +69,30 @@ jobs:
     needs: scan
     if: needs.scan.outputs.changed == 'true'
     uses: ./.github/workflows/pages.yml
+
+  next:
+    # Queue the next hourly run unless one is already waiting. This keeps updates going
+    # even when GitHub's scheduler doesn't start the workflow.
+    needs: [scan, publish]
+    if: always() && !inputs.dry_run && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Wait for the next :17 past the hour (UTC)
+        run: |
+          now=$(date -u +%s)
+          next=$(( (now / 3600 + 1) * 3600 + 17 * 60 ))
+          wait=$(( next - now ))
+          [ $wait -gt 3600 ] && wait=$(( wait - 3600 ))
+          [ $wait -lt 300 ] && wait=$(( wait + 3600 ))
+          echo "Next scan in $(( wait / 60 )) minutes"
+          sleep $wait
+      - name: Queue the next scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          others=$(gh api "repos/${{ github.repository }}/actions/workflows/daily-scan.yml/runs?per_page=20" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.status == \"queued\" or .status == \"in_progress\" or .status == \"waiting\" or .status == \"pending\")] | length")
+          if [ "$others" != "0" ]; then echo "Another scan is already queued or running; not queuing one."; exit 0; fi
+          gh workflow run daily-scan.yml --repo "${{ github.repository }}" --ref main -f chain=true
+          echo "Queued the next scan."

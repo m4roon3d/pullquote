@@ -19,7 +19,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME || un
 async function setup(ctxOpts, { gemini = false } = {}) {
   const ctx = await browser.newContext(ctxOpts);
   // Pin the edition to the launch fixture so the checks don't depend on the hourly scan.
-  await ctx.route(/\/feed\.json(\?.*)?$/, (route) => route.fulfill({ status: 200, body: mock('feed.json'), contentType: 'application/json' }));
+  ctx.feedBody = mock('feed.json');
+  await ctx.route(/\/feed\.json(\?.*)?$/, (route) => route.fulfill({ status: 200, body: ctx.feedBody, contentType: 'application/json' }));
   await ctx.route('https://api.github.com/**', (route) => {
     const u = route.request().url();
     if (u.includes('/readme')) return route.fulfill({ status: 200, body: mock('readme.md'), contentType: 'text/plain' });
@@ -44,6 +45,23 @@ async function setup(ctxOpts, { gemini = false } = {}) {
   page.on('console', (m) => { if (m.type() === 'error' && !/fonts\.g/.test(m.text())) errors.push(`${ctxOpts.viewport.width} console: ${m.text()}`); });
   if (gemini) await page.addInitScript(() => localStorage.setItem('pullquote.settings', JSON.stringify({ provider: 'gemini', apiKey: 'test-key', model: '', baseUrl: '', githubToken: '' })));
   return { ctx, page };
+}
+
+// A newer edition: one extra story and a later timestamp.
+function newerFeed() {
+  const f = JSON.parse(mock('feed.json'));
+  f.edition.generatedAt = new Date().toISOString();
+  f.stories.push({ ...f.stories[1], id: 'fresh-story', repo: 'example/fresh', headline: 'A fresh story from the next hourly scan', rank: 99 });
+  return JSON.stringify(f);
+}
+async function pullDown(page) {
+  await page.evaluate(async () => {
+    const t = (y) => new Touch({ identifier: 1, target: document.body, clientX: 180, clientY: y });
+    const fire = (type, y) => window.dispatchEvent(new TouchEvent(type, { touches: y == null ? [] : [t(y)], changedTouches: [t(y ?? 400)], bubbles: true, cancelable: true }));
+    fire('touchstart', 120);
+    for (let y = 140; y <= 420; y += 40) fire('touchmove', y);
+    fire('touchend', null);
+  });
 }
 
 const shot = (page, name, full = false) => page.screenshot({ path: `${OUT}/${name}.png`, fullPage: full });
@@ -178,6 +196,29 @@ for (const [w, h] of [[390, 844], [360, 740]]) {
   ok(`${w} no sideways scroll`, overflow <= 0, `overflow ${overflow}`);
   await shot(page, `phone${w}-front`);
   await shot(page, `phone${w}-front-full`, true);
+  if (w === 390) {
+    // Pull down to refresh: same edition, then a newer one.
+    await pullDown(page);
+    await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('up to date'), null, { timeout: 5000 }).catch(() => {});
+    ok('pull: up to date', (await page.textContent('#toast')).includes('up to date'));
+    ctx.feedBody = newerFeed();
+    await pullDown(page);
+    await page.waitForFunction(() => document.querySelector('#toast').textContent.includes('1 new story'), null, { timeout: 5000 }).catch(() => {});
+    ok('pull: new story arrives', (await page.textContent('#toast')).includes('1 new story'));
+    ok('pull: new story on the page', (await page.textContent('#front')).includes('A fresh story from the next hourly scan'));
+    // While scrolled down, an automatic update waits behind the New stories button.
+    ctx.feedBody = mock('feed.json').replace('"generatedAt": "', '"generatedAt": "2099-');
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await page.waitForSelector('#new-pill:not([hidden])', { timeout: 5000 }).catch(() => {});
+    ok('new stories button shows', !(await page.isHidden('#new-pill')));
+    await shot(page, 'phone390-new-pill');
+    await page.tap('#new-pill');
+    await page.waitForTimeout(600);
+    ok('new stories button applies the update', await page.isHidden('#new-pill'));
+    ctx.feedBody = mock('feed.json');
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
   await page.tap('.hero h2 a');
   await page.waitForSelector('#reader[open]');
   await shot(page, `phone${w}-reader`);

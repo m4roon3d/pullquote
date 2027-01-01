@@ -232,6 +232,12 @@ function recordHistory(repos) {
 }
 
 async function main() {
+  const freshMin = Number(process.env.SKIP_IF_FRESH_MIN || 0);
+  const age = (Date.now() - Date.parse(prevFeed.edition?.generatedAt || 0)) / 60000;
+  if (freshMin && age < freshMin) {
+    log(`edition is ${Math.round(age)} minutes old; skipping this timed run`);
+    return;
+  }
   log(`scan start, AI: ${ai ? ai.provider + ' ' + ai.model : 'none (automatic drafts)'}, token: ${token ? 'yes' : 'no'}`);
   const { pool, radarPool } = await gather();
   log(`candidates ${pool.size}, radar pool ${radarPool.size}`);

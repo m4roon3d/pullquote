@@ -26,7 +26,9 @@ async function getJson(url, timeoutMs) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { cache: 'no-cache', signal: ctl.signal });
+    // A changing query skips GitHub's CDN cache, which can hold an old edition for ~10 minutes.
+    const busted = url + (url.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 30000);
+    const res = await fetch(busted, { cache: 'no-store', signal: ctl.signal });
     if (!res.ok) throw new Error(String(res.status));
     const feed = await res.json();
     if (!Array.isArray(feed?.stories)) throw new Error('bad feed');
@@ -48,12 +50,13 @@ function cached() {
  */
 export async function loadFeed() {
   if (!isNative) return { feed: await getJson('feed.json', 15000), offline: false };
-  for (const url of LIVE_FEEDS) {
-    try {
-      const feed = await getJson(url, 8000);
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify(feed)); } catch {}
-      return { feed, offline: false };
-    } catch { /* try the next source */ }
+  // Ask both copies at once and keep the newer one: the site can lag GitHub by a few minutes.
+  const live = (await Promise.allSettled(LIVE_FEEDS.map((u) => getJson(u, 9000))))
+    .filter((r) => r.status === 'fulfilled').map((r) => r.value)
+    .sort((a, b) => stamp(b).localeCompare(stamp(a)));
+  if (live.length) {
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(live[0])); } catch {}
+    return { feed: live[0], offline: false };
   }
   const saved = cached();
   let bundled = null;
@@ -118,7 +121,7 @@ if (isNative) {
     let hiddenAt = 0;
     app.addListener('appStateChange', ({ isActive }) => {
       if (!isActive) { hiddenAt = Date.now(); return; }
-      if (hiddenAt && Date.now() - hiddenAt > 15 * 60 * 1000) resumeHandler?.();
+      if (hiddenAt && Date.now() - hiddenAt > 2 * 60 * 1000) resumeHandler?.();
     });
   }
 }

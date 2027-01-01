@@ -22,6 +22,8 @@
 </head>
 <body>
   <a class="skip" href="#front">Skip to the stories</a>
+  <div class="ptr" id="ptr" aria-hidden="true"><svg class="ptr-icon" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg><span class="ptr-spin"></span></div>
+  <button class="new-pill" id="new-pill" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>New stories</span></button>
 
   <header class="masthead" id="top">
     <div class="bar wrap">
@@ -33,6 +35,9 @@
         <button class="icon-btn" id="btn-saved" aria-label="Saved reading list" title="Reading list">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>
           <span class="count" id="saved-count" hidden>0</span>
+        </button>
+        <button class="icon-btn desk-only" id="btn-refresh" aria-label="Check for new stories (r)" title="Refresh ( r )">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
         </button>
         <button class="icon-btn" id="btn-theme" aria-label="Toggle dark mode (d)" title="Theme ( d )">
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -204,6 +209,7 @@
       <ul class="keys kbd-only">
         <li><kbd>/</kbd> Search</li>
         <li><kbd>d</kbd> Light or dark (otherwise it follows your device)</li>
+        <li><kbd>r</kbd> Check for new stories</li>
         <li><kbd>s</kbd> Scan a repo</li>
         <li><kbd>j</kbd> <kbd>k</kbd> Next or previous story</li>
         <li><kbd>b</kbd> Save the open story</li>
