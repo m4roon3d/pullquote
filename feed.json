@@ -1,7 +1,7 @@
 {
   "edition": {
     "date": "2027-01-02",
-    "generatedAt": "2027-01-01T21:17:08.431Z",
+    "generatedAt": "2027-01-01T22:17:13.342Z",
     "kind": "scan",
     "issueNo": 4,
     "method": "Filed automatically by the pullquote scanner from GitHub search, READMEs and the most-reacted and most-discussed issues. automatic drafts are assembled without AI. Star velocity is measured day over day where we have yesterday’s count."
@@ -50,7 +50,7 @@
         "verdict": "Worth Installing",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 567,
+          "perDay": 599,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T14:54:31Z",
@@ -58,8 +58,8 @@
         "language": "Python"
       },
       "stats": {
-        "stars": 168014,
-        "forks": 16206,
+        "stars": 168046,
+        "forks": 16210,
         "openIssues": 2156,
         "createdAt": "2026-04-03T15:49:07Z",
         "pushedAt": "2027-01-01T14:54:31Z",
@@ -69,7 +69,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": {
         "steps": [
           {
@@ -118,7 +118,7 @@
       "hook": "ECC has been around 12 months and already counts 333k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Use the guided setup or native plugin commands. Both install the same `ecc@ecc` plugin. Choose one and do not stack a full manual Claude install on top.",
-        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 347 open issues and pull requests.",
+        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 348 open issues and pull requests.",
         "The issue tracker’s loudest threads are about installation and dependency trouble and errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -168,7 +168,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 573,
+          "perDay": 590,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T14:37:42Z",
@@ -176,9 +176,9 @@
         "language": "JavaScript"
       },
       "stats": {
-        "stars": 333107,
-        "forks": 48448,
-        "openIssues": 347,
+        "stars": 333124,
+        "forks": 48452,
+        "openIssues": 348,
         "createdAt": "2026-01-18T00:51:51Z",
         "pushedAt": "2027-01-01T14:37:42Z",
         "ageDays": 349,
@@ -187,7 +187,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": {
         "steps": [
           {
@@ -308,7 +308,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 555,
+          "perDay": 565,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T20:50:53Z",
@@ -316,8 +316,8 @@
         "language": "JavaScript"
       },
       "stats": {
-        "stars": 116749,
-        "forks": 8011,
+        "stars": 116759,
+        "forks": 8013,
         "openIssues": 361,
         "createdAt": "2026-04-15T05:27:37Z",
         "pushedAt": "2027-01-01T20:50:53Z",
@@ -327,7 +327,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": {
         "steps": [
           {
@@ -441,7 +441,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 328,
+          "perDay": 327,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-31T15:02:19Z",
@@ -449,8 +449,8 @@
         "language": "Dart"
       },
       "stats": {
-        "stars": 75241,
-        "forks": 5025,
+        "stars": 75240,
+        "forks": 5026,
         "openIssues": 164,
         "createdAt": "2023-08-15T07:47:22Z",
         "pushedAt": "2026-12-31T15:02:19Z",
@@ -460,7 +460,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": {
         "steps": [
           {
@@ -553,7 +553,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 210,
+          "perDay": 220,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T16:15:34Z",
@@ -561,8 +561,8 @@
         "language": "Rust"
       },
       "stats": {
-        "stars": 139092,
-        "forks": 22967,
+        "stars": 139102,
+        "forks": 22969,
         "openIssues": 325,
         "createdAt": "2020-09-28T15:36:08Z",
         "pushedAt": "2027-01-01T16:15:34Z",
@@ -572,7 +572,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": {
         "steps": [
           {
@@ -658,7 +658,7 @@
         "verdict": "Worth Installing",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 85,
+          "perDay": 86,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T07:00:17Z",
@@ -666,8 +666,8 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 31930,
-        "forks": 4695,
+        "stars": 31931,
+        "forks": 4696,
         "openIssues": 125,
         "createdAt": "2026-02-27T18:57:41Z",
         "pushedAt": "2027-01-01T07:00:17Z",
@@ -677,7 +677,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": {
         "steps": [
           {
@@ -750,7 +750,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 111,
+          "perDay": 112,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T17:05:06Z",
@@ -758,7 +758,7 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 216237,
+        "stars": 216238,
         "forks": 62087,
         "openIssues": 1211,
         "createdAt": "2019-06-22T09:24:21Z",
@@ -769,7 +769,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": {
         "steps": [
           {
@@ -888,7 +888,7 @@
       "stats": {
         "stars": 132252,
         "forks": 11278,
-        "openIssues": 1858,
+        "openIssues": 1859,
         "createdAt": "2023-01-04T12:43:27Z",
         "pushedAt": "2027-01-01T19:46:46Z",
         "ageDays": 1458,
@@ -897,89 +897,10 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": null,
       "readingTime": 1,
       "rank": 8
-    },
-    {
-      "id": "localmaxxer-localmaxxer",
-      "repo": "LocalMaxxer/LocalMaxxer",
-      "url": "https://github.com/LocalMaxxer/LocalMaxxer",
-      "homepage": "https://LocalMaxxer.org",
-      "desk": "local",
-      "headline": "LocalMaxxer: Qwen 4 at 100 tok/s and DeepSeek V4.1 at 30 tok/s on an 8 GB GPU. Private, offline and free. Rust + Vulkan engine for Windows, Mac and Linux",
-      "subhead": "1.7k stars, Rust code, last commit 2 days ago.",
-      "hook": "LocalMaxxer is new and counts 1.7k stars. This draft was assembled from its README and issue tracker without an AI model.",
-      "dispatch": [
-        "In its own words: LocalMaxxer: Qwen 4 At 100 tok/s And DeepSeek V4.1 At 30 tok/s On An 8 GB GPU",
-        "Setup looks moderate: a package-manager install, then configuration. It is licensed MIT, with 114 open issues and pull requests.",
-        "The issue tracker’s loudest threads are about errors in everyday use and memory and hardware limits. Read the Field Notes before you put it near anything that matters."
-      ],
-      "tags": [],
-      "fieldNotes": {
-        "praise": [
-          {
-            "text": "Shipped after community demand: “add support for custom model type like .gguf .strata etc and add support for loading custom model download…” drew 2 reactions before it closed.",
-            "issue": 28,
-            "url": "https://github.com/LocalMaxxer/LocalMaxxer/issues/28",
-            "state": "closed"
-          }
-        ],
-        "friction": [
-          {
-            "text": "Errors in everyday use: “Video rendering always fails: Rendering stopped responding” (open, 3 comments).",
-            "issue": 18,
-            "url": "https://github.com/LocalMaxxer/LocalMaxxer/issues/18",
-            "state": "open"
-          },
-          {
-            "text": "Memory and hardware limits: “DeepSeek V4.1 Flash crashes at 100% GTT usage – 26 tok/s after one-line workaround, but OOM persists” (open, 2 comments).",
-            "issue": 24,
-            "url": "https://github.com/LocalMaxxer/LocalMaxxer/issues/24",
-            "state": "open"
-          },
-          {
-            "text": "“Whsiper Large V3 Turbo not working” (open, 3 comments).",
-            "issue": 6,
-            "url": "https://github.com/LocalMaxxer/LocalMaxxer/issues/6",
-            "state": "open"
-          },
-          {
-            "text": "“Model cannot see images” (open, 3 comments).",
-            "issue": 40,
-            "url": "https://github.com/LocalMaxxer/LocalMaxxer/issues/40",
-            "state": "open"
-          }
-        ]
-      },
-      "scorecard": {
-        "verdict": "Watchlist",
-        "setup": "Moderate",
-        "velocity": {
-          "perDay": 192,
-          "basis": "since last scan"
-        },
-        "lastCommit": "2026-12-30T21:44:32Z",
-        "license": "MIT",
-        "language": "Rust"
-      },
-      "stats": {
-        "stars": 1681,
-        "forks": 209,
-        "openIssues": 114,
-        "createdAt": "2026-12-15T10:48:42Z",
-        "pushedAt": "2026-12-30T21:44:32Z",
-        "ageDays": 17,
-        "pushedDays": 2
-      },
-      "method": "heuristic",
-      "model": null,
-      "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
-      "howTo": null,
-      "readingTime": 1,
-      "rank": 9
     },
     {
       "id": "zhouxiaoka-autoclip",
@@ -1036,7 +957,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 58,
+          "perDay": 61,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T16:50:18Z",
@@ -1044,7 +965,7 @@
         "language": "Python"
       },
       "stats": {
-        "stars": 25853,
+        "stars": 25856,
         "forks": 3190,
         "openIssues": 23,
         "createdAt": "2025-07-08T04:51:15Z",
@@ -1055,7 +976,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": {
         "steps": [
           {
@@ -1093,6 +1014,85 @@
         "docs": "https://autoclip.tv/"
       },
       "readingTime": 1,
+      "rank": 9
+    },
+    {
+      "id": "localmaxxer-localmaxxer",
+      "repo": "LocalMaxxer/LocalMaxxer",
+      "url": "https://github.com/LocalMaxxer/LocalMaxxer",
+      "homepage": "https://LocalMaxxer.org",
+      "desk": "local",
+      "headline": "LocalMaxxer: Qwen 4 at 100 tok/s and DeepSeek V4.1 at 30 tok/s on an 8 GB GPU. Private, offline and free. Rust + Vulkan engine for Windows, Mac and Linux",
+      "subhead": "1.7k stars, Rust code, last commit 2 days ago.",
+      "hook": "LocalMaxxer is new and counts 1.7k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: LocalMaxxer: Qwen 4 At 100 tok/s And DeepSeek V4.1 At 30 tok/s On An 8 GB GPU",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed MIT, with 114 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about errors in everyday use and memory and hardware limits. Read the Field Notes before you put it near anything that matters."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [
+          {
+            "text": "Shipped after community demand: “add support for custom model type like .gguf .strata etc and add support for loading custom model download…” drew 2 reactions before it closed.",
+            "issue": 28,
+            "url": "https://github.com/LocalMaxxer/LocalMaxxer/issues/28",
+            "state": "closed"
+          }
+        ],
+        "friction": [
+          {
+            "text": "Errors in everyday use: “Video rendering always fails: Rendering stopped responding” (open, 3 comments).",
+            "issue": 18,
+            "url": "https://github.com/LocalMaxxer/LocalMaxxer/issues/18",
+            "state": "open"
+          },
+          {
+            "text": "Memory and hardware limits: “DeepSeek V4.1 Flash crashes at 100% GTT usage – 26 tok/s after one-line workaround, but OOM persists” (open, 2 comments).",
+            "issue": 24,
+            "url": "https://github.com/LocalMaxxer/LocalMaxxer/issues/24",
+            "state": "open"
+          },
+          {
+            "text": "“Whsiper Large V3 Turbo not working” (open, 3 comments).",
+            "issue": 6,
+            "url": "https://github.com/LocalMaxxer/LocalMaxxer/issues/6",
+            "state": "open"
+          },
+          {
+            "text": "“Model cannot see images” (open, 3 comments).",
+            "issue": 40,
+            "url": "https://github.com/LocalMaxxer/LocalMaxxer/issues/40",
+            "state": "open"
+          }
+        ]
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Moderate",
+        "velocity": {
+          "perDay": 195,
+          "basis": "since last scan"
+        },
+        "lastCommit": "2026-12-30T21:44:32Z",
+        "license": "MIT",
+        "language": "Rust"
+      },
+      "stats": {
+        "stars": 1684,
+        "forks": 210,
+        "openIssues": 114,
+        "createdAt": "2026-12-15T10:48:42Z",
+        "pushedAt": "2026-12-30T21:44:32Z",
+        "ageDays": 17,
+        "pushedDays": 2
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
+      "howTo": null,
+      "readingTime": 1,
       "rank": 10
     },
     {
@@ -1102,11 +1102,11 @@
       "homepage": "atomic.chat",
       "desk": "local",
       "headline": "Atomic-Chat: Atomic is a Local AI app and inference engine for agents. Run open-weight LLMs locally — private, 100% offline on your computer. QWEN. DeepSeek. Gemma. Muse",
-      "subhead": "5.3k stars, TypeScript code, last commit 2 days ago.",
-      "hook": "Atomic-Chat has been around 9 months and counts 5.3k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "subhead": "5.4k stars, TypeScript code, last commit 2 days ago.",
+      "hook": "Atomic-Chat has been around 9 months and counts 5.4k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Local AI app and inference engine for agents. Run open-weight LLMs locally — private, on your machine.",
-        "Setup looks moderate: a package-manager install, then configuration. It is under a custom or unstated licence, with 167 open issues and pull requests.",
+        "Setup looks moderate: a package-manager install, then configuration. It is under a custom or unstated licence, with 168 open issues and pull requests.",
         "The issue tracker’s loudest threads are about installation and dependency trouble and errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -1156,7 +1156,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 116,
+          "perDay": 121,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-31T01:34:55Z",
@@ -1164,9 +1164,9 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 5349,
-        "forks": 488,
-        "openIssues": 167,
+        "stars": 5354,
+        "forks": 489,
+        "openIssues": 168,
         "createdAt": "2026-03-31T08:03:09Z",
         "pushedAt": "2026-12-31T01:34:55Z",
         "ageDays": 277,
@@ -1175,7 +1175,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": {
         "steps": [
           {
@@ -1229,17 +1229,17 @@
       "rank": 11
     },
     {
-      "id": "chayanforyou-openscanner",
-      "repo": "chayanforyou/OpenScanner",
-      "url": "https://github.com/chayanforyou/OpenScanner",
-      "homepage": null,
-      "desk": "mobile",
-      "headline": "OpenScanner: A free, open source alternative to paid scanner apps. Scan, clean up, edit and share documents on Android and iOS, fully offline. No account, no ads",
-      "subhead": "200 stars, Kotlin code, last commit today.",
-      "hook": "OpenScanner is new and counts 200 stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "id": "julia-cox-openllmetry",
+      "repo": "julia-cox/openllmetry",
+      "url": "https://github.com/julia-cox/openllmetry",
+      "homepage": "https://julia-cox.github.io/openllmetry/",
+      "desk": "devops",
+      "headline": "Openllmetry: Captures OpenTelemetry traces, metrics and logs from LLM applications and exports them to observability backends with Openllmetry",
+      "subhead": "678 stars, Rust code, last commit yesterday.",
+      "hook": "Openllmetry is new and counts 678 stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
-        "In its own words: A free, open source alternative to paid scanner apps, for Android and iOS.",
-        "Setup looks developer-only: expect to read the code before it runs. It is licensed GPL-3.0, with 4 open issues and pull requests.",
+        "In its own words: Openllmetry, OpenTelemetry for LLMs, trace export, Windows observability",
+        "Setup looks developer-only: expect to read the code before it runs. It is under a custom or unstated licence, with 0 open issues and pull requests.",
         "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
       ],
       "tags": [],
@@ -1251,7 +1251,61 @@
         "verdict": "Watchlist",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 200,
+          "perDay": 101,
+          "basis": "since last scan"
+        },
+        "lastCommit": "2026-12-31T19:25:10Z",
+        "license": "Custom",
+        "language": "Rust"
+      },
+      "stats": {
+        "stars": 678,
+        "forks": 0,
+        "openIssues": 0,
+        "createdAt": "2026-12-22T23:24:08Z",
+        "pushedAt": "2026-12-31T19:25:10Z",
+        "ageDays": 10,
+        "pushedDays": 1
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
+      "howTo": null,
+      "readingTime": 1,
+      "rank": 12
+    },
+    {
+      "id": "chayanforyou-openscanner",
+      "repo": "chayanforyou/OpenScanner",
+      "url": "https://github.com/chayanforyou/OpenScanner",
+      "homepage": null,
+      "desk": "mobile",
+      "headline": "OpenScanner: A free, open source alternative to paid scanner apps. Scan, clean up, edit and share documents on Android and iOS, fully offline. No account, no ads",
+      "subhead": "237 stars, Kotlin code, last commit today.",
+      "hook": "OpenScanner is new and counts 237 stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: A free, open source alternative to paid scanner apps, for Android and iOS.",
+        "Setup looks developer-only: expect to read the code before it runs. It is licensed GPL-3.0, with 6 open issues and pull requests.",
+        "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [],
+        "friction": [
+          {
+            "text": "“Image from gallery can't load” (open, 0 comments).",
+            "issue": 5,
+            "url": "https://github.com/chayanforyou/OpenScanner/issues/5",
+            "state": "open"
+          }
+        ]
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Dev-Only",
+        "velocity": {
+          "perDay": 119,
           "basis": "average since launch"
         },
         "lastCommit": "2027-01-01T19:13:05Z",
@@ -1259,18 +1313,18 @@
         "language": "Kotlin"
       },
       "stats": {
-        "stars": 200,
-        "forks": 31,
-        "openIssues": 4,
+        "stars": 237,
+        "forks": 34,
+        "openIssues": 6,
         "createdAt": "2026-12-31T10:15:46Z",
         "pushedAt": "2027-01-01T19:13:05Z",
-        "ageDays": 1,
+        "ageDays": 2,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": {
         "steps": [
           {
@@ -1290,53 +1344,6 @@
         "runsWith": [],
         "docs": "https://github.com/chayanforyou/OpenScanner#readme"
       },
-      "readingTime": 1,
-      "rank": 12
-    },
-    {
-      "id": "julia-cox-openllmetry",
-      "repo": "julia-cox/openllmetry",
-      "url": "https://github.com/julia-cox/openllmetry",
-      "homepage": "https://julia-cox.github.io/openllmetry/",
-      "desk": "devops",
-      "headline": "Openllmetry: Captures OpenTelemetry traces, metrics and logs from LLM applications and exports them to observability backends with Openllmetry",
-      "subhead": "672 stars, Rust code, last commit yesterday.",
-      "hook": "Openllmetry is new and counts 672 stars. This draft was assembled from its README and issue tracker without an AI model.",
-      "dispatch": [
-        "In its own words: Openllmetry, OpenTelemetry for LLMs, trace export, Windows observability",
-        "Setup looks developer-only: expect to read the code before it runs. It is under a custom or unstated licence, with 0 open issues and pull requests.",
-        "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
-      ],
-      "tags": [],
-      "fieldNotes": {
-        "praise": [],
-        "friction": []
-      },
-      "scorecard": {
-        "verdict": "Watchlist",
-        "setup": "Dev-Only",
-        "velocity": {
-          "perDay": 95,
-          "basis": "since last scan"
-        },
-        "lastCommit": "2026-12-31T19:25:10Z",
-        "license": "Custom",
-        "language": "Rust"
-      },
-      "stats": {
-        "stars": 672,
-        "forks": 0,
-        "openIssues": 0,
-        "createdAt": "2026-12-22T23:24:08Z",
-        "pushedAt": "2026-12-31T19:25:10Z",
-        "ageDays": 10,
-        "pushedDays": 1
-      },
-      "method": "heuristic",
-      "model": null,
-      "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
-      "howTo": null,
       "readingTime": 1,
       "rank": 13
     },
@@ -1411,7 +1418,7 @@
       "stats": {
         "stars": 24946,
         "forks": 8201,
-        "openIssues": 4585,
+        "openIssues": 4584,
         "createdAt": "2018-02-09T11:12:01Z",
         "pushedAt": "2027-01-01T11:11:34Z",
         "ageDays": 3248,
@@ -1420,7 +1427,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-01T21:17:08.431Z",
+      "scannedAt": "2027-01-01T22:17:13.342Z",
       "howTo": {
         "steps": [],
         "needs": [],
@@ -1448,10 +1455,10 @@
       "url": "https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis",
       "desk": "agents",
       "line": "3,992+ live truth-audited free AI, Photo/Video Gen, Parsing/SERP, AI Coworkers, Sandboxes, Dev Tools & Grants across 9 departments with dail",
-      "stars": 375,
-      "perDay": 375,
+      "stars": 376,
+      "perDay": 376,
       "createdAt": "2027-01-01T09:25:23Z",
-      "pushedAt": "2027-01-01T18:52:59Z",
+      "pushedAt": "2027-01-01T22:11:53Z",
       "license": "MIT"
     },
     {
@@ -1459,8 +1466,8 @@
       "url": "https://github.com/harshabuddala/bloodytube",
       "desk": "mobile",
       "line": "YouTube and YouTube Music in one small, fast app for Mac, Android and Linux. Written in Blood.",
-      "stars": 301,
-      "perDay": 151,
+      "stars": 330,
+      "perDay": 165,
       "createdAt": "2026-12-31T06:25:34Z",
       "pushedAt": "2027-01-01T18:22:24Z",
       "license": "MIT"
@@ -1470,8 +1477,8 @@
       "url": "https://github.com/sunmodza/picgrep",
       "desk": "agents",
       "line": "Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents.",
-      "stars": 413,
-      "perDay": 138,
+      "stars": 419,
+      "perDay": 140,
       "createdAt": "2026-12-29T18:36:56Z",
       "pushedAt": "2027-01-01T18:28:41Z",
       "license": "MIT"
@@ -1481,7 +1488,7 @@
       "url": "https://github.com/deaconblue5/GunRun",
       "desk": "mobile",
       "line": "Fan project that recompiles the Metal Slug games into native PC programs, with widescreen, 60fps, HDR and training tools in one launcher. No",
-      "stars": 418,
+      "stars": 421,
       "perDay": 105,
       "createdAt": "2026-12-28T12:21:36Z",
       "pushedAt": "2027-01-01T15:20:35Z",
@@ -1503,8 +1510,8 @@
       "url": "https://github.com/xskysharma/1-wave",
       "desk": "mobile",
       "line": "1-wave 2.0.25 Premium: all your music in one app, without ads and without an account, by Aakash Sharma. Android, Android TV, Windows and Lin",
-      "stars": 446,
-      "perDay": 74,
+      "stars": 447,
+      "perDay": 75,
       "createdAt": "2026-12-26T19:04:09Z",
       "pushedAt": "2027-01-01T05:04:48Z",
       "license": "GPL-3.0"
@@ -1536,8 +1543,8 @@
       "url": "https://github.com/grotadmorv/bloodana",
       "desk": "devops",
       "line": "Grafana, rebuilt in Blood. Dashboards, PromQL and alerts in one 11 MB program: 500 people on a 1 GB server, where Grafana runs out of memory",
-      "stars": 99,
-      "perDay": 50,
+      "stars": 101,
+      "perDay": 51,
       "createdAt": "2026-12-30T10:48:29Z",
       "pushedAt": "2026-12-31T14:55:28Z",
       "license": "MIT"
@@ -1549,7 +1556,7 @@
         "kind": "model",
         "id": "TelegramMessenger/TinyASR",
         "url": "https://huggingface.co/TelegramMessenger/TinyASR",
-        "likes": 4155,
+        "likes": 4172,
         "downloads": 284439,
         "task": "automatic-speech-recognition"
       },
@@ -1557,7 +1564,7 @@
         "kind": "model",
         "id": "openbmb/MiniCPM-o-5_5",
         "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-        "likes": 1056,
+        "likes": 1065,
         "downloads": 6204,
         "task": "any-to-any"
       },
@@ -1565,7 +1572,7 @@
         "kind": "model",
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-        "likes": 12809,
+        "likes": 12827,
         "downloads": 657885,
         "task": "image-text-to-text"
       },
@@ -1573,7 +1580,7 @@
         "kind": "model",
         "id": "sand-ai/MAGI-2",
         "url": "https://huggingface.co/sand-ai/MAGI-2",
-        "likes": 734,
+        "likes": 737,
         "downloads": 3198,
         "task": "text-to-video"
       },
@@ -1581,7 +1588,7 @@
         "kind": "model",
         "id": "neuphonic/neutts-mini-1",
         "url": "https://huggingface.co/neuphonic/neutts-mini-1",
-        "likes": 1072,
+        "likes": 1081,
         "downloads": 24637,
         "task": "text-to-speech"
       },
@@ -1589,7 +1596,7 @@
         "kind": "model",
         "id": "FermionResearch/Neutrino-2",
         "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-        "likes": 1275,
+        "likes": 1283,
         "downloads": 22745,
         "task": "text-generation"
       },
@@ -1597,7 +1604,7 @@
         "kind": "model",
         "id": "unsloth/Qwen4-35B-A3B-GGUF",
         "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-        "likes": 5524,
+        "likes": 5528,
         "downloads": 53237403,
         "task": "image-text-to-text"
       },
@@ -1605,7 +1612,7 @@
         "kind": "model",
         "id": "meta-models/Muse-Glimmer-1.5-30B",
         "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-        "likes": 2653,
+        "likes": 2664,
         "downloads": 120281,
         "task": "image-text-to-text"
       },
@@ -1621,7 +1628,7 @@
         "kind": "space",
         "id": "Poij3012/Myspace",
         "url": "https://huggingface.co/spaces/Poij3012/Myspace",
-        "likes": 546,
+        "likes": 551,
         "downloads": null,
         "task": "gradio"
       },
@@ -1629,7 +1636,7 @@
         "kind": "space",
         "id": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
         "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
-        "likes": 507,
+        "likes": 509,
         "downloads": null,
         "task": "gradio"
       },
@@ -1637,7 +1644,7 @@
         "kind": "space",
         "id": "hugging-apps/bfs-best-face-swap",
         "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
-        "likes": 1692,
+        "likes": 1694,
         "downloads": null,
         "task": "gradio"
       },
@@ -1645,7 +1652,7 @@
         "kind": "space",
         "id": "mrfakename/tinyasr",
         "url": "https://huggingface.co/spaces/mrfakename/tinyasr",
-        "likes": 111,
+        "likes": 112,
         "downloads": null,
         "task": "static"
       },
@@ -1664,19 +1671,9 @@
         "title": "Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
         "url": "https://github.com/sunmodza/picgrep",
         "hnUrl": "https://news.ycombinator.com/item?id=51129845",
-        "points": 223,
+        "points": 224,
         "comments": 43,
         "createdAt": "2026-12-31T07:55:34Z",
-        "github": true
-      },
-      {
-        "id": "51145206",
-        "title": "Plan all 12 months on one screen like a wall calendar, no scrolling",
-        "url": "https://github.com/ianchitdas/Cadence",
-        "hnUrl": "https://news.ycombinator.com/item?id=51145206",
-        "points": 103,
-        "comments": 30,
-        "createdAt": "2027-01-01T10:46:35Z",
         "github": true
       },
       {
@@ -1684,9 +1681,29 @@
         "title": "Big Wide – A social network built on RSS",
         "url": "https://bigwide.net/",
         "hnUrl": "https://news.ycombinator.com/item?id=51135410",
-        "points": 88,
-        "comments": 17,
+        "points": 106,
+        "comments": 25,
         "createdAt": "2026-12-31T16:57:51Z",
+        "github": false
+      },
+      {
+        "id": "51145206",
+        "title": "Plan all 12 months on one screen like a wall calendar, no scrolling",
+        "url": "https://github.com/ianchitdas/Cadence",
+        "hnUrl": "https://news.ycombinator.com/item?id=51145206",
+        "points": 105,
+        "comments": 30,
+        "createdAt": "2027-01-01T10:46:35Z",
+        "github": true
+      },
+      {
+        "id": "51146566",
+        "title": "OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+        "url": "https://ooopsie.dev/",
+        "hnUrl": "https://news.ycombinator.com/item?id=51146566",
+        "points": 83,
+        "comments": 85,
+        "createdAt": "2027-01-01T13:29:19Z",
         "github": false
       },
       {
@@ -1728,18 +1745,8 @@
         "comments": 8,
         "createdAt": "2026-12-30T07:42:03Z",
         "github": false
-      },
-      {
-        "id": "51146566",
-        "title": "OoOpsie – Out-of-order pipeline simulator and interactive explorer",
-        "url": "https://ooopsie.dev/",
-        "hnUrl": "https://news.ycombinator.com/item?id=51146566",
-        "points": 37,
-        "comments": 73,
-        "createdAt": "2027-01-01T13:29:19Z",
-        "github": false
       }
     ],
-    "fetchedAt": "2027-01-01T21:17:08.431Z"
+    "fetchedAt": "2027-01-01T22:17:13.342Z"
   }
 }
