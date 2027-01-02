@@ -1,7 +1,7 @@
 {
   "edition": {
     "date": "2027-01-02",
-    "generatedAt": "2027-01-02T06:17:10.563Z",
+    "generatedAt": "2027-01-02T07:17:24.137Z",
     "kind": "scan",
     "issueNo": 4,
     "method": "Filed automatically by the pullquote scanner from GitHub search, READMEs and the most-reacted and most-discussed issues. automatic drafts are assembled without AI. Star velocity is measured day over day where we have yesterday’s count."
@@ -50,7 +50,7 @@
         "verdict": "Worth Installing",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 628,
+          "perDay": 653,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T14:54:31Z",
@@ -58,8 +58,8 @@
         "language": "Python"
       },
       "stats": {
-        "stars": 168234,
-        "forks": 16229,
+        "stars": 168259,
+        "forks": 16230,
         "openIssues": 2165,
         "createdAt": "2026-04-03T15:49:07Z",
         "pushedAt": "2027-01-01T14:54:31Z",
@@ -69,7 +69,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [
           {
@@ -174,7 +174,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 588,
+          "perDay": 612,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T20:50:53Z",
@@ -182,8 +182,8 @@
         "language": "JavaScript"
       },
       "stats": {
-        "stars": 116917,
-        "forks": 8026,
+        "stars": 116941,
+        "forks": 8027,
         "openIssues": 363,
         "createdAt": "2026-04-15T05:27:37Z",
         "pushedAt": "2027-01-01T20:50:53Z",
@@ -193,7 +193,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [
           {
@@ -251,7 +251,7 @@
       "hook": "FlClash has been around 3 years and already counts 75.3k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: A multi-platform proxy client based on the Concord core. Simple to use, open source and ad-free.",
-        "Setup looks moderate: a package-manager install, then configuration. It is licensed GPL-3.0, with 165 open issues and pull requests.",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed GPL-3.0, with 166 open issues and pull requests.",
         "The issue tracker’s loudest threads are about errors in everyday use and hangs and timeouts. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -307,7 +307,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 322,
+          "perDay": 341,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-31T15:02:19Z",
@@ -315,9 +315,9 @@
         "language": "Dart"
       },
       "stats": {
-        "stars": 75330,
+        "stars": 75349,
         "forks": 5027,
-        "openIssues": 165,
+        "openIssues": 166,
         "createdAt": "2023-08-15T07:47:22Z",
         "pushedAt": "2026-12-31T15:02:19Z",
         "ageDays": 1236,
@@ -326,7 +326,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [
           {
@@ -353,86 +353,100 @@
       "rank": 3
     },
     {
-      "id": "colombo-77-trapman",
-      "repo": "colombo-77/Trapman",
-      "url": "https://github.com/colombo-77/Trapman",
-      "homepage": null,
-      "desk": "agents",
-      "headline": "Trapman: Endless honeypot maze for AI attack agents",
-      "subhead": "2.6k stars, JavaScript code, last commit today.",
-      "hook": "Trapman is new and counts 2.6k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "id": "every-app-open-seo",
+      "repo": "every-app/open-seo",
+      "url": "https://github.com/every-app/open-seo",
+      "homepage": "https://openseo.so",
+      "desk": "growth",
+      "headline": "Open Seo: Open source alternative to Semrush and Ahrefs",
+      "subhead": "32k stars, TypeScript code, last commit today.",
+      "hook": "Open Seo has been around 10 months and already counts 32k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
-        "In its own words: deterministic, low-interaction honeynet that works as a tarpit: there is no shell and no real system behind it, and",
-        "Setup looks quick: the README offers a Docker route. It is licensed Apache-2.0, with 47 open issues and pull requests.",
-        "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
+        "In its own words: OpenSEO is an SEO tool for _the people_. If tools like Semrush or Ahrefs are too expensive or bloated, OpenSEO is a pay-as-you-go alternative that you actually control.",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed MIT, with 127 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about errors in everyday use and cost and API-key gates. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
       "fieldNotes": {
         "praise": [
           {
-            "text": "Shipped after community demand: “First seen can be too late when requests finish out of order” drew 0 reactions before it closed.",
-            "issue": 50,
-            "url": "https://github.com/colombo-77/Trapman/issues/50",
+            "text": "Shipped after community demand: “Feature request: Rank tracking history via MCP” drew 2 reactions before it closed.",
+            "issue": 367,
+            "url": "https://github.com/every-app/open-seo/issues/367",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “Support for alternative analytics like Plausible” drew 2 reactions before it closed.",
+            "issue": 276,
+            "url": "https://github.com/every-app/open-seo/issues/276",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “MCP: add a create_project tool (agents can list projects but not create them)” drew 1 reactions before it closed.",
+            "issue": 98,
+            "url": "https://github.com/every-app/open-seo/issues/98",
             "state": "closed"
           }
         ],
-        "friction": []
+        "friction": [
+          {
+            "text": "Errors in everyday use: “Standalone: DataForSEO requests fail with 'not valid JSON' since Accept-Encoding: gzip (v0.1.24)” (closed, 3 comments).",
+            "issue": 515,
+            "url": "https://github.com/every-app/open-seo/issues/515",
+            "state": "closed"
+          },
+          {
+            "text": "Errors in everyday use: “First backup fails when the backups directory does not exist” (open, 2 comments).",
+            "issue": 567,
+            "url": "https://github.com/every-app/open-seo/issues/567",
+            "state": "open"
+          }
+        ]
       },
       "scorecard": {
-        "verdict": "Watchlist",
-        "setup": "5-Min Docker",
+        "verdict": "Worth Installing",
+        "setup": "Moderate",
         "velocity": {
-          "perDay": 662,
-          "basis": "average since launch"
+          "perDay": 82,
+          "basis": "since last scan"
         },
-        "lastCommit": "2027-01-01T18:27:24Z",
-        "license": "Apache-2.0",
-        "language": "JavaScript"
+        "lastCommit": "2027-01-02T07:00:17Z",
+        "license": "MIT",
+        "language": "TypeScript"
       },
       "stats": {
-        "stars": 2647,
-        "forks": 369,
-        "openIssues": 47,
-        "createdAt": "2026-12-28T20:59:58Z",
-        "pushedAt": "2027-01-01T18:27:24Z",
-        "ageDays": 4,
+        "stars": 31951,
+        "forks": 4699,
+        "openIssues": 127,
+        "createdAt": "2026-02-27T18:57:41Z",
+        "pushedAt": "2027-01-02T07:00:17Z",
+        "ageDays": 309,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [
           {
-            "label": "Quick start",
-            "code": "git clone https://github.com/colombo-77/trapman.git && cd trapman",
-            "lang": "bash"
-          },
-          {
-            "label": "Quick start",
-            "code": "npm start",
-            "lang": "bash"
-          },
-          {
-            "label": "terminal, send a scripted visitor that follows the clues",
-            "code": "npm run sim\nTRAP_COMPACT=1 npm run suspect   # a crawl of a copy in memory, for what gives the maze away",
-            "lang": "bash"
-          },
-          {
-            "label": "Run the tests with npm test, or run the whole thing in a container",
-            "code": "docker compose up --build",
+            "label": "https://everyapp.com/docs/apps/openseo",
+            "code": "npm install -g everyapp\neveryapp setup --domain apps.yourcompany.com\neveryapp install https://github.com/every-app/open-seo",
             "lang": "bash"
           }
         ],
         "needs": [],
         "deploy": [],
-        "guides": [],
+        "guides": [
+          {
+            "text": "move to the new setup",
+            "url": "https://github.com/every-app/open-seo/blob/main/docs/SELF_HOSTING_DOCKER.md#move-from-the-old-docker-image"
+          }
+        ],
         "runsWith": [
-          "Docker",
           "Node.js"
         ],
-        "docs": "https://github.com/colombo-77/Trapman#readme"
+        "docs": "https://openseo.so"
       },
       "readingTime": 1,
       "rank": 4
@@ -448,7 +462,7 @@
       "hook": "Rustdesk has been around 6 years and already counts 139k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: [ Українська ] | [ česky ] | [ 中文 ] | [ Magyar ] | [ Español ] | [ فارسی ] | [ Français ] | [ Deutsch ] | [ Polski ] | [ Indonesian ] | [ Suomi ] | [ മലയാളം ] | [ বাংলা ] | [ 日本語 ] | [ Nederlands ] | [ Italiano ] | [ Русский ] | [ Português (Portugal) ] | [ Português (Brasil) ] | [ Esperanto ] | [ 한국어 ] | [ العربي ] | [ Tiếng Việt ] | [ Dansk ] | [ Ελληνικά ] | [ Türkçe ] | [ Norsk ] | [ Română ] | [ ქართული ]",
-        "Setup looks quick: the README offers a Docker route. It is licensed AGPL-3.0, with 327 open issues and pull requests.",
+        "Setup looks quick: the README offers a Docker route. It is licensed AGPL-3.0, with 328 open issues and pull requests.",
         "The issue tracker’s loudest threads are about errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -504,7 +518,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 178,
+          "perDay": 184,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T16:15:34Z",
@@ -512,9 +526,9 @@
         "language": "Rust"
       },
       "stats": {
-        "stars": 139147,
-        "forks": 22978,
-        "openIssues": 327,
+        "stars": 139153,
+        "forks": 22980,
+        "openIssues": 328,
         "createdAt": "2020-09-28T15:36:08Z",
         "pushedAt": "2027-01-01T16:15:34Z",
         "ageDays": 2287,
@@ -523,7 +537,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [
           {
@@ -555,100 +569,86 @@
       "rank": 5
     },
     {
-      "id": "every-app-open-seo",
-      "repo": "every-app/open-seo",
-      "url": "https://github.com/every-app/open-seo",
-      "homepage": "https://openseo.so",
-      "desk": "growth",
-      "headline": "Open Seo: Open source alternative to Semrush and Ahrefs",
-      "subhead": "31.9k stars, TypeScript code, last commit yesterday.",
-      "hook": "Open Seo has been around 10 months and already counts 31.9k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "id": "colombo-77-trapman",
+      "repo": "colombo-77/Trapman",
+      "url": "https://github.com/colombo-77/Trapman",
+      "homepage": null,
+      "desk": "agents",
+      "headline": "Trapman: Endless honeypot maze for AI attack agents",
+      "subhead": "2.7k stars, JavaScript code, last commit yesterday.",
+      "hook": "Trapman is new and counts 2.7k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
-        "In its own words: OpenSEO is an SEO tool for _the people_. If tools like Semrush or Ahrefs are too expensive or bloated, OpenSEO is a pay-as-you-go alternative that you actually control.",
-        "Setup looks moderate: a package-manager install, then configuration. It is licensed MIT, with 125 open issues and pull requests.",
-        "The issue tracker’s loudest threads are about errors in everyday use and cost and API-key gates. Read the Field Notes before you put it near anything that matters."
+        "In its own words: deterministic, low-interaction honeynet that works as a tarpit: there is no shell and no real system behind it, and",
+        "Setup looks quick: the README offers a Docker route. It is licensed Apache-2.0, with 48 open issues and pull requests.",
+        "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
       ],
       "tags": [],
       "fieldNotes": {
         "praise": [
           {
-            "text": "Shipped after community demand: “Feature request: Rank tracking history via MCP” drew 2 reactions before it closed.",
-            "issue": 367,
-            "url": "https://github.com/every-app/open-seo/issues/367",
-            "state": "closed"
-          },
-          {
-            "text": "Shipped after community demand: “Support for alternative analytics like Plausible” drew 2 reactions before it closed.",
-            "issue": 276,
-            "url": "https://github.com/every-app/open-seo/issues/276",
-            "state": "closed"
-          },
-          {
-            "text": "Shipped after community demand: “MCP: add a create_project tool (agents can list projects but not create them)” drew 1 reactions before it closed.",
-            "issue": 98,
-            "url": "https://github.com/every-app/open-seo/issues/98",
+            "text": "Shipped after community demand: “First seen can be too late when requests finish out of order” drew 0 reactions before it closed.",
+            "issue": 50,
+            "url": "https://github.com/colombo-77/Trapman/issues/50",
             "state": "closed"
           }
         ],
-        "friction": [
-          {
-            "text": "Errors in everyday use: “Standalone: DataForSEO requests fail with 'not valid JSON' since Accept-Encoding: gzip (v0.1.24)” (closed, 3 comments).",
-            "issue": 515,
-            "url": "https://github.com/every-app/open-seo/issues/515",
-            "state": "closed"
-          },
-          {
-            "text": "Errors in everyday use: “First backup fails when the backups directory does not exist” (open, 2 comments).",
-            "issue": 567,
-            "url": "https://github.com/every-app/open-seo/issues/567",
-            "state": "open"
-          }
-        ]
+        "friction": []
       },
       "scorecard": {
-        "verdict": "Worth Installing",
-        "setup": "Moderate",
+        "verdict": "Watchlist",
+        "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 79,
-          "basis": "since last scan"
+          "perDay": 672,
+          "basis": "average since launch"
         },
-        "lastCommit": "2027-01-01T07:00:17Z",
-        "license": "MIT",
-        "language": "TypeScript"
+        "lastCommit": "2027-01-01T18:27:24Z",
+        "license": "Apache-2.0",
+        "language": "JavaScript"
       },
       "stats": {
-        "stars": 31948,
-        "forks": 4699,
-        "openIssues": 125,
-        "createdAt": "2026-02-27T18:57:41Z",
-        "pushedAt": "2027-01-01T07:00:17Z",
-        "ageDays": 308,
+        "stars": 2686,
+        "forks": 382,
+        "openIssues": 48,
+        "createdAt": "2026-12-28T20:59:58Z",
+        "pushedAt": "2027-01-01T18:27:24Z",
+        "ageDays": 4,
         "pushedDays": 1
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [
           {
-            "label": "https://everyapp.com/docs/apps/openseo",
-            "code": "npm install -g everyapp\neveryapp setup --domain apps.yourcompany.com\neveryapp install https://github.com/every-app/open-seo",
+            "label": "Quick start",
+            "code": "git clone https://github.com/colombo-77/trapman.git && cd trapman",
+            "lang": "bash"
+          },
+          {
+            "label": "Quick start",
+            "code": "npm start",
+            "lang": "bash"
+          },
+          {
+            "label": "terminal, send a scripted visitor that follows the clues",
+            "code": "npm run sim\nTRAP_COMPACT=1 npm run suspect   # a crawl of a copy in memory, for what gives the maze away",
+            "lang": "bash"
+          },
+          {
+            "label": "Run the tests with npm test, or run the whole thing in a container",
+            "code": "docker compose up --build",
             "lang": "bash"
           }
         ],
         "needs": [],
         "deploy": [],
-        "guides": [
-          {
-            "text": "move to the new setup",
-            "url": "https://github.com/every-app/open-seo/blob/main/docs/SELF_HOSTING_DOCKER.md#move-from-the-old-docker-image"
-          }
-        ],
+        "guides": [],
         "runsWith": [
+          "Docker",
           "Node.js"
         ],
-        "docs": "https://openseo.so"
+        "docs": "https://github.com/colombo-77/Trapman#readme"
       },
       "readingTime": 1,
       "rank": 6
@@ -701,7 +701,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 100,
+          "perDay": 104,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-02T02:48:14Z",
@@ -709,9 +709,9 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 216263,
+        "stars": 216267,
         "forks": 62094,
-        "openIssues": 1217,
+        "openIssues": 1219,
         "createdAt": "2019-06-22T09:24:21Z",
         "pushedAt": "2027-01-02T02:48:14Z",
         "ageDays": 2751,
@@ -720,7 +720,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [
           {
@@ -773,7 +773,7 @@
       "hook": "Immich has been around 5 years and already counts 125k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: High performance self-hosted photo and video management solution",
-        "Setup looks developer-only: expect to read the code before it runs. It is licensed AGPL-3.0, with 734 open issues and pull requests.",
+        "Setup looks developer-only: expect to read the code before it runs. It is licensed AGPL-3.0, with 735 open issues and pull requests.",
         "The issue tracker’s loudest threads are about hangs and timeouts and errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -829,26 +829,26 @@
         "verdict": "Watchlist",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 102,
+          "perDay": 105,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-02T04:13:34Z",
+        "lastCommit": "2027-01-02T06:52:24Z",
         "license": "AGPL-3.0",
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 125066,
-        "forks": 8182,
-        "openIssues": 734,
+        "stars": 125069,
+        "forks": 8183,
+        "openIssues": 735,
         "createdAt": "2022-02-03T15:56:27Z",
-        "pushedAt": "2027-01-02T04:13:34Z",
+        "pushedAt": "2027-01-02T06:52:24Z",
         "ageDays": 1794,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [],
         "needs": [],
@@ -876,11 +876,11 @@
       "homepage": null,
       "desk": "mobile",
       "headline": "OpenScanner: A free, open source alternative to paid scanner apps. Scan, clean up, edit and share documents on Android and iOS, fully offline. No account, no ads",
-      "subhead": "613 stars, Kotlin code, last commit today.",
-      "hook": "OpenScanner is new and counts 613 stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "subhead": "670 stars, Kotlin code, last commit today.",
+      "hook": "OpenScanner is new and counts 670 stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: A free, open source alternative to paid scanner apps, for Android and iOS.",
-        "Setup looks developer-only: expect to read the code before it runs. It is licensed GPL-3.0, with 10 open issues and pull requests.",
+        "Setup looks developer-only: expect to read the code before it runs. It is licensed GPL-3.0, with 11 open issues and pull requests.",
         "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
       ],
       "tags": [],
@@ -912,26 +912,26 @@
         "verdict": "Watchlist",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 307,
+          "perDay": 335,
           "basis": "average since launch"
         },
-        "lastCommit": "2027-01-01T19:13:05Z",
+        "lastCommit": "2027-01-02T06:56:35Z",
         "license": "GPL-3.0",
         "language": "Kotlin"
       },
       "stats": {
-        "stars": 613,
-        "forks": 74,
-        "openIssues": 10,
+        "stars": 670,
+        "forks": 87,
+        "openIssues": 11,
         "createdAt": "2026-12-31T10:15:46Z",
-        "pushedAt": "2027-01-01T19:13:05Z",
+        "pushedAt": "2027-01-02T06:56:35Z",
         "ageDays": 2,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [
           {
@@ -965,7 +965,7 @@
       "hook": "Autoclip has been around 18 months and already counts 25.9k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Watch finished clips · 100+ Free Styles · Quick start · Docs · Releases",
-        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 24 open issues and pull requests.",
+        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 23 open issues and pull requests.",
         "The issue tracker’s loudest threads are about container and deployment issues. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -1009,26 +1009,26 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 64,
+          "perDay": 67,
           "basis": "since last scan"
         },
-        "lastCommit": "2027-01-02T06:21:10Z",
+        "lastCommit": "2027-01-02T06:48:09Z",
         "license": "MIT",
         "language": "Python"
       },
       "stats": {
-        "stars": 25868,
+        "stars": 25871,
         "forks": 3190,
-        "openIssues": 24,
+        "openIssues": 23,
         "createdAt": "2025-07-08T04:51:15Z",
-        "pushedAt": "2027-01-02T06:21:10Z",
+        "pushedAt": "2027-01-02T06:48:09Z",
         "ageDays": 543,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [
           {
@@ -1129,7 +1129,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 178,
+          "perDay": 187,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-30T21:44:32Z",
@@ -1137,7 +1137,7 @@
         "language": "Rust"
       },
       "stats": {
-        "stars": 1729,
+        "stars": 1738,
         "forks": 217,
         "openIssues": 125,
         "createdAt": "2026-12-15T10:48:42Z",
@@ -1148,7 +1148,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": null,
       "readingTime": 1,
       "rank": 11
@@ -1214,7 +1214,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 113,
+          "perDay": 118,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-31T01:34:55Z",
@@ -1222,7 +1222,7 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 5380,
+        "stars": 5385,
         "forks": 489,
         "openIssues": 168,
         "createdAt": "2026-03-31T08:03:09Z",
@@ -1233,7 +1233,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [
           {
@@ -1328,7 +1328,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": null,
       "readingTime": 1,
       "rank": 13
@@ -1413,7 +1413,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T06:17:10.563Z",
+      "scannedAt": "2027-01-02T07:17:24.137Z",
       "howTo": {
         "steps": [],
         "needs": [],
@@ -1444,18 +1444,7 @@
       "stars": 380,
       "perDay": 380,
       "createdAt": "2027-01-01T09:25:23Z",
-      "pushedAt": "2027-01-01T22:11:53Z",
-      "license": "MIT"
-    },
-    {
-      "repo": "sunmodza/picgrep",
-      "url": "https://github.com/sunmodza/picgrep",
-      "desk": "agents",
-      "line": "Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents.",
-      "stars": 444,
-      "perDay": 148,
-      "createdAt": "2026-12-29T18:36:56Z",
-      "pushedAt": "2027-01-01T18:28:41Z",
+      "pushedAt": "2027-01-02T07:15:50Z",
       "license": "MIT"
     },
     {
@@ -1463,19 +1452,30 @@
       "url": "https://github.com/enzoreael/freeside",
       "desk": "mobile",
       "line": "On-device IPA signer and installer for iPhone, powered by lara-f2 / lara-nonce",
-      "stars": 325,
-      "perDay": 108,
+      "stars": 382,
+      "perDay": 127,
       "createdAt": "2026-12-30T13:47:55Z",
       "pushedAt": "2027-01-01T19:13:26Z",
       "license": "AGPL-3.0"
+    },
+    {
+      "repo": "sunmodza/picgrep",
+      "url": "https://github.com/sunmodza/picgrep",
+      "desk": "agents",
+      "line": "Grep for local images in Rust — search by objects, layout, OCR & CLIP for terminals and AI agents.",
+      "stars": 447,
+      "perDay": 112,
+      "createdAt": "2026-12-29T18:36:56Z",
+      "pushedAt": "2027-01-02T07:16:48Z",
+      "license": "MIT"
     },
     {
       "repo": "deaconblue5/GunRun",
       "url": "https://github.com/deaconblue5/GunRun",
       "desk": "mobile",
       "line": "Fan project that recompiles the Metal Slug games into native PC programs, with widescreen, 60fps, HDR and training tools in one launcher. No",
-      "stars": 445,
-      "perDay": 89,
+      "stars": 448,
+      "perDay": 90,
       "createdAt": "2026-12-28T12:21:36Z",
       "pushedAt": "2027-01-01T15:20:35Z",
       "license": "GPL-3.0"
@@ -1485,22 +1485,11 @@
       "url": "https://github.com/forgoneops/blood-craft-anything",
       "desk": "agents",
       "line": "BloodCraft Anything v5.0: 104+ pure-Blood RE, security, multi-language port, and headless agent harness tools in one 4.5 MB native binary (L",
-      "stars": 245,
-      "perDay": 82,
+      "stars": 249,
+      "perDay": 83,
       "createdAt": "2026-12-30T14:09:41Z",
       "pushedAt": "2027-01-01T19:20:51Z",
       "license": "Apache-2.0"
-    },
-    {
-      "repo": "xskysharma/1-wave",
-      "url": "https://github.com/xskysharma/1-wave",
-      "desk": "mobile",
-      "line": "1-wave 2.0.25 Premium: all your music in one app, without ads and without an account, by Aakash Sharma. Android, Android TV, Windows and Lin",
-      "stars": 455,
-      "perDay": 76,
-      "createdAt": "2026-12-26T19:04:09Z",
-      "pushedAt": "2027-01-01T22:38:29Z",
-      "license": "GPL-3.0"
     },
     {
       "repo": "elsyegvirre/ClipBrain",
@@ -1518,10 +1507,21 @@
       "url": "https://github.com/git9976/iBolo64",
       "desk": "mobile",
       "line": "Run iOS apps on Windows without a virtual machine",
-      "stars": 255,
-      "perDay": 64,
+      "stars": 273,
+      "perDay": 68,
       "createdAt": "2026-12-29T14:57:07Z",
       "pushedAt": "2027-01-01T16:46:01Z",
+      "license": "GPL-3.0"
+    },
+    {
+      "repo": "xskysharma/1-wave",
+      "url": "https://github.com/xskysharma/1-wave",
+      "desk": "mobile",
+      "line": "1-wave 2.0.25 Premium: all your music in one app, without ads and without an account, by Aakash Sharma. Android, Android TV, Windows and Lin",
+      "stars": 455,
+      "perDay": 65,
+      "createdAt": "2026-12-26T19:04:09Z",
+      "pushedAt": "2027-01-01T22:38:29Z",
       "license": "GPL-3.0"
     },
     {
@@ -1529,7 +1529,7 @@
       "url": "https://github.com/ShintoKosei/apple-cross-action",
       "desk": "mobile",
       "line": "Zero-Mac, zero-Xcode 5-OS Apple toolchain across Linux, Windows, WSL2, Termux, HarmonyOS 7, a-Shell & macOS Runners: 30+ languages, pure-Rus",
-      "stars": 359,
+      "stars": 360,
       "perDay": 60,
       "createdAt": "2026-12-26T19:36:23Z",
       "pushedAt": "2027-01-01T19:14:48Z",
@@ -1542,7 +1542,7 @@
         "kind": "model",
         "id": "TelegramMessenger/TinyASR",
         "url": "https://huggingface.co/TelegramMessenger/TinyASR",
-        "likes": 4303,
+        "likes": 4318,
         "downloads": 284439,
         "task": "automatic-speech-recognition"
       },
@@ -1550,7 +1550,7 @@
         "kind": "model",
         "id": "openbmb/MiniCPM-o-5_5",
         "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-        "likes": 1113,
+        "likes": 1116,
         "downloads": 6204,
         "task": "any-to-any"
       },
@@ -1558,7 +1558,7 @@
         "kind": "model",
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-        "likes": 12887,
+        "likes": 12893,
         "downloads": 657885,
         "task": "image-text-to-text"
       },
@@ -1566,7 +1566,7 @@
         "kind": "model",
         "id": "sand-ai/MAGI-2",
         "url": "https://huggingface.co/sand-ai/MAGI-2",
-        "likes": 769,
+        "likes": 770,
         "downloads": 3198,
         "task": "text-to-video"
       },
@@ -1574,7 +1574,7 @@
         "kind": "model",
         "id": "neuphonic/neutts-mini-1",
         "url": "https://huggingface.co/neuphonic/neutts-mini-1",
-        "likes": 1116,
+        "likes": 1119,
         "downloads": 24637,
         "task": "text-to-speech"
       },
@@ -1582,7 +1582,7 @@
         "kind": "model",
         "id": "unsloth/Qwen4-35B-A3B-GGUF",
         "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-        "likes": 5567,
+        "likes": 5570,
         "downloads": 53237403,
         "task": "image-text-to-text"
       },
@@ -1590,7 +1590,7 @@
         "kind": "model",
         "id": "FermionResearch/Neutrino-2",
         "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-        "likes": 1342,
+        "likes": 1343,
         "downloads": 22745,
         "task": "text-generation"
       },
@@ -1598,7 +1598,7 @@
         "kind": "model",
         "id": "meta-models/Muse-Glimmer-1.5-30B",
         "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-        "likes": 2697,
+        "likes": 2699,
         "downloads": 120281,
         "task": "image-text-to-text"
       },
@@ -1606,7 +1606,7 @@
         "kind": "space",
         "id": "OpenEvals/local-llm-leaderboard",
         "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
-        "likes": 1803,
+        "likes": 1806,
         "downloads": null,
         "task": "static"
       },
@@ -1614,7 +1614,7 @@
         "kind": "space",
         "id": "Poij3012/Myspace",
         "url": "https://huggingface.co/spaces/Poij3012/Myspace",
-        "likes": 575,
+        "likes": 577,
         "downloads": null,
         "task": "gradio"
       },
@@ -1622,7 +1622,7 @@
         "kind": "space",
         "id": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
         "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
-        "likes": 528,
+        "likes": 531,
         "downloads": null,
         "task": "gradio"
       },
@@ -1630,7 +1630,7 @@
         "kind": "space",
         "id": "hugging-apps/bfs-best-face-swap",
         "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
-        "likes": 1703,
+        "likes": 1706,
         "downloads": null,
         "task": "gradio"
       },
@@ -1657,7 +1657,7 @@
         "title": "Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
         "url": "https://github.com/sunmodza/picgrep",
         "hnUrl": "https://news.ycombinator.com/item?id=51129845",
-        "points": 226,
+        "points": 227,
         "comments": 43,
         "createdAt": "2026-12-31T07:55:34Z",
         "github": true
@@ -1667,7 +1667,7 @@
         "title": "OoOpsie – Out-of-order pipeline simulator and interactive explorer",
         "url": "https://ooopsie.dev/",
         "hnUrl": "https://news.ycombinator.com/item?id=51146566",
-        "points": 212,
+        "points": 222,
         "comments": 101,
         "createdAt": "2027-01-01T13:29:19Z",
         "github": false
@@ -1677,7 +1677,7 @@
         "title": "Big Wide – A social network built on RSS",
         "url": "https://bigwide.net/",
         "hnUrl": "https://news.ycombinator.com/item?id=51135410",
-        "points": 131,
+        "points": 133,
         "comments": 40,
         "createdAt": "2026-12-31T16:57:51Z",
         "github": false
@@ -1687,7 +1687,7 @@
         "title": "Plan all 12 months on one screen like a wall calendar, no scrolling",
         "url": "https://github.com/ianchitdas/Cadence",
         "hnUrl": "https://news.ycombinator.com/item?id=51145206",
-        "points": 111,
+        "points": 112,
         "comments": 34,
         "createdAt": "2027-01-01T10:46:35Z",
         "github": true
@@ -1727,12 +1727,12 @@
         "title": "Big Dill – Pickleball in the browser",
         "url": "https://playbigdill.com/",
         "hnUrl": "https://news.ycombinator.com/item?id=51148106",
-        "points": 44,
-        "comments": 16,
+        "points": 45,
+        "comments": 17,
         "createdAt": "2027-01-01T16:00:33Z",
         "github": false
       }
     ],
-    "fetchedAt": "2027-01-02T06:17:10.563Z"
+    "fetchedAt": "2027-01-02T07:17:24.137Z"
   }
 }
