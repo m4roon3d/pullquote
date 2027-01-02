@@ -1,7 +1,7 @@
 {
   "edition": {
     "date": "2027-01-02",
-    "generatedAt": "2027-01-02T08:17:11.272Z",
+    "generatedAt": "2027-01-02T09:17:23.394Z",
     "kind": "scan",
     "issueNo": 4,
     "method": "Filed automatically by the pullquote scanner from GitHub search, READMEs and the most-reacted and most-discussed issues. automatic drafts are assembled without AI. Star velocity is measured day over day where we have yesterday’s count."
@@ -50,7 +50,7 @@
         "verdict": "Worth Installing",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 678,
+          "perDay": 521,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T14:54:31Z",
@@ -58,9 +58,9 @@
         "language": "Python"
       },
       "stats": {
-        "stars": 168284,
-        "forks": 16232,
-        "openIssues": 2167,
+        "stars": 168313,
+        "forks": 16237,
+        "openIssues": 2171,
         "createdAt": "2026-04-03T15:49:07Z",
         "pushedAt": "2027-01-01T14:54:31Z",
         "ageDays": 274,
@@ -69,7 +69,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
       "howTo": {
         "steps": [
           {
@@ -114,11 +114,11 @@
       "homepage": "https://archify.si",
       "desk": "agents",
       "headline": "Archify: Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill & MCP server for Claude Code, Codex, Cursor and more",
-      "subhead": "117k stars, JavaScript code, last commit today.",
+      "subhead": "117k stars, JavaScript code, last commit yesterday.",
       "hook": "Archify has been around 9 months and already counts 117k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Interactive editable diagramming for AI agents — turn ideas, docs, or codebases into validated HTML visuals with offline Shift+E Direct Edit.",
-        "Setup looks moderate: a package-manager install, then configuration. It is licensed Apache-2.0, with 364 open issues and pull requests.",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed Apache-2.0, with 365 open issues and pull requests.",
         "The issue tracker’s loudest threads are about errors in everyday use and installation and dependency trouble. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -174,7 +174,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 638,
+          "perDay": 465,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T20:50:53Z",
@@ -182,18 +182,18 @@
         "language": "JavaScript"
       },
       "stats": {
-        "stars": 116967,
-        "forks": 8032,
-        "openIssues": 364,
+        "stars": 116986,
+        "forks": 8034,
+        "openIssues": 365,
         "createdAt": "2026-04-15T05:27:37Z",
         "pushedAt": "2027-01-01T20:50:53Z",
         "ageDays": 262,
-        "pushedDays": 0
+        "pushedDays": 1
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
       "howTo": {
         "steps": [
           {
@@ -241,6 +241,98 @@
       "rank": 2
     },
     {
+      "id": "colombo-77-trapman",
+      "repo": "colombo-77/Trapman",
+      "url": "https://github.com/colombo-77/Trapman",
+      "homepage": null,
+      "desk": "agents",
+      "headline": "Trapman: Endless honeypot maze for AI attack agents",
+      "subhead": "2.8k stars, JavaScript code, last commit today.",
+      "hook": "Trapman is new and counts 2.8k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: deterministic, low-interaction honeynet that works as a tarpit: there is no shell and no real system behind it, and",
+        "Setup looks quick: the README offers a Docker route. It is licensed Apache-2.0, with 43 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about errors in everyday use. Read the Field Notes before you put it near anything that matters."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [
+          {
+            "text": "Shipped after community demand: “First seen can be too late when requests finish out of order” drew 0 reactions before it closed.",
+            "issue": 50,
+            "url": "https://github.com/colombo-77/Trapman/issues/50",
+            "state": "closed"
+          }
+        ],
+        "friction": [
+          {
+            "text": "Errors in everyday use: “Failed capture writes can consume the disk quota” (closed, 0 comments).",
+            "issue": 31,
+            "url": "https://github.com/colombo-77/Trapman/issues/31",
+            "state": "closed"
+          }
+        ]
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "5-Min Docker",
+        "velocity": {
+          "perDay": 552,
+          "basis": "average since launch"
+        },
+        "lastCommit": "2027-01-02T09:19:23Z",
+        "license": "Apache-2.0",
+        "language": "JavaScript"
+      },
+      "stats": {
+        "stars": 2762,
+        "forks": 404,
+        "openIssues": 43,
+        "createdAt": "2026-12-28T20:59:58Z",
+        "pushedAt": "2027-01-02T09:19:23Z",
+        "ageDays": 5,
+        "pushedDays": 0
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
+      "howTo": {
+        "steps": [
+          {
+            "label": "Quick start",
+            "code": "git clone https://github.com/colombo-77/trapman.git && cd trapman",
+            "lang": "bash"
+          },
+          {
+            "label": "Quick start",
+            "code": "npm start",
+            "lang": "bash"
+          },
+          {
+            "label": "terminal, send a scripted visitor that follows the clues",
+            "code": "npm run sim\nTRAP_COMPACT=1 npm run suspect   # a crawl of a copy in memory, for what gives the maze away",
+            "lang": "bash"
+          },
+          {
+            "label": "Run the tests with npm test, or run the whole thing in a container:3",
+            "code": "docker compose up --build",
+            "lang": "bash"
+          }
+        ],
+        "needs": [],
+        "deploy": [],
+        "guides": [],
+        "runsWith": [
+          "Docker",
+          "Node.js"
+        ],
+        "docs": "https://github.com/colombo-77/Trapman#readme"
+      },
+      "readingTime": 1,
+      "rank": 3
+    },
+    {
       "id": "concord-net-flclash",
       "repo": "concord-net/FlClash",
       "url": "https://github.com/concord-net/FlClash",
@@ -251,7 +343,7 @@
       "hook": "FlClash has been around 3 years and already counts 75.4k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: A multi-platform proxy client based on the Concord core. Simple to use, open source and ad-free.",
-        "Setup looks moderate: a package-manager install, then configuration. It is licensed GPL-3.0, with 166 open issues and pull requests.",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed GPL-3.0, with 167 open issues and pull requests.",
         "The issue tracker’s loudest threads are about errors in everyday use and hangs and timeouts. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -307,7 +399,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 357,
+          "perDay": 241,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-31T15:02:19Z",
@@ -315,9 +407,9 @@
         "language": "Dart"
       },
       "stats": {
-        "stars": 75365,
+        "stars": 75376,
         "forks": 5029,
-        "openIssues": 166,
+        "openIssues": 167,
         "createdAt": "2023-08-15T07:47:22Z",
         "pushedAt": "2026-12-31T15:02:19Z",
         "ageDays": 1236,
@@ -326,7 +418,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
       "howTo": {
         "steps": [
           {
@@ -350,198 +442,7 @@
         "docs": "https://concord-net.github.io/FlClash/"
       },
       "readingTime": 1,
-      "rank": 3
-    },
-    {
-      "id": "colombo-77-trapman",
-      "repo": "colombo-77/Trapman",
-      "url": "https://github.com/colombo-77/Trapman",
-      "homepage": null,
-      "desk": "agents",
-      "headline": "Trapman: Endless honeypot maze for AI attack agents",
-      "subhead": "2.7k stars, JavaScript code, last commit today.",
-      "hook": "Trapman is new and counts 2.7k stars. This draft was assembled from its README and issue tracker without an AI model.",
-      "dispatch": [
-        "In its own words: deterministic, low-interaction honeynet that works as a tarpit: there is no shell and no real system behind it, and",
-        "Setup looks quick: the README offers a Docker route. It is licensed Apache-2.0, with 43 open issues and pull requests.",
-        "The issue tracker’s loudest threads are about errors in everyday use. Read the Field Notes before you put it near anything that matters."
-      ],
-      "tags": [],
-      "fieldNotes": {
-        "praise": [
-          {
-            "text": "Shipped after community demand: “First seen can be too late when requests finish out of order” drew 0 reactions before it closed.",
-            "issue": 50,
-            "url": "https://github.com/colombo-77/Trapman/issues/50",
-            "state": "closed"
-          }
-        ],
-        "friction": [
-          {
-            "text": "Errors in everyday use: “Failed capture writes can consume the disk quota” (closed, 0 comments).",
-            "issue": 31,
-            "url": "https://github.com/colombo-77/Trapman/issues/31",
-            "state": "closed"
-          }
-        ]
-      },
-      "scorecard": {
-        "verdict": "Watchlist",
-        "setup": "5-Min Docker",
-        "velocity": {
-          "perDay": 679,
-          "basis": "average since launch"
-        },
-        "lastCommit": "2027-01-02T08:16:21Z",
-        "license": "Apache-2.0",
-        "language": "JavaScript"
-      },
-      "stats": {
-        "stars": 2716,
-        "forks": 389,
-        "openIssues": 43,
-        "createdAt": "2026-12-28T20:59:58Z",
-        "pushedAt": "2027-01-02T08:16:21Z",
-        "ageDays": 4,
-        "pushedDays": 0
-      },
-      "method": "heuristic",
-      "model": null,
-      "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
-      "howTo": {
-        "steps": [
-          {
-            "label": "Quick start",
-            "code": "git clone https://github.com/colombo-77/trapman.git && cd trapman",
-            "lang": "bash"
-          },
-          {
-            "label": "Quick start",
-            "code": "npm start",
-            "lang": "bash"
-          },
-          {
-            "label": "terminal, send a scripted visitor that follows the clues",
-            "code": "npm run sim\nTRAP_COMPACT=1 npm run suspect   # a crawl of a copy in memory, for what gives the maze away",
-            "lang": "bash"
-          },
-          {
-            "label": "Run the tests with npm test, or run the whole thing in a container",
-            "code": "docker compose up --build",
-            "lang": "bash"
-          }
-        ],
-        "needs": [],
-        "deploy": [],
-        "guides": [],
-        "runsWith": [
-          "Docker",
-          "Node.js"
-        ],
-        "docs": "https://github.com/colombo-77/Trapman#readme"
-      },
-      "readingTime": 1,
       "rank": 4
-    },
-    {
-      "id": "every-app-open-seo",
-      "repo": "every-app/open-seo",
-      "url": "https://github.com/every-app/open-seo",
-      "homepage": "https://openseo.so",
-      "desk": "growth",
-      "headline": "Open Seo: Open source alternative to Semrush and Ahrefs",
-      "subhead": "32k stars, TypeScript code, last commit today.",
-      "hook": "Open Seo has been around 10 months and already counts 32k stars. This draft was assembled from its README and issue tracker without an AI model.",
-      "dispatch": [
-        "In its own words: OpenSEO is an SEO tool for _the people_. If tools like Semrush or Ahrefs are too expensive or bloated, OpenSEO is a pay-as-you-go alternative that you actually control.",
-        "Setup looks moderate: a package-manager install, then configuration. It is licensed MIT, with 127 open issues and pull requests.",
-        "The issue tracker’s loudest threads are about errors in everyday use and cost and API-key gates. Read the Field Notes before you put it near anything that matters."
-      ],
-      "tags": [],
-      "fieldNotes": {
-        "praise": [
-          {
-            "text": "Shipped after community demand: “Feature request: Rank tracking history via MCP” drew 2 reactions before it closed.",
-            "issue": 367,
-            "url": "https://github.com/every-app/open-seo/issues/367",
-            "state": "closed"
-          },
-          {
-            "text": "Shipped after community demand: “Support for alternative analytics like Plausible” drew 2 reactions before it closed.",
-            "issue": 276,
-            "url": "https://github.com/every-app/open-seo/issues/276",
-            "state": "closed"
-          },
-          {
-            "text": "Shipped after community demand: “MCP: add a create_project tool (agents can list projects but not create them)” drew 1 reactions before it closed.",
-            "issue": 98,
-            "url": "https://github.com/every-app/open-seo/issues/98",
-            "state": "closed"
-          }
-        ],
-        "friction": [
-          {
-            "text": "Errors in everyday use: “Standalone: DataForSEO requests fail with 'not valid JSON' since Accept-Encoding: gzip (v0.1.24)” (closed, 3 comments).",
-            "issue": 515,
-            "url": "https://github.com/every-app/open-seo/issues/515",
-            "state": "closed"
-          },
-          {
-            "text": "Errors in everyday use: “First backup fails when the backups directory does not exist” (open, 2 comments).",
-            "issue": 567,
-            "url": "https://github.com/every-app/open-seo/issues/567",
-            "state": "open"
-          }
-        ]
-      },
-      "scorecard": {
-        "verdict": "Worth Installing",
-        "setup": "Moderate",
-        "velocity": {
-          "perDay": 85,
-          "basis": "since last scan"
-        },
-        "lastCommit": "2027-01-02T07:00:17Z",
-        "license": "MIT",
-        "language": "TypeScript"
-      },
-      "stats": {
-        "stars": 31954,
-        "forks": 4701,
-        "openIssues": 127,
-        "createdAt": "2026-02-27T18:57:41Z",
-        "pushedAt": "2027-01-02T07:00:17Z",
-        "ageDays": 309,
-        "pushedDays": 0
-      },
-      "method": "heuristic",
-      "model": null,
-      "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
-      "howTo": {
-        "steps": [
-          {
-            "label": "https://everyapp.com/docs/apps/openseo",
-            "code": "npm install -g everyapp\neveryapp setup --domain apps.yourcompany.com\neveryapp install https://github.com/every-app/open-seo",
-            "lang": "bash"
-          }
-        ],
-        "needs": [],
-        "deploy": [],
-        "guides": [
-          {
-            "text": "move to the new setup",
-            "url": "https://github.com/every-app/open-seo/blob/main/docs/SELF_HOSTING_DOCKER.md#move-from-the-old-docker-image"
-          }
-        ],
-        "runsWith": [
-          "Node.js"
-        ],
-        "docs": "https://openseo.so"
-      },
-      "readingTime": 1,
-      "rank": 5
     },
     {
       "id": "rustdesk-rustdesk",
@@ -610,7 +511,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 193,
+          "perDay": 135,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-01T16:15:34Z",
@@ -618,8 +519,8 @@
         "language": "Rust"
       },
       "stats": {
-        "stars": 139162,
-        "forks": 22981,
+        "stars": 139167,
+        "forks": 22979,
         "openIssues": 328,
         "createdAt": "2020-09-28T15:36:08Z",
         "pushedAt": "2027-01-01T16:15:34Z",
@@ -629,7 +530,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
       "howTo": {
         "steps": [
           {
@@ -658,223 +559,7 @@
         "docs": "https://rustdesk.com"
       },
       "readingTime": 1,
-      "rank": 6
-    },
-    {
-      "id": "n8n-io-n8n",
-      "repo": "n8n-io/n8n",
-      "url": "https://github.com/n8n-io/n8n",
-      "homepage": "https://n8n.io",
-      "desk": "workflows",
-      "headline": "N8n: Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations",
-      "subhead": "216k stars, TypeScript code, last commit today.",
-      "hook": "N8n has been around 8 years and already counts 216k stars. This draft was assembled from its README and issue tracker without an AI model.",
-      "dispatch": [
-        "In its own words: Fair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the cloud, and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production.",
-        "Setup looks quick: the README offers a Docker route. It is under a custom or unstated licence, with 1.2k open issues and pull requests.",
-        "The issue tracker’s loudest threads are about memory and hardware limits and installation and dependency trouble. Read the Field Notes before you put it near anything that matters."
-      ],
-      "tags": [],
-      "fieldNotes": {
-        "praise": [],
-        "friction": [
-          {
-            "text": "“Bearer Authentication Not Working with HTTP Request Node Pagination” (closed, 14 comments).",
-            "issue": 16005,
-            "url": "https://github.com/n8n-io/n8n/issues/16005",
-            "state": "closed"
-          },
-          {
-            "text": "Errors in everyday use: “Error importing Workflows from CLI” (closed, 29 comments).",
-            "issue": 21210,
-            "url": "https://github.com/n8n-io/n8n/issues/21210",
-            "state": "closed"
-          },
-          {
-            "text": "Hangs and timeouts: “Wait node executions stuck forever: `dbTime.getTime is not a function` crashes wait-tracker poller (postgres)” (closed, 28 comments).",
-            "issue": 28541,
-            "url": "https://github.com/n8n-io/n8n/issues/28541",
-            "state": "closed"
-          },
-          {
-            "text": "Installation and dependency trouble: “bootstrap doesn't work with npm 7 peerDependency changes” (closed, 7 comments).",
-            "issue": 1149,
-            "url": "https://github.com/n8n-io/n8n/issues/1149",
-            "state": "closed"
-          }
-        ]
-      },
-      "scorecard": {
-        "verdict": "Watchlist",
-        "setup": "5-Min Docker",
-        "velocity": {
-          "perDay": 105,
-          "basis": "since last scan"
-        },
-        "lastCommit": "2027-01-02T02:48:14Z",
-        "license": "Custom",
-        "language": "TypeScript"
-      },
-      "stats": {
-        "stars": 216268,
-        "forks": 62097,
-        "openIssues": 1221,
-        "createdAt": "2019-06-22T09:24:21Z",
-        "pushedAt": "2027-01-02T02:48:14Z",
-        "ageDays": 2751,
-        "pushedDays": 0
-      },
-      "method": "heuristic",
-      "model": null,
-      "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
-      "howTo": {
-        "steps": [
-          {
-            "label": "Try n8n instantly with our install script (requires Docker)",
-            "code": "curl -fsSL https://get.n8n.io | sh",
-            "lang": "sh"
-          },
-          {
-            "label": "Or deploy manually with Docker",
-            "code": "docker volume create n8n_data\ndocker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n",
-            "lang": "bash"
-          }
-        ],
-        "needs": [],
-        "deploy": [],
-        "guides": [
-          {
-            "text": "Docker",
-            "url": "https://www.docker.com/"
-          },
-          {
-            "text": "Docker",
-            "url": "https://docs.n8n.io/hosting/installation/docker/"
-          },
-          {
-            "text": "Documentation",
-            "url": "https://docs.n8n.io"
-          },
-          {
-            "text": "docs",
-            "url": "https://docs.n8n.io/n8n-community-license/"
-          }
-        ],
-        "runsWith": [
-          "Docker"
-        ],
-        "docs": "https://n8n.io"
-      },
-      "readingTime": 1,
-      "rank": 7
-    },
-    {
-      "id": "immich-app-immich",
-      "repo": "immich-app/immich",
-      "url": "https://github.com/immich-app/immich",
-      "homepage": "https://immich.app",
-      "desk": "webapps",
-      "headline": "Immich: High performance self-hosted photo and video management solution",
-      "subhead": "125k stars, TypeScript code, last commit today.",
-      "hook": "Immich has been around 5 years and already counts 125k stars. This draft was assembled from its README and issue tracker without an AI model.",
-      "dispatch": [
-        "In its own words: High performance self-hosted photo and video management solution",
-        "Setup looks developer-only: expect to read the code before it runs. It is licensed AGPL-3.0, with 735 open issues and pull requests.",
-        "The issue tracker’s loudest threads are about hangs and timeouts and errors in everyday use. Read the Field Notes before you put it near anything that matters."
-      ],
-      "tags": [],
-      "fieldNotes": {
-        "praise": [
-          {
-            "text": "Shipped after community demand: “Mass remove already backed-up photos” drew 140 reactions before it closed.",
-            "issue": 165,
-            "url": "https://github.com/immich-app/immich/issues/165",
-            "state": "closed"
-          },
-          {
-            "text": "Shipped after community demand: “Support watching the file system” drew 119 reactions before it closed.",
-            "issue": 7,
-            "url": "https://github.com/immich-app/immich/issues/7",
-            "state": "closed"
-          },
-          {
-            "text": "Shipped after community demand: “Support user defined storage location/structure” drew 68 reactions before it closed.",
-            "issue": 34,
-            "url": "https://github.com/immich-app/immich/issues/34",
-            "state": "closed"
-          }
-        ],
-        "friction": [
-          {
-            "text": "“Immich webapp crashes when logging in as admin” (closed, 93 comments).",
-            "issue": 24009,
-            "url": "https://github.com/immich-app/immich/issues/24009",
-            "state": "closed"
-          },
-          {
-            "text": "Errors in everyday use: “Read-only external library metadata edits silently fail” (open, 39 comments).",
-            "issue": 10538,
-            "url": "https://github.com/immich-app/immich/issues/10538",
-            "state": "open"
-          },
-          {
-            "text": "Hangs and timeouts: “Transcoding stuck” (open, 66 comments).",
-            "issue": 10560,
-            "url": "https://github.com/immich-app/immich/issues/10560",
-            "state": "open"
-          },
-          {
-            "text": "Errors in everyday use: “Immich v2.5.0 to v2.5.2 broke ML for NVIDIA GeForce GTX 960 - Status Message: CUDA error cudaErrorNoKernelI…” (open, 47 comments).",
-            "issue": 25732,
-            "url": "https://github.com/immich-app/immich/issues/25732",
-            "state": "open"
-          }
-        ]
-      },
-      "scorecard": {
-        "verdict": "Watchlist",
-        "setup": "Dev-Only",
-        "velocity": {
-          "perDay": 106,
-          "basis": "since last scan"
-        },
-        "lastCommit": "2027-01-02T07:52:32Z",
-        "license": "AGPL-3.0",
-        "language": "TypeScript"
-      },
-      "stats": {
-        "stars": 125070,
-        "forks": 8183,
-        "openIssues": 735,
-        "createdAt": "2022-02-03T15:56:27Z",
-        "pushedAt": "2027-01-02T07:52:32Z",
-        "ageDays": 1794,
-        "pushedDays": 0
-      },
-      "method": "heuristic",
-      "model": null,
-      "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
-      "howTo": {
-        "steps": [],
-        "needs": [],
-        "deploy": [],
-        "guides": [
-          {
-            "text": "Documentation",
-            "url": "https://docs.immich.app/"
-          },
-          {
-            "text": "Installation",
-            "url": "https://docs.immich.app/install/requirements"
-          }
-        ],
-        "runsWith": [],
-        "docs": "https://immich.app"
-      },
-      "readingTime": 1,
-      "rank": 8
+      "rank": 5
     },
     {
       "id": "chayanforyou-openscanner",
@@ -883,11 +568,11 @@
       "homepage": null,
       "desk": "mobile",
       "headline": "OpenScanner: A free, open source alternative to paid scanner apps. Scan, clean up, edit and share documents on Android and iOS, fully offline. No account, no ads",
-      "subhead": "758 stars, Kotlin code, last commit today.",
-      "hook": "OpenScanner is new and counts 758 stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "subhead": "873 stars, Kotlin code, last commit today.",
+      "hook": "OpenScanner is new and counts 873 stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: A free, open source alternative to paid scanner apps, for Android and iOS.",
-        "Setup looks developer-only: expect to read the code before it runs. It is licensed GPL-3.0, with 12 open issues and pull requests.",
+        "Setup looks developer-only: expect to read the code before it runs. It is licensed GPL-3.0, with 15 open issues and pull requests.",
         "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
       ],
       "tags": [],
@@ -919,26 +604,26 @@
         "verdict": "Watchlist",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 379,
+          "perDay": 437,
           "basis": "average since launch"
         },
-        "lastCommit": "2027-01-02T08:09:02Z",
+        "lastCommit": "2027-01-02T09:02:25Z",
         "license": "GPL-3.0",
         "language": "Kotlin"
       },
       "stats": {
-        "stars": 758,
-        "forks": 104,
-        "openIssues": 12,
+        "stars": 873,
+        "forks": 114,
+        "openIssues": 15,
         "createdAt": "2026-12-31T10:15:46Z",
-        "pushedAt": "2027-01-02T08:09:02Z",
+        "pushedAt": "2027-01-02T09:02:25Z",
         "ageDays": 2,
         "pushedDays": 0
       },
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
       "howTo": {
         "steps": [
           {
@@ -959,7 +644,213 @@
         "docs": "https://github.com/chayanforyou/OpenScanner#readme"
       },
       "readingTime": 1,
-      "rank": 9
+      "rank": 6
+    },
+    {
+      "id": "shadcn-ui-ui",
+      "repo": "shadcn-ui/ui",
+      "url": "https://github.com/shadcn-ui/ui",
+      "homepage": "https://ui.shadcn.com",
+      "desk": "webapps",
+      "headline": "Ui: Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own",
+      "subhead": "132k stars, TypeScript code, last commit yesterday.",
+      "hook": "Ui has been around 4 years and already counts 132k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: A set of beautifully designed components that you can customize, extend, and build on. Start here then make it your own. Open Source. Open Code. Use this to build your own component library.",
+        "Setup looks developer-only: expect to read the code before it runs. It is licensed MIT, with 1.9k open issues and pull requests.",
+        "The issue tracker’s loudest threads are about errors in everyday use and installation and dependency trouble. Read the Field Notes before you put it near anything that matters."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [
+          {
+            "text": "Shipped after community demand: “Feature request: Time picker” drew 239 reactions before it closed.",
+            "issue": 255,
+            "url": "https://github.com/shadcn-ui/ui/issues/255",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “enhancement request: dropzone” drew 188 reactions before it closed.",
+            "issue": 163,
+            "url": "https://github.com/shadcn-ui/ui/issues/163",
+            "state": "closed"
+          },
+          {
+            "text": "Shipped after community demand: “Component Request: Timeline” drew 176 reactions before it closed.",
+            "issue": 949,
+            "url": "https://github.com/shadcn-ui/ui/issues/949",
+            "state": "closed"
+          }
+        ],
+        "friction": [
+          {
+            "text": "Errors in everyday use: “:Error: Cannot read properties of undefined (reading 'resolvedPaths')” (closed, 18 comments).",
+            "issue": 6527,
+            "url": "https://github.com/shadcn-ui/ui/issues/6527",
+            "state": "closed"
+          },
+          {
+            "text": "“Dialog Overflow Behavior” (closed, 70 comments).",
+            "issue": 16,
+            "url": "https://github.com/shadcn-ui/ui/issues/16",
+            "state": "closed"
+          },
+          {
+            "text": "Errors in everyday use: “Cursor pointer not working when hovering on button in Tailwind v4” (open, 52 comments).",
+            "issue": 6843,
+            "url": "https://github.com/shadcn-ui/ui/issues/6843",
+            "state": "open"
+          },
+          {
+            "text": "Errors in everyday use: “Theme Provider creates hydration error in Next.js 15.0.1” (open, 39 comments).",
+            "issue": 5552,
+            "url": "https://github.com/shadcn-ui/ui/issues/5552",
+            "state": "open"
+          }
+        ]
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Dev-Only",
+        "velocity": {
+          "perDay": 81,
+          "basis": "since last scan"
+        },
+        "lastCommit": "2027-01-01T19:46:46Z",
+        "license": "MIT",
+        "language": "TypeScript"
+      },
+      "stats": {
+        "stars": 132287,
+        "forks": 11285,
+        "openIssues": 1857,
+        "createdAt": "2023-01-04T12:43:27Z",
+        "pushedAt": "2027-01-01T19:46:46Z",
+        "ageDays": 1459,
+        "pushedDays": 1
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
+      "howTo": null,
+      "readingTime": 1,
+      "rank": 7
+    },
+    {
+      "id": "agricidaniel-claude-seo",
+      "repo": "AgriciDaniel/claude-seo",
+      "url": "https://github.com/AgriciDaniel/claude-seo",
+      "homepage": "skool.com/ai-marketing-hub-pro",
+      "desk": "growth",
+      "headline": "Claude Seo: Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 8 optional extensions for live SEO data",
+      "subhead": "37.5k stars, Python code, last commit yesterday.",
+      "hook": "Claude Seo has been around 11 months and already counts 37.5k stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: Claude SEO is built from 30 sub-skills and 20 specialist agents, and up to 18 agents work on your site at the same time. Every recommendation explains why it matters and how you will know it worked.",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed MIT, with 68 open issues and pull requests.",
+        "The issue tracker’s loudest threads are about errors in everyday use and installation and dependency trouble. Read the Field Notes before you put it near anything that matters."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [
+          {
+            "text": "Shipped after community demand: “Claude SEO analysis does not set User-Agent header in HTTP requests” drew 0 reactions before it closed.",
+            "issue": 9,
+            "url": "https://github.com/AgriciDaniel/claude-seo/issues/9",
+            "state": "closed"
+          }
+        ],
+        "friction": [
+          {
+            "text": "Errors in everyday use: “claude-seo not found in marketplace” (closed, 4 comments).",
+            "issue": 42,
+            "url": "https://github.com/AgriciDaniel/claude-seo/issues/42",
+            "state": "closed"
+          },
+          {
+            "text": "Installation and dependency trouble: “install.sh pins to v1.4.0 instead of v1.5.0” (closed, 2 comments).",
+            "issue": 25,
+            "url": "https://github.com/AgriciDaniel/claude-seo/issues/25",
+            "state": "closed"
+          },
+          {
+            "text": "Installation and dependency trouble: “README: the Pro members' install block is easy to mistake for the public install” (open, 1 comments).",
+            "issue": 528,
+            "url": "https://github.com/AgriciDaniel/claude-seo/issues/528",
+            "state": "open"
+          },
+          {
+            "text": "Errors in everyday use: “Standalone clustering has no agreed output folder” (open, 1 comments).",
+            "issue": 618,
+            "url": "https://github.com/AgriciDaniel/claude-seo/issues/618",
+            "state": "open"
+          }
+        ]
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Moderate",
+        "velocity": {
+          "perDay": 71,
+          "basis": "since last scan"
+        },
+        "lastCommit": "2027-01-01T12:59:20Z",
+        "license": "MIT",
+        "language": "Python"
+      },
+      "stats": {
+        "stars": 37513,
+        "forks": 4932,
+        "openIssues": 68,
+        "createdAt": "2026-02-07T08:17:38Z",
+        "pushedAt": "2027-01-01T12:59:20Z",
+        "ageDays": 329,
+        "pushedDays": 1
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
+      "howTo": {
+        "steps": [
+          {
+            "label": "Manual install: macOS and Linux",
+            "code": "git clone --depth 1 https://github.com/AgriciDaniel/claude-seo.git\nbash claude-seo/install.sh",
+            "lang": "bash"
+          },
+          {
+            "label": "Download, review, then run (curl)",
+            "code": "curl -fsSL https://raw.githubusercontent.com/AgriciDaniel/claude-seo/v3.0.1/install.sh > install.sh\ncat install.sh        # review before running\nbash install.sh\nrm install.sh",
+            "lang": "bash"
+          },
+          {
+            "label": "Manual install: Windows (PowerShell)",
+            "code": "git clone --depth 1 https://github.com/AgriciDaniel/claude-seo.git\npowershell -ExecutionPolicy Bypass -File claude-seo\\install.ps1",
+            "lang": "powershell"
+          }
+        ],
+        "needs": [],
+        "deploy": [],
+        "guides": [
+          {
+            "text": "setup guide",
+            "url": "https://github.com/AgriciDaniel/claude-seo/blob/main/extensions/dataforseo/README.md"
+          },
+          {
+            "text": "Installation",
+            "url": "https://github.com/AgriciDaniel/claude-seo/blob/main/docs/INSTALLATION.md"
+          },
+          {
+            "text": "Extensions setup",
+            "url": "https://github.com/AgriciDaniel/claude-seo/blob/main/docs/MCP-INTEGRATION.md"
+          }
+        ],
+        "runsWith": [],
+        "docs": "https://github.com/AgriciDaniel/claude-seo#readme"
+      },
+      "readingTime": 1,
+      "rank": 8
     },
     {
       "id": "atomicbot-ai-atomic-chat",
@@ -972,7 +863,7 @@
       "hook": "Atomic-Chat has been around 9 months and counts 5.4k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Local AI app and inference engine for agents. Run open-weight LLMs locally — private, on your machine.",
-        "Setup looks moderate: a package-manager install, then configuration. It is under a custom or unstated licence, with 168 open issues and pull requests.",
+        "Setup looks moderate: a package-manager install, then configuration. It is under a custom or unstated licence, with 169 open issues and pull requests.",
         "The issue tracker’s loudest threads are about installation and dependency trouble and errors in everyday use. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -1022,7 +913,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 124,
+          "perDay": 102,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-02T08:15:06Z",
@@ -1030,9 +921,9 @@
         "language": "TypeScript"
       },
       "stats": {
-        "stars": 5391,
-        "forks": 489,
-        "openIssues": 168,
+        "stars": 5397,
+        "forks": 490,
+        "openIssues": 169,
         "createdAt": "2026-03-31T08:03:09Z",
         "pushedAt": "2027-01-02T08:15:06Z",
         "ageDays": 277,
@@ -1041,7 +932,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
       "howTo": {
         "steps": [
           {
@@ -1092,7 +983,7 @@
         "docs": "https://github.com/AtomicBot-ai/Atomic-Chat#readme"
       },
       "readingTime": 1,
-      "rank": 10
+      "rank": 9
     },
     {
       "id": "zhouxiaoka-autoclip",
@@ -1105,7 +996,7 @@
       "hook": "Autoclip has been around 18 months and already counts 25.9k stars. This draft was assembled from its README and issue tracker without an AI model.",
       "dispatch": [
         "In its own words: Watch finished clips · 100+ Free Styles · Quick start · Docs · Releases",
-        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 23 open issues and pull requests.",
+        "Setup looks quick: the README offers a Docker route. It is licensed MIT, with 25 open issues and pull requests.",
         "The issue tracker’s loudest threads are about container and deployment issues. Read the Field Notes before you put it near anything that matters."
       ],
       "tags": [],
@@ -1149,7 +1040,7 @@
         "verdict": "Watchlist",
         "setup": "5-Min Docker",
         "velocity": {
-          "perDay": 69,
+          "perDay": 44,
           "basis": "since last scan"
         },
         "lastCommit": "2027-01-02T06:48:09Z",
@@ -1157,9 +1048,9 @@
         "language": "Python"
       },
       "stats": {
-        "stars": 25873,
-        "forks": 3191,
-        "openIssues": 23,
+        "stars": 25876,
+        "forks": 3192,
+        "openIssues": 25,
         "createdAt": "2025-07-08T04:51:15Z",
         "pushedAt": "2027-01-02T06:48:09Z",
         "ageDays": 543,
@@ -1168,7 +1059,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
       "howTo": {
         "steps": [
           {
@@ -1206,7 +1097,7 @@
         "docs": "https://autoclip.tv/"
       },
       "readingTime": 1,
-      "rank": 11
+      "rank": 10
     },
     {
       "id": "localmaxxer-localmaxxer",
@@ -1269,7 +1160,7 @@
         "verdict": "Watchlist",
         "setup": "Moderate",
         "velocity": {
-          "perDay": 194,
+          "perDay": 132,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-30T21:44:32Z",
@@ -1277,7 +1168,7 @@
         "language": "Rust"
       },
       "stats": {
-        "stars": 1745,
+        "stars": 1747,
         "forks": 217,
         "openIssues": 125,
         "createdAt": "2026-12-15T10:48:42Z",
@@ -1288,10 +1179,10 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
       "howTo": null,
       "readingTime": 1,
-      "rank": 12
+      "rank": 11
     },
     {
       "id": "julia-cox-openllmetry",
@@ -1316,7 +1207,7 @@
         "verdict": "Watchlist",
         "setup": "Dev-Only",
         "velocity": {
-          "perDay": 100,
+          "perDay": 60,
           "basis": "since last scan"
         },
         "lastCommit": "2026-12-31T19:25:10Z",
@@ -1335,8 +1226,75 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
       "howTo": null,
+      "readingTime": 1,
+      "rank": 12
+    },
+    {
+      "id": "lokospace-ai-lokospace-ai-desktop",
+      "repo": "lokospace-ai/LokoSpace-AI-Desktop",
+      "url": "https://github.com/lokospace-ai/LokoSpace-AI-Desktop",
+      "homepage": "https://lokospace.com/",
+      "desk": "workflows",
+      "headline": "LokoSpace-AI-Desktop: Multi-agent AI desktop & MIT Plugin SDK (v4.2.0). Bring Claude Code, Codex & DeepSeek Harness into one group chat with SOP human approvals, MCP & .lokoharness plugins",
+      "subhead": "163 stars, TypeScript code, last commit 3 days ago.",
+      "hook": "LokoSpace-AI-Desktop is new and counts 163 stars. This draft was assembled from its README and issue tracker without an AI model.",
+      "dispatch": [
+        "In its own words: Requires Node.js 20+ (Node.js 22 LTS recommended) and `npm`.",
+        "Setup looks moderate: a package-manager install, then configuration. It is licensed MIT, with 0 open issues and pull requests.",
+        "The issue tracker is quiet on recurring complaints, which is either good news or a small user base."
+      ],
+      "tags": [],
+      "fieldNotes": {
+        "praise": [],
+        "friction": []
+      },
+      "scorecard": {
+        "verdict": "Watchlist",
+        "setup": "Moderate",
+        "velocity": {
+          "perDay": 99,
+          "basis": "since last scan"
+        },
+        "lastCommit": "2026-12-30T14:22:30Z",
+        "license": "MIT",
+        "language": "TypeScript"
+      },
+      "stats": {
+        "stars": 163,
+        "forks": 30,
+        "openIssues": 0,
+        "createdAt": "2026-12-30T14:20:26Z",
+        "pushedAt": "2026-12-30T14:22:30Z",
+        "ageDays": 3,
+        "pushedDays": 3
+      },
+      "method": "heuristic",
+      "model": null,
+      "source": "daily-scan",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
+      "howTo": {
+        "steps": [
+          {
+            "label": "Requires Node.js 20+ (Node.js 22 LTS recommended) and npm.",
+            "code": "git clone https://github.com/lokospace-ai/LokoSpace-AI-Desktop.git\ncd LokoSpace-AI-Desktop\nnpm install\n\nnpm run verify          # Verify 6 workspace packages & 101 public sdk_contract actions\nnpm run demo:adapter    # Mount Trade Quote + SOP human-gate in LokoKernel sandbox\nnpm run demo            # Run Weekly Meeting Planner in-memory extraction & storage test\nnpm run check:plugins   # Run loko-devkit check --load (dynamic mount + zero-leak disposal)",
+            "lang": "bash"
+          }
+        ],
+        "needs": [],
+        "deploy": [],
+        "guides": [
+          {
+            "text": "contact deployment team",
+            "url": "https://lokospace.com/contact/"
+          }
+        ],
+        "runsWith": [
+          "Node.js"
+        ],
+        "docs": "https://lokospace.com/"
+      },
       "readingTime": 1,
       "rank": 13
     },
@@ -1420,7 +1378,7 @@
       "method": "heuristic",
       "model": null,
       "source": "daily-scan",
-      "scannedAt": "2027-01-02T08:17:11.272Z",
+      "scannedAt": "2027-01-02T09:17:23.394Z",
       "howTo": {
         "steps": [],
         "needs": [],
@@ -1448,22 +1406,11 @@
       "url": "https://github.com/7shdcd77cb-ship-it/awesome-free-ai-apis",
       "desk": "agents",
       "line": "3,992+ live truth-audited free AI, Photo/Video Gen, Parsing/SERP, AI Coworkers, Sandboxes, Dev Tools & Grants across 9 departments with dail",
-      "stars": 381,
-      "perDay": 381,
+      "stars": 383,
+      "perDay": 383,
       "createdAt": "2027-01-01T09:25:23Z",
       "pushedAt": "2027-01-02T07:55:25Z",
       "license": "MIT"
-    },
-    {
-      "repo": "enzoreael/freeside",
-      "url": "https://github.com/enzoreael/freeside",
-      "desk": "mobile",
-      "line": "On-device IPA signer and installer for iPhone, powered by lara-f2 / lara-nonce",
-      "stars": 445,
-      "perDay": 148,
-      "createdAt": "2026-12-30T13:47:55Z",
-      "pushedAt": "2027-01-01T19:13:26Z",
-      "license": "AGPL-3.0"
     },
     {
       "repo": "sunmodza/picgrep",
@@ -1481,8 +1428,8 @@
       "url": "https://github.com/deaconblue5/GunRun",
       "desk": "mobile",
       "line": "Fan project that recompiles the Metal Slug games into native PC programs, with widescreen, 60fps, HDR and training tools in one launcher. No",
-      "stars": 452,
-      "perDay": 90,
+      "stars": 455,
+      "perDay": 91,
       "createdAt": "2026-12-28T12:21:36Z",
       "pushedAt": "2027-01-01T15:20:35Z",
       "license": "GPL-3.0"
@@ -1492,8 +1439,8 @@
       "url": "https://github.com/forgoneops/blood-craft-anything",
       "desk": "agents",
       "line": "BloodCraft Anything v5.0: 104+ pure-Blood RE, security, multi-language port, and headless agent harness tools in one 4.5 MB native binary (L",
-      "stars": 250,
-      "perDay": 83,
+      "stars": 257,
+      "perDay": 86,
       "createdAt": "2026-12-30T14:09:41Z",
       "pushedAt": "2027-01-01T19:20:51Z",
       "license": "Apache-2.0"
@@ -1503,8 +1450,8 @@
       "url": "https://github.com/git9976/iBolo64",
       "desk": "mobile",
       "line": "Run iOS apps on Windows without a virtual machine",
-      "stars": 292,
-      "perDay": 73,
+      "stars": 304,
+      "perDay": 76,
       "createdAt": "2026-12-29T14:57:07Z",
       "pushedAt": "2027-01-01T16:46:01Z",
       "license": "GPL-3.0"
@@ -1541,6 +1488,17 @@
       "createdAt": "2026-12-23T23:44:10Z",
       "pushedAt": "2026-12-31T18:01:18Z",
       "license": "MIT"
+    },
+    {
+      "repo": "ShintoKosei/apple-cross-action",
+      "url": "https://github.com/ShintoKosei/apple-cross-action",
+      "desk": "mobile",
+      "line": "Zero-Mac, zero-Xcode 5-OS Apple toolchain across Linux, Windows, WSL2, Termux, HarmonyOS 7, a-Shell & macOS Runners: 30+ languages, pure-Rus",
+      "stars": 362,
+      "perDay": 52,
+      "createdAt": "2026-12-26T19:36:23Z",
+      "pushedAt": "2027-01-02T09:11:43Z",
+      "license": "Apache-2.0"
     }
   ],
   "beyond": {
@@ -1549,7 +1507,7 @@
         "kind": "model",
         "id": "TelegramMessenger/TinyASR",
         "url": "https://huggingface.co/TelegramMessenger/TinyASR",
-        "likes": 4332,
+        "likes": 4346,
         "downloads": 284439,
         "task": "automatic-speech-recognition"
       },
@@ -1557,7 +1515,7 @@
         "kind": "model",
         "id": "openbmb/MiniCPM-o-5_5",
         "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-        "likes": 1120,
+        "likes": 1125,
         "downloads": 6204,
         "task": "any-to-any"
       },
@@ -1565,7 +1523,7 @@
         "kind": "model",
         "id": "Qwen/Qwen4-35B-A3B",
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-        "likes": 12901,
+        "likes": 12910,
         "downloads": 657885,
         "task": "image-text-to-text"
       },
@@ -1573,7 +1531,7 @@
         "kind": "model",
         "id": "sand-ai/MAGI-2",
         "url": "https://huggingface.co/sand-ai/MAGI-2",
-        "likes": 772,
+        "likes": 775,
         "downloads": 3198,
         "task": "text-to-video"
       },
@@ -1581,7 +1539,7 @@
         "kind": "model",
         "id": "neuphonic/neutts-mini-1",
         "url": "https://huggingface.co/neuphonic/neutts-mini-1",
-        "likes": 1121,
+        "likes": 1124,
         "downloads": 24637,
         "task": "text-to-speech"
       },
@@ -1589,7 +1547,7 @@
         "kind": "model",
         "id": "unsloth/Qwen4-35B-A3B-GGUF",
         "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
-        "likes": 5572,
+        "likes": 5575,
         "downloads": 53237403,
         "task": "image-text-to-text"
       },
@@ -1597,7 +1555,7 @@
         "kind": "model",
         "id": "FermionResearch/Neutrino-2",
         "url": "https://huggingface.co/FermionResearch/Neutrino-2",
-        "likes": 1346,
+        "likes": 1349,
         "downloads": 22745,
         "task": "text-generation"
       },
@@ -1605,7 +1563,7 @@
         "kind": "model",
         "id": "meta-models/Muse-Glimmer-1.5-30B",
         "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
-        "likes": 2702,
+        "likes": 2704,
         "downloads": 120281,
         "task": "image-text-to-text"
       },
@@ -1613,7 +1571,7 @@
         "kind": "space",
         "id": "OpenEvals/local-llm-leaderboard",
         "url": "https://huggingface.co/spaces/OpenEvals/local-llm-leaderboard",
-        "likes": 1806,
+        "likes": 1808,
         "downloads": null,
         "task": "static"
       },
@@ -1621,7 +1579,7 @@
         "kind": "space",
         "id": "Poij3012/Myspace",
         "url": "https://huggingface.co/spaces/Poij3012/Myspace",
-        "likes": 580,
+        "likes": 585,
         "downloads": null,
         "task": "gradio"
       },
@@ -1629,7 +1587,7 @@
         "kind": "space",
         "id": "Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
         "url": "https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora",
-        "likes": 533,
+        "likes": 534,
         "downloads": null,
         "task": "gradio"
       },
@@ -1637,7 +1595,7 @@
         "kind": "space",
         "id": "hugging-apps/bfs-best-face-swap",
         "url": "https://huggingface.co/spaces/hugging-apps/bfs-best-face-swap",
-        "likes": 1706,
+        "likes": 1707,
         "downloads": null,
         "task": "gradio"
       },
@@ -1653,7 +1611,7 @@
         "kind": "space",
         "id": "harness-hub/harness-leaderboard",
         "url": "https://huggingface.co/spaces/harness-hub/harness-leaderboard",
-        "likes": 1214,
+        "likes": 1215,
         "downloads": null,
         "task": "docker"
       }
@@ -1664,7 +1622,7 @@
         "title": "OoOpsie – Out-of-order pipeline simulator and interactive explorer",
         "url": "https://ooopsie.dev/",
         "hnUrl": "https://news.ycombinator.com/item?id=51146566",
-        "points": 228,
+        "points": 237,
         "comments": 103,
         "createdAt": "2027-01-01T13:29:19Z",
         "github": false
@@ -1684,8 +1642,8 @@
         "title": "Big Wide – A social network built on RSS",
         "url": "https://bigwide.net/",
         "hnUrl": "https://news.ycombinator.com/item?id=51135410",
-        "points": 134,
-        "comments": 40,
+        "points": 138,
+        "comments": 41,
         "createdAt": "2026-12-31T16:57:51Z",
         "github": false
       },
@@ -1694,8 +1652,8 @@
         "title": "Plan all 12 months on one screen like a wall calendar, no scrolling",
         "url": "https://github.com/ianchitdas/Cadence",
         "hnUrl": "https://news.ycombinator.com/item?id=51145206",
-        "points": 113,
-        "comments": 34,
+        "points": 114,
+        "comments": 35,
         "createdAt": "2027-01-01T10:46:35Z",
         "github": true
       },
@@ -1734,12 +1692,12 @@
         "title": "Big Dill – Pickleball in the browser",
         "url": "https://playbigdill.com/",
         "hnUrl": "https://news.ycombinator.com/item?id=51148106",
-        "points": 49,
-        "comments": 17,
+        "points": 50,
+        "comments": 18,
         "createdAt": "2027-01-01T16:00:33Z",
         "github": false
       }
     ],
-    "fetchedAt": "2027-01-02T08:17:11.272Z"
+    "fetchedAt": "2027-01-02T09:17:23.394Z"
   }
 }
